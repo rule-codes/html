@@ -100,7 +100,7 @@ let package = Package(
         ),
         .package(url: "https://github.com/rule-codes/point", branch: "main", traits: ["Affine", "Tagged"]),
         .package(url: "https://github.com/rule-codes/predicate", branch: "main", traits: ["Always"]),
-        .package(url: "https://github.com/rule-codes/renderer", branch: "main"),
+        .package(url: "https://github.com/rule-codes/renderer", branch: "main", traits: ["Byte"]),
         .package(url: "https://github.com/rule-codes/serializer", branch: "main", traits: ["Always", "Byte", "Either", "Map", "Optic", "Pair", "Repetition"]),
         .package(url: "https://github.com/rule-codes/storage", branch: "main", traits: ["Generational", "Memory"]),
         .package(url: "https://github.com/rule-codes/text", branch: "main", traits: ["Byte", "Casing"]),
@@ -112,7 +112,6 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/optic", branch: "main"),
         .package(url: "https://github.com/rule-codes/ordinal", branch: "main"),
         .package(url: "https://github.com/rule-codes/executor", branch: "main"),
-        .package(url: "https://github.com/rule-codes/renderer-document", branch: "main"),
         .package(url: "https://github.com/rule-codes/svg-render", branch: "main"),
         .package(url: "https://github.com/rule-codes/css-standard", branch: "main"),
         .package(url: "https://github.com/rule-codes/html-standard", branch: "main"),
@@ -203,7 +202,7 @@ let package = Package(
                 .product(name: "Binary", package: "binary"),
                 .product(name: "Executor Hosted", package: "executor"),
                 .product(name: "Executor Primitive", package: "executor"),
-                .product(name: "Renderer Document", package: "renderer-document"),
+                .product(name: "Renderer Document", package: "renderer"),
             ],
             swiftSettings: [
                 .enableExperimentalFeature("Extern")
