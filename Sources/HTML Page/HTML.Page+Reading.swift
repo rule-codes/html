@@ -1,8 +1,8 @@
-public import HTML_Standard
+public import WHATWG_HTML
 import WHATWG_HTML_Shared
 import WHATWG_HTML_Tokenizer
 
-extension HTML.Page {
+extension WHATWG.HTML.Page {
     /// The page as the WHATWG tokenizer reads `html`. Nothing is invented from a broken page: what cannot be read is
     /// left out.
     public init(_ html: String) {

@@ -1,7 +1,7 @@
 #if DOM
     public import WHATWG_DOM
 
-    extension HTML.DOM {
+    extension WHATWG.HTML.DOM {
 
         public struct Target: Sendable {
 

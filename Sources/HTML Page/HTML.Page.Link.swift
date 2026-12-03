@@ -1,6 +1,6 @@
-public import HTML_Standard
+public import WHATWG_HTML
 
-extension HTML.Page {
+extension WHATWG.HTML.Page {
     /// A `link` element: its relation in lowercase, its address as written, and the largest size its `sizes` names.
     public struct Link: Sendable, Hashable {
         public let rel: String

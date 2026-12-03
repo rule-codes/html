@@ -3,13 +3,13 @@
     public import HTML_DOM
     public import WHATWG_DOM
 
-    extension HTML.DOM {
+    extension WHATWG.HTML.DOM {
 
         public final class Memory {
 
-            public let root: HTML.DOM.Memory.Element
+            public let root: WHATWG.HTML.DOM.Memory.Element
 
-            public var nodes: [Int32: HTML.DOM.Memory.Element]
+            public var nodes: [Int32: WHATWG.HTML.DOM.Memory.Element]
 
             public var rules: [String]
 
@@ -19,30 +19,30 @@
 
             public var scheduled: Int
 
-            public var target: HTML.DOM.Target
+            public var target: WHATWG.HTML.DOM.Target
 
             public var elapsed: Duration
 
             public var timers: [(due: Duration, token: Int32)]
 
             public init(root name: String = "main") {
-                self.root = HTML.DOM.Memory.Element(name: name)
+                self.root = WHATWG.HTML.DOM.Memory.Element(name: name)
                 self.nodes = [:]
                 self.rules = []
                 self.flushes = 0
                 self.operations = 0
                 self.scheduled = 0
-                self.target = HTML.DOM.Target()
+                self.target = WHATWG.HTML.DOM.Target()
                 self.elapsed = .zero
                 self.timers = []
             }
         }
     }
 
-    extension HTML.DOM.Memory {
+    extension WHATWG.HTML.DOM.Memory {
 
-        public var host: HTML.DOM.Host {
-            HTML.DOM.Host(
+        public var host: WHATWG.HTML.DOM.Host {
+            WHATWG.HTML.DOM.Host(
                 flush: { self.apply($0) },
                 schedule: { self.scheduled += 1 },
                 target: { self.target },
@@ -56,7 +56,7 @@
             while let next = timers.indices.filter({ timers[$0].due <= end }).min(by: { timers[$0].due < timers[$1].due }) {
                 let timer = timers.remove(at: next)
                 elapsed = timer.due
-                unsafe HTML.DOM.Runtime.shared.fire(timer.token)
+                unsafe WHATWG.HTML.DOM.Runtime.shared.fire(timer.token)
             }
             elapsed = end
         }
@@ -67,41 +67,41 @@
 
         public func fire(
             _ event: WHATWG.DOM.Event,
-            on element: HTML.DOM.Memory.Element,
-            target: HTML.DOM.Target = HTML.DOM.Target()
+            on element: WHATWG.HTML.DOM.Memory.Element,
+            target: WHATWG.HTML.DOM.Target = WHATWG.HTML.DOM.Target()
         ) {
             self.target = target
             for listener in element.listeners where listener.event == event.type {
-                unsafe HTML.DOM.Loop.dispatch(listener.listener)
+                unsafe WHATWG.HTML.DOM.Loop.dispatch(listener.listener)
             }
         }
 
-        public func first(_ name: String) -> HTML.DOM.Memory.Element {
-            root.first(name) ?? HTML.DOM.Memory.Element(name: "#missing")
+        public func first(_ name: String) -> WHATWG.HTML.DOM.Memory.Element {
+            root.first(name) ?? WHATWG.HTML.DOM.Memory.Element(name: "#missing")
         }
 
-        func node(_ id: Int32) -> HTML.DOM.Memory.Element {
-            nodes[id] ?? HTML.DOM.Memory.Element(name: "#missing")
+        func node(_ id: Int32) -> WHATWG.HTML.DOM.Memory.Element {
+            nodes[id] ?? WHATWG.HTML.DOM.Memory.Element(name: "#missing")
         }
 
         public func apply(_ bytes: [Byte]) {
             flushes += 1
-            var reader = HTML.DOM.Memory.Reader(bytes)
+            var reader = WHATWG.HTML.DOM.Memory.Reader(bytes)
             while let operation = reader.operation() {
                 operations += 1
                 apply(operation, &reader)
             }
         }
 
-        func apply(_ operation: HTML.DOM.Operation, _ reader: inout HTML.DOM.Memory.Reader) {
+        func apply(_ operation: WHATWG.HTML.DOM.Operation, _ reader: inout WHATWG.HTML.DOM.Memory.Reader) {
             switch operation {
             case .element:
                 let id = reader.int()
-                nodes[id] = HTML.DOM.Memory.Element(name: reader.string())
+                nodes[id] = WHATWG.HTML.DOM.Memory.Element(name: reader.string())
 
             case .text:
                 let id = reader.int()
-                nodes[id] = HTML.DOM.Memory.Element(name: "#text", data: reader.string())
+                nodes[id] = WHATWG.HTML.DOM.Memory.Element(name: "#text", data: reader.string())
 
             case .select:
                 let id = reader.int()

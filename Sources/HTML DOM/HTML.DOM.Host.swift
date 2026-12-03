@@ -1,7 +1,7 @@
 #if DOM
     public import Byte
 
-    extension HTML.DOM {
+    extension WHATWG.HTML.DOM {
 
         public struct Host {
 
@@ -9,7 +9,7 @@
 
             public var schedule: () -> Void
 
-            public var target: () -> HTML.DOM.Target
+            public var target: () -> WHATWG.HTML.DOM.Target
 
             public var elapsed: () -> Duration
 
@@ -18,7 +18,7 @@
             public init(
                 flush: @escaping ([Byte]) -> Void,
                 schedule: @escaping () -> Void,
-                target: @escaping () -> HTML.DOM.Target,
+                target: @escaping () -> WHATWG.HTML.DOM.Target,
                 elapsed: @escaping () -> Duration = { .zero },
                 timer: @escaping (Duration, Int32) -> Void = { _, _ in }
             ) {
@@ -32,7 +32,7 @@
     }
 
     #if arch(wasm32)
-        extension HTML.DOM.Host {
+        extension WHATWG.HTML.DOM.Host {
 
             public static var browser: Self {
                 Self(
@@ -48,7 +48,7 @@
                         units.withUnsafeMutableBytes { buffer in
                             _ = unsafe _value(buffer.baseAddress, count)
                         }
-                        return HTML.DOM.Target(
+                        return WHATWG.HTML.DOM.Target(
                             value: String(decoding: units, as: UTF8.self),
                             checkedness: _checked() != 0 ? .checked : .unchecked
                         )
@@ -83,17 +83,17 @@
 
         @_expose(wasm, "html_dom_dispatch")
         public func _dispatch(_ listener: Int32) {
-            HTML.DOM.Loop.enter { unsafe HTML.DOM.Loop.dispatch(listener) }
+            WHATWG.HTML.DOM.Loop.enter { unsafe WHATWG.HTML.DOM.Loop.dispatch(listener) }
         }
 
         @_expose(wasm, "html_dom_tick")
         public func _tick() {
-            HTML.DOM.Loop.enter { unsafe HTML.DOM.Loop.tick() }
+            WHATWG.HTML.DOM.Loop.enter { unsafe WHATWG.HTML.DOM.Loop.tick() }
         }
 
         @_expose(wasm, "html_dom_timer")
         public func _fire(_ token: Int32) {
-            HTML.DOM.Loop.enter { unsafe HTML.DOM.Runtime.shared.fire(token) }
+            WHATWG.HTML.DOM.Loop.enter { unsafe WHATWG.HTML.DOM.Runtime.shared.fire(token) }
         }
     #endif
 #endif

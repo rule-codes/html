@@ -1,7 +1,6 @@
 #if CSS
     public import CSS
     import HTML
-    public import HTML_Standard
 
     extension HTML.Theme {
         /// What a theme writes in a page's head: that the page has a light and a dark scheme, the

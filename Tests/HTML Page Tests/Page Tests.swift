@@ -1,9 +1,9 @@
 import HTML_Page
-import HTML_Standard
+import WHATWG_HTML
 import Testing
 import WHATWG_URL
 
-extension HTML.Page {
+extension WHATWG.HTML.Page {
     @Suite
     struct Reading {
         static let base = WHATWG.URL(parsing: "https://example.com/app")!
@@ -28,7 +28,7 @@ extension HTML.Page {
 
         @Test
         func `a page gives its title, meta values, links, anchors, JSON-LD and text`() {
-            let page = HTML.Page(Self.full)
+            let page = WHATWG.HTML.Page(Self.full)
             #expect(page.title == "Calculator | Example Ltd")
             #expect(page.meta["description"] == "Works out the statutory interest & shows how.")
             #expect(page.meta["og:site_name"] == "Example")
@@ -41,15 +41,15 @@ extension HTML.Page {
 
         @Test
         func `the icon is the largest touch icon, else the largest icon, resolved against the page`() {
-            #expect(HTML.Page(Self.full).icon(at: Self.base)?.description == "https://example.com/touch.png")
-            let plain = HTML.Page(#"<link rel="shortcut icon" href="icon.png"><link rel="icon" href="big.png" sizes="64x64 any">"#)
+            #expect(WHATWG.HTML.Page(Self.full).icon(at: Self.base)?.description == "https://example.com/touch.png")
+            let plain = WHATWG.HTML.Page(#"<link rel="shortcut icon" href="icon.png"><link rel="icon" href="big.png" sizes="64x64 any">"#)
             #expect(plain.icon(at: WHATWG.URL(parsing: "https://example.com/en/")!)?.description == "https://example.com/en/big.png")
-            #expect(HTML.Page("<p>none</p>").icon(at: Self.base) == nil)
+            #expect(WHATWG.HTML.Page("<p>none</p>").icon(at: Self.base) == nil)
         }
 
         @Test
         func `a link is found by a word in its address or its text`() {
-            let page = HTML.Page(Self.full)
+            let page = WHATWG.HTML.Page(Self.full)
             #expect(page.link(saying: ["Terms"], at: Self.base)?.description == "https://example.com/terms-of-service")
             #expect(page.link(saying: ["privacy"], at: Self.base)?.description == "https://example.com/privacy")
             #expect(page.link(saying: ["cookies"], at: Self.base) == nil)
@@ -57,15 +57,15 @@ extension HTML.Page {
 
         @Test
         func `a fragment, an empty address or another scheme is no link`() {
-            #expect(HTML.Page.resolved("#top", at: Self.base) == nil)
-            #expect(HTML.Page.resolved("", at: Self.base) == nil)
-            #expect(HTML.Page.resolved("mailto:hello@example.com", at: Self.base) == nil)
-            #expect(HTML.Page.resolved("javascript:void(0)", at: Self.base) == nil)
+            #expect(WHATWG.HTML.Page.resolved("#top", at: Self.base) == nil)
+            #expect(WHATWG.HTML.Page.resolved("", at: Self.base) == nil)
+            #expect(WHATWG.HTML.Page.resolved("mailto:hello@example.com", at: Self.base) == nil)
+            #expect(WHATWG.HTML.Page.resolved("javascript:void(0)", at: Self.base) == nil)
         }
 
         @Test
         func `a character reference is decoded once, and what noscript and template hold is left out`() {
-            let page = HTML.Page("""
+            let page = WHATWG.HTML.Page("""
                 <title>Fees &amp;amp; terms</title>
                 <noscript><a href="/terms-noscript">Terms</a></noscript>
                 <template><a href="/privacy-template">Privacy</a></template>
@@ -78,14 +78,14 @@ extension HTML.Page {
 
         @Test
         func `a string that is not markup has its character references decoded`() {
-            #expect(HTML.Page.decoded("Smith &amp; Jones <Legal>") == "Smith & Jones <Legal>")
-            #expect(HTML.Page.collapsed("  a \n\t b  ") == "a b")
+            #expect(WHATWG.HTML.Page.decoded("Smith &amp; Jones <Legal>") == "Smith & Jones <Legal>")
+            #expect(WHATWG.HTML.Page.collapsed("  a \n\t b  ") == "a b")
         }
 
         @Test
         func `nothing is invented from an empty or broken page`() {
             for html in ["", "<html", "<<<>>>", "<title>   </title>", "<meta name=description content='  '>"] {
-                let page = HTML.Page(html)
+                let page = WHATWG.HTML.Page(html)
                 #expect(page.title == nil && page.meta.isEmpty && page.links.isEmpty && page.anchors.isEmpty && page.data.isEmpty, "\(html)")
             }
         }

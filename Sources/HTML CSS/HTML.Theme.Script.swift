@@ -1,6 +1,6 @@
 #if CSS
     public import CSS
-    public import HTML_Standard
+    public import HTML
 
     extension HTML.Theme {
         /// The scripts that keep the scheme a reader chose. A theme without a key has none.

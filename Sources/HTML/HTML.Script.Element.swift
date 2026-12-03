@@ -1,5 +1,5 @@
 import HTML_Rendering
-import HTML_Standard
+import WHATWG_HTML
 
 extension HTML.Script.Element {
     /// An inline script that adds the class `js` to the root element, so a style can tell

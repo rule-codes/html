@@ -3,7 +3,7 @@
     public import Renderer
     public import Renderer_Document
 
-    extension HTML.DOM {
+    extension WHATWG.HTML.DOM {
 
         public struct Key: Hashable, Sendable {
 

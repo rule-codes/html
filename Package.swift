@@ -67,7 +67,7 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/ecma-262", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-4648", branch: "main"),
         .package(url: "https://github.com/rule-codes/whatwg-url", branch: "main"),
-        .package(url: "https://github.com/rule-codes/color-standard", branch: "main"),
+        .package(url: "https://github.com/rule-codes/color", branch: "main", traits: ["W3cCss"]),
         .package(
             url: "https://github.com/rule-codes/byte",
             branch: "main"
@@ -114,10 +114,9 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/ordinal", branch: "main"),
         .package(url: "https://github.com/rule-codes/executor", branch: "main"),
         .package(url: "https://github.com/rule-codes/svg-render", branch: "main"),
-        .package(url: "https://github.com/rule-codes/css-standard", branch: "main"),
-        .package(url: "https://github.com/rule-codes/html-standard", branch: "main"),
-        .package(url: "https://github.com/rule-codes/svg-standard", branch: "main"),
         .package(url: "https://github.com/rule-codes/whatwg-html", branch: "main"),
+        .package(url: "https://github.com/rule-codes/w3c-css", branch: "main"),
+        .package(url: "https://github.com/rule-codes/w3c-svg", branch: "main"),
         .package(
             url: "https://github.com/rule-codes/google-robots-meta-tag",
             branch: "main"
@@ -136,7 +135,7 @@ let package = Package(
                 .product(name: "HTML Rendering", package: "html-render"),
                 .product(name: "Markdown HTML Rendering", package: "markdown-html-render"),
                 .product(name: "ECMA 262", package: "ecma-262"),
-                .product(name: "HTML Standard", package: "html-standard"),
+                .product(name: "WHATWG HTML", package: "whatwg-html"),
                 .product(name: "WHATWG HTML Elements", package: "whatwg-html"),
                 .product(name: "RFC 5646", package: "ietf-rfc-5646"),
                 .product(name: "Translating", package: "translating"),
@@ -153,9 +152,10 @@ let package = Package(
                 .product(name: "HTML Rendering", package: "html-render"),
                 .product(name: "CSS", package: "css"),
                 .product(name: "CSS Theming", package: "css"),
-                .product(name: "CSS Standard", package: "css-standard"),
-                .product(name: "Color Standard", package: "color-standard"),
-                .product(name: "HTML Standard", package: "html-standard"),
+                .product(name: "W3C CSS", package: "w3c-css"),
+                .product(name: "Color", package: "color"),
+                .product(name: "Color W3C CSS", package: "color"),
+                .product(name: "WHATWG HTML", package: "whatwg-html"),
                 .product(name: "Theme", package: "theme"),
             ]
         ),
@@ -164,11 +164,11 @@ let package = Package(
             dependencies: [
                 .target(name: "HTML"),
                 .product(name: "HTML Rendering", package: "html-render"),
-                .product(name: "HTML Standard", package: "html-standard"),
+                .product(name: "WHATWG HTML", package: "whatwg-html"),
                 .product(name: "CSS", package: "css"),
                 .product(name: "SVG", package: "svg"),
                 .product(name: "SVG Rendering", package: "svg-render"),
-                .product(name: "SVG Standard", package: "svg-standard"),
+                .product(name: "W3C SVG", package: "w3c-svg"),
                 .product(name: "RFC 4648", package: "ietf-rfc-4648"),
                 .product(name: "WHATWG Form URL Encoded", package: "whatwg-url"),
                 .product(name: "WHATWG HTML Elements", package: "whatwg-html"),
@@ -181,7 +181,7 @@ let package = Package(
             dependencies: [
                 .target(name: "HTML"),
                 .product(name: "HTML Rendering", package: "html-render"),
-                .product(name: "HTML Standard", package: "html-standard"),
+                .product(name: "WHATWG HTML", package: "whatwg-html"),
                 .product(name: "Google Robots Meta Tag", package: "google-robots-meta-tag"),
             ]
         ),
@@ -190,14 +190,14 @@ let package = Package(
             dependencies: [
                 .target(name: "HTML"),
                 .product(name: "HTML Rendering", package: "html-render"),
-                .product(name: "HTML Standard", package: "html-standard"),
+                .product(name: "WHATWG HTML", package: "whatwg-html"),
                 .product(name: "Ogp Me Open Graph", package: "ogp-me-open-graph"),
             ]
         ),
         .target(
             name: "HTML Page",
             dependencies: [
-                .product(name: "HTML Standard", package: "html-standard"),
+                .product(name: "WHATWG HTML", package: "whatwg-html"),
                 .product(name: "WHATWG HTML Tokenizer", package: "whatwg-html"),
                 .product(name: "WHATWG URL", package: "whatwg-url"),
             ]
@@ -244,7 +244,7 @@ let package = Package(
             name: "HTML Page Tests",
             dependencies: [
                 .target(name: "HTML Page"),
-                .product(name: "HTML Standard", package: "html-standard"),
+                .product(name: "WHATWG HTML", package: "whatwg-html"),
                 .product(name: "WHATWG URL", package: "whatwg-url"),
             ]
         ),

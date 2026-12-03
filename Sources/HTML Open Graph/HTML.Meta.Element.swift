@@ -1,6 +1,6 @@
 #if OgpMeOpenGraph
     public import HTML_Rendering
-    public import HTML_Standard
+    public import HTML
     public import Ogp_Me_Open_Graph
 
     extension HTML.Meta.Element {

@@ -1,5 +1,6 @@
 #if SVG && CSS
     public import CSS
+    public import HTML
     public import SVG_Rendering
 
     extension SVG.View {

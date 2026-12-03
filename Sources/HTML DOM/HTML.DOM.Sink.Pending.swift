@@ -2,7 +2,7 @@
     public import Renderer
     public import Renderer_Document
 
-    extension HTML.DOM.Sink {
+    extension WHATWG.HTML.DOM.Sink {
 
         struct Pending {
 

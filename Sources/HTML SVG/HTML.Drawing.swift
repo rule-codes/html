@@ -1,11 +1,11 @@
 #if SVG
     import Byte
     public import HTML_Rendering
-    public import HTML_Standard
+    public import HTML
     import RFC_4648
     public import SVG
     import SVG_Rendering
-    import SVG_Standard
+    import W3C_SVG
     import WHATWG_Form_URL_Encoded
     import WHATWG_HTML_Elements
     import WHATWG_HTML_MediaAttributes

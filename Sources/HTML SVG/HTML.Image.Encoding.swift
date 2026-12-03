@@ -1,5 +1,5 @@
 #if SVG
-    public import HTML_Standard
+    public import HTML
 
     extension HTML.Image {
         /// How an image element writes an SVG drawing into its `data:` URL.

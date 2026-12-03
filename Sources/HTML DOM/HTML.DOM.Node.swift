@@ -1,5 +1,5 @@
 #if DOM
-    extension HTML.DOM {
+    extension WHATWG.HTML.DOM {
 
         public struct Node: Hashable, Sendable {
 

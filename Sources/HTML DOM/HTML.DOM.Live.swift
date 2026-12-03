@@ -1,11 +1,11 @@
 #if DOM
     public import WHATWG_DOM
 
-    extension HTML.DOM {
+    extension WHATWG.HTML.DOM {
 
         public final class Live {
 
-            public let node: HTML.DOM.Node
+            public let node: WHATWG.HTML.DOM.Node
 
             public let name: String
 
@@ -17,9 +17,9 @@
 
             public var children: [Live]
 
-            public var key: HTML.DOM.Key?
+            public var key: WHATWG.HTML.DOM.Key?
 
-            public init(node: HTML.DOM.Node, name: String, key: HTML.DOM.Key?) {
+            public init(node: WHATWG.HTML.DOM.Node, name: String, key: WHATWG.HTML.DOM.Key?) {
                 self.node = node
                 self.name = name
                 self.data = ""

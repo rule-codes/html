@@ -1,7 +1,7 @@
-public import HTML_Standard
+public import WHATWG_HTML
 public import WHATWG_URL
 
-extension HTML.Page {
+extension WHATWG.HTML.Page {
     /// The address `href` names on a page at `base`, as a browser resolves it; nil when it is empty, only a fragment,
     /// or not an http or https address.
     public static func resolved(_ href: String, at base: WHATWG.URL) -> WHATWG.URL? {

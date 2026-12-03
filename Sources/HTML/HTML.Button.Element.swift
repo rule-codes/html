@@ -1,4 +1,4 @@
-import HTML_Standard
+import WHATWG_HTML
 import WHATWG_HTML_Elements
 
 extension HTML.Button.Element {

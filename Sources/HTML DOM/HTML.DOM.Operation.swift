@@ -1,7 +1,7 @@
 #if DOM
     public import Byte
 
-    extension HTML.DOM {
+    extension WHATWG.HTML.DOM {
 
         public enum Operation: Sendable, CaseIterable {
             case element
@@ -22,7 +22,7 @@
         }
     }
 
-    extension HTML.DOM.Operation {
+    extension WHATWG.HTML.DOM.Operation {
 
         public init?(_ byte: Byte) {
             guard let operation = Self.allCases.first(where: { Byte($0) == byte }) else { return nil }
@@ -32,7 +32,7 @@
 
     extension Byte {
 
-        public init(_ operation: HTML.DOM.Operation) {
+        public init(_ operation: WHATWG.HTML.DOM.Operation) {
             switch operation {
             case .element: self.init(bitPattern: 1)
             case .text: self.init(bitPattern: 2)

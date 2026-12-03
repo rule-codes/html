@@ -7,7 +7,7 @@
     }
 
     extension HTML.Theme.Variable {
-        public typealias Color = W3C.CSS.Variable<CSS_Standard::Color.Value>
+        public typealias Color = W3C.CSS.Variable<W3C_CSS_Values::Color>
 
         public static let page: Color = "page"
         public static let surface: Color = "surface"

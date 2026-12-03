@@ -1,6 +1,6 @@
-public import HTML_Standard
+public import WHATWG_HTML
 
-extension HTML {
+extension WHATWG.HTML {
     /// What an HTML page says about itself: its title, its meta values, its links, its anchors, its JSON-LD scripts
     /// and its text. The page is read with the WHATWG tokenizer, so every value arrives with its character references
     /// decoded once, and what a comment, a script, a style, a `noscript` or a `template` holds is not page text.

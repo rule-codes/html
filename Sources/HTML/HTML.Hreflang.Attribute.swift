@@ -1,4 +1,4 @@
-import HTML_Standard
+import WHATWG_HTML
 public import RFC_5646
 
 extension HTML.Hreflang.Attribute {

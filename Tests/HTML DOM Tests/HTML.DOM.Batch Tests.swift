@@ -13,8 +13,8 @@
 
         @Test
         func `a batch builds a tree in one flush`() {
-            let memory = HTML.DOM.Memory()
-            var batch = HTML.DOM.Batch()
+            let memory = WHATWG.HTML.DOM.Memory()
+            var batch = WHATWG.HTML.DOM.Batch()
             let root = batch.select("#app")
             let button = batch.element("button")
             batch.attribute("id", "go", on: button)
@@ -29,8 +29,8 @@
 
         @Test
         func `insert before an anchor puts the child in front of it`() {
-            let memory = HTML.DOM.Memory()
-            var batch = HTML.DOM.Batch()
+            let memory = WHATWG.HTML.DOM.Memory()
+            var batch = WHATWG.HTML.DOM.Batch()
             let root = batch.select("#app")
             let a = batch.element("a")
             let b = batch.element("b")
@@ -42,7 +42,7 @@
 
         @Test
         func `a removed node's id is reused`() {
-            var batch = HTML.DOM.Batch()
+            var batch = WHATWG.HTML.DOM.Batch()
             let first = batch.element("p")
             batch.remove(first)
             let second = batch.element("p")
@@ -51,8 +51,8 @@
 
         @Test
         func `attributes, properties, text data and unset round-trip`() {
-            let memory = HTML.DOM.Memory()
-            var batch = HTML.DOM.Batch()
+            let memory = WHATWG.HTML.DOM.Memory()
+            var batch = WHATWG.HTML.DOM.Batch()
             let root = batch.select("#app")
             let input = batch.element("input")
             batch.attribute("type", "checkbox", on: input)
@@ -70,15 +70,15 @@
 
         @Test
         func `a listener receives its dispatch`() {
-            let memory = HTML.DOM.Memory()
-            var batch = HTML.DOM.Batch()
+            let memory = WHATWG.HTML.DOM.Memory()
+            var batch = WHATWG.HTML.DOM.Batch()
             let root = batch.select("#app")
             let button = batch.element("button")
             batch.listen(.click, 7, on: button)
             batch.insert(button, into: root, before: nil)
             memory.apply(batch.drain())
             var received: [Int32] = []
-            unsafe HTML.DOM.Loop.dispatch = { received.append($0) }
+            unsafe WHATWG.HTML.DOM.Loop.dispatch = { received.append($0) }
             memory.fire(.click, on: memory.first("button"))
             #expect(received == [7])
             batch.ignore(.click, 7, on: button)
@@ -89,22 +89,22 @@
 
         @Test
         func `the script handles every operation`() {
-            for operation in HTML.DOM.Operation.allCases {
-                #expect(HTML.DOM.Script.source.contains("case \(UInt8(bitPattern: Byte(operation))):"))
+            for operation in WHATWG.HTML.DOM.Operation.allCases {
+                #expect(WHATWG.HTML.DOM.Script.source.contains("case \(UInt8(bitPattern: Byte(operation))):"))
             }
         }
 
         @Test
         func `the script gives a command module an empty argument list`() {
-            #expect(HTML.DOM.Script.source.contains("args_sizes_get(count, size)"))
-            #expect(HTML.DOM.Script.source.contains("args_get()"))
+            #expect(WHATWG.HTML.DOM.Script.source.contains("args_sizes_get(count, size)"))
+            #expect(WHATWG.HTML.DOM.Script.source.contains("args_get()"))
         }
 
         @Test
         func `the script takes the page's own imports and stubs only the rest`() {
-            #expect(HTML.DOM.Script.source.contains("export async function start(url, more = () => ({}))"))
-            #expect(HTML.DOM.Script.source.contains("more({ memory: () => memory, exports: () => exports })"))
-            #expect(HTML.DOM.Script.source.contains("supplied[from]?.[name]"))
+            #expect(WHATWG.HTML.DOM.Script.source.contains("export async function start(url, more = () => ({}))"))
+            #expect(WHATWG.HTML.DOM.Script.source.contains("more({ memory: () => memory, exports: () => exports })"))
+            #expect(WHATWG.HTML.DOM.Script.source.contains("supplied[from]?.[name]"))
         }
     }
 #endif

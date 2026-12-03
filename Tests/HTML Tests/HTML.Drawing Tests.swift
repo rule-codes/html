@@ -5,7 +5,7 @@
     import HTML_Rendering_Core_Test_Support
     import RFC_4648
     import SVG
-    import SVG_Standard
+    import W3C_SVG
     import Testing
 
     enum `HTML.Drawing Tests` {}

@@ -3,23 +3,23 @@
     public import Renderer
     public import Renderer_Document
 
-    extension HTML.DOM {
+    extension WHATWG.HTML.DOM {
 
         public final class Sink {
 
-            var open: [HTML.DOM.Virtual]
+            var open: [WHATWG.HTML.DOM.Virtual]
 
-            var pending: HTML.DOM.Sink.Pending
+            var pending: WHATWG.HTML.DOM.Sink.Pending
 
-            var saved: [HTML.DOM.Sink.Pending]
+            var saved: [WHATWG.HTML.DOM.Sink.Pending]
 
-            var scopes: [HTML.DOM.Sink.Scope]
+            var scopes: [WHATWG.HTML.DOM.Sink.Scope]
 
-            let style: (HTML.Style.Rule) -> String
+            let style: (WHATWG.HTML.Style.Rule) -> String
 
-            public init(style: @escaping (HTML.Style.Rule) -> String) {
-                self.open = [HTML.DOM.Virtual(name: "#root")]
-                self.pending = HTML.DOM.Sink.Pending()
+            public init(style: @escaping (WHATWG.HTML.Style.Rule) -> String) {
+                self.open = [WHATWG.HTML.DOM.Virtual(name: "#root")]
+                self.pending = WHATWG.HTML.DOM.Sink.Pending()
                 self.saved = []
                 self.scopes = []
                 self.style = style
@@ -27,37 +27,37 @@
         }
     }
 
-    extension HTML.DOM.Sink {
+    extension WHATWG.HTML.DOM.Sink {
 
-        public var children: [HTML.DOM.Virtual] { open[0].children }
+        public var children: [WHATWG.HTML.DOM.Virtual] { open[0].children }
 
-        func key() -> HTML.DOM.Key? {
+        func key() -> WHATWG.HTML.DOM.Key? {
             guard let last = scopes.indices.last, scopes[last].depth == open.count else { return nil }
             defer { scopes[last].ordinal = scopes[last].ordinal.successor.saturating() }
-            return HTML.DOM.Key(scopes[last].identity, scopes[last].ordinal)
+            return WHATWG.HTML.DOM.Key(scopes[last].identity, scopes[last].ordinal)
         }
 
-        func append(_ virtual: HTML.DOM.Virtual) {
+        func append(_ virtual: WHATWG.HTML.DOM.Virtual) {
             open[open.endIndex - 1].children.append(virtual)
         }
 
         func text(_ data: String) {
-            append(HTML.DOM.Virtual(name: HTML.DOM.Virtual.text, data: data, key: key()))
+            append(WHATWG.HTML.DOM.Virtual(name: WHATWG.HTML.DOM.Virtual.text, data: data, key: key()))
         }
 
         func push(_ name: String, attributes extra: [(name: String, value: String)] = []) {
-            var virtual = HTML.DOM.Virtual(name: name, key: key())
+            var virtual = WHATWG.HTML.DOM.Virtual(name: name, key: key())
             virtual.attributes = extra + pending.attributes
             virtual.listeners = pending.listeners
             open.append(virtual)
             saved.append(pending)
-            pending = HTML.DOM.Sink.Pending()
+            pending = WHATWG.HTML.DOM.Sink.Pending()
         }
 
         func pop() {
             guard open.count > 1 else { return }
             let virtual = open.removeLast()
-            pending = saved.popLast() ?? HTML.DOM.Sink.Pending()
+            pending = saved.popLast() ?? WHATWG.HTML.DOM.Sink.Pending()
             append(virtual)
         }
 
@@ -66,7 +66,7 @@
         }
 
         func restore() {
-            pending = saved.popLast() ?? HTML.DOM.Sink.Pending()
+            pending = saved.popLast() ?? WHATWG.HTML.DOM.Sink.Pending()
         }
 
         func set(_ name: String, _ value: String?) {
@@ -116,7 +116,7 @@
         }
     }
 
-    extension HTML.DOM.Sink {
+    extension WHATWG.HTML.DOM.Sink {
 
         public var context: Renderer.Document.Context {
             Renderer.Document.Context(
@@ -136,7 +136,7 @@
                     attributes: { self.save() },
                     element: { name, _, _, _ in self.push(name) },
                     style: { self.save() },
-                    identity: { self.scopes.append(HTML.DOM.Sink.Scope(identity: $0, depth: self.open.count, ordinal: .zero)) }
+                    identity: { self.scopes.append(WHATWG.HTML.DOM.Sink.Scope(identity: $0, depth: self.open.count, ordinal: .zero)) }
                 ),
                 pop: Renderer.Document.Pop(
                     block: { self.pop() },
@@ -153,11 +153,11 @@
                 addClass: { self.add($0) },
                 registerStyle: { declaration, atRule, selector, pseudo in
                     self.style(
-                        HTML.Style.Rule(
+                        WHATWG.HTML.Style.Rule(
                             declaration: declaration,
-                            atRule: atRule.map { HTML.AtRule(rawValue: $0) },
-                            selector: selector.map { HTML.Selector(rawValue: $0) },
-                            pseudo: pseudo.map { HTML.Pseudo(rawValue: $0) }
+                            atRule: atRule.map { WHATWG.HTML.AtRule(rawValue: $0) },
+                            selector: selector.map { WHATWG.HTML.Selector(rawValue: $0) },
+                            pseudo: pseudo.map { WHATWG.HTML.Pseudo(rawValue: $0) }
                         )
                     )
                 },

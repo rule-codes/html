@@ -1,10 +1,10 @@
 #if DOM
-    extension HTML.DOM {
+    extension WHATWG.HTML.DOM {
 
         public enum Script {}
     }
 
-    extension HTML.DOM.Script {
+    extension WHATWG.HTML.DOM.Script {
 
         public static let source: String = #"""
             const decoder = new TextDecoder();

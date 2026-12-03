@@ -2,7 +2,7 @@
     public import Renderer
     public import Renderer_Document
 
-    extension HTML.DOM {
+    extension WHATWG.HTML.DOM {
 
         public struct Virtual {
 
@@ -16,7 +16,7 @@
 
             public var children: [Virtual]
 
-            public var key: HTML.DOM.Key?
+            public var key: WHATWG.HTML.DOM.Key?
 
             public init(
                 name: String,
@@ -24,7 +24,7 @@
                 attributes: [(name: String, value: String)] = [],
                 listeners: [Renderer.Document.Listener] = [],
                 children: [Virtual] = [],
-                key: HTML.DOM.Key? = nil
+                key: WHATWG.HTML.DOM.Key? = nil
             ) {
                 self.name = name
                 self.data = data
@@ -36,7 +36,7 @@
         }
     }
 
-    extension HTML.DOM.Virtual {
+    extension WHATWG.HTML.DOM.Virtual {
         public static let text = "#text"
     }
 #endif

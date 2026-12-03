@@ -1,4 +1,4 @@
-import HTML_Standard
+import WHATWG_HTML
 
 extension HTML.Link.Element {
     /// The page's canonical URL: `<link rel="canonical" href="…">`.

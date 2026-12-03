@@ -1,7 +1,7 @@
 #if GoogleRobotsMetaTag
     public import Google_Robots_Meta_Tag
     public import HTML_Rendering
-    public import HTML_Standard
+    public import HTML
 
     extension HTML.Meta.Element {
         /// Google's robots meta element: `<meta name="robots" content="noindex, nofollow">`.

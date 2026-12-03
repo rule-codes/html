@@ -1,5 +1,5 @@
 import HTML_Rendering
-import HTML_Standard
+import WHATWG_HTML
 
 extension HTML.Meta.Element {
     /// The theme color: `<meta name="theme-color" content="…">`, with an optional `media` query.

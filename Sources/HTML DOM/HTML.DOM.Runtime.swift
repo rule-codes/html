@@ -2,11 +2,11 @@
     import Renderer
     import Renderer_Document
 
-    extension HTML.DOM {
+    extension WHATWG.HTML.DOM {
 
         public final class Runtime {
 
-            var mounts: [HTML.DOM.Mount]
+            var mounts: [WHATWG.HTML.DOM.Mount]
 
             var handlers: [Int32: (Renderer.Document.Event) -> Void]
 
@@ -32,27 +32,27 @@
         }
     }
 
-    extension HTML.DOM.Runtime {
+    extension WHATWG.HTML.DOM.Runtime {
 
         // WHY: a WebAssembly module in a page runs on the page's one thread; the page's events and microtasks are its only callers, one at a time.
-        nonisolated(unsafe) public static let shared = HTML.DOM.Runtime()
+        nonisolated(unsafe) public static let shared = WHATWG.HTML.DOM.Runtime()
     }
 
-    extension HTML.DOM.Runtime {
+    extension WHATWG.HTML.DOM.Runtime {
 
         public var listeners: Int { handlers.count }
 
-        func install(_ mount: HTML.DOM.Mount) {
+        func install(_ mount: WHATWG.HTML.DOM.Mount) {
             mounts.append(mount)
-            unsafe HTML.DOM.Loop.dispatch = { id in
-                unsafe HTML.DOM.Runtime.shared.dispatch(id)
+            unsafe WHATWG.HTML.DOM.Loop.dispatch = { id in
+                unsafe WHATWG.HTML.DOM.Runtime.shared.dispatch(id)
             }
-            unsafe HTML.DOM.Loop.tick = {
-                unsafe HTML.DOM.Runtime.shared.tick()
+            unsafe WHATWG.HTML.DOM.Loop.tick = {
+                unsafe WHATWG.HTML.DOM.Runtime.shared.tick()
             }
         }
 
-        func index(of mount: HTML.DOM.Mount) -> Int {
+        func index(of mount: WHATWG.HTML.DOM.Mount) -> Int {
             mounts.firstIndex { $0 === mount } ?? -1
         }
 
@@ -107,7 +107,7 @@
         }
     }
 
-    extension HTML.DOM.Runtime {
+    extension WHATWG.HTML.DOM.Runtime {
 
         public var elapsed: Duration {
             host.elapsed()
@@ -126,12 +126,12 @@
             timers.removeValue(forKey: token)?()
         }
 
-        var host: HTML.DOM.Host {
+        var host: WHATWG.HTML.DOM.Host {
             if let mount = mounts.last { return mount.host }
             #if arch(wasm32)
-                return HTML.DOM.Host.browser
+                return WHATWG.HTML.DOM.Host.browser
             #else
-                return HTML.DOM.Host(flush: { _ in }, schedule: {}, target: { HTML.DOM.Target() })
+                return WHATWG.HTML.DOM.Host(flush: { _ in }, schedule: {}, target: { WHATWG.HTML.DOM.Target() })
             #endif
         }
     }

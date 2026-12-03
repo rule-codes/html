@@ -1,7 +1,6 @@
 #if CSS
     public import CSS
     import CSS_Theming
-    import CSS_Standard
     import HTML_Rendering
 
     @available(*, deprecated, renamed: "DarkModeColor")
@@ -15,9 +14,9 @@
             to color2: DarkModeColor
         ) -> DarkModeColor? {
             func midpoint(
-                _ c1: CSS_Standard::Color.Value,
-                _ c2: CSS_Standard::Color.Value
-            ) -> CSS_Standard::Color.Value? {
+                _ c1: W3C_CSS_Values::Color,
+                _ c2: W3C_CSS_Values::Color
+            ) -> W3C_CSS_Values::Color? {
                 guard let srgb1 = sRGB(c1), let srgb2 = sRGB(c2) else { return nil }
 
                 let midR = (srgb1.r255 + srgb2.r255) / 2
@@ -41,7 +40,7 @@
 
             let brightness =
                 (Double(srgb.r255) * 299 + Double(srgb.g255) * 587 + Double(srgb.b255) * 114) / 255000
-            let color: CSS_Standard::Color.Value = brightness > 0.5 ? .hex("000000") : .hex("FFFFFF")
+            let color: W3C_CSS_Values::Color = brightness > 0.5 ? .hex("000000") : .hex("FFFFFF")
             return .init(color)
         }
     }
