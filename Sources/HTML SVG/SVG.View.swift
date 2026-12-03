@@ -7,7 +7,7 @@
         public func style<Declarations: __CSSDeclared>(
             _ declarations: (HTML.CSS<HTML.Empty>) -> Declarations
         ) -> SVG._Attributes<Self> {
-            attribute("style", declarations(HTML.Empty().css).declarations.map(\.description).joined(separator: ";"))
+            attribute("style", declarations(HTML.Empty().css).declared.filter(\.isContextFree).map(\.declaration.description).joined(separator: ";"))
         }
     }
 #endif
