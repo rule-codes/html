@@ -17,6 +17,7 @@ let package = Package(
         .library(name: "HTML SVG", targets: ["HTML SVG"]),
         .library(name: "HTML Robots", targets: ["HTML Robots"]),
         .library(name: "HTML Open Graph", targets: ["HTML Open Graph"]),
+        .library(name: "HTML Page", targets: ["HTML Page"]),
         .library(name: "HTML DOM", targets: ["HTML DOM"]),
         .library(name: "HTML DOM Test Support", targets: ["HTML DOM Test Support"]),
     ],
@@ -191,6 +192,14 @@ let package = Package(
             ]
         ),
         .target(
+            name: "HTML Page",
+            dependencies: [
+                .product(name: "HTML Standard", package: "html-standard"),
+                .product(name: "WHATWG HTML Tokenizer", package: "whatwg-html"),
+                .product(name: "WHATWG URL", package: "whatwg-url"),
+            ]
+        ),
+        .target(
             name: "HTML DOM",
             dependencies: [
                 .product(name: "HTML Rendering", package: "html-render"),
@@ -226,6 +235,14 @@ let package = Package(
                 .target(name: "HTML DOM Test Support"),
                 .product(name: "Byte", package: "byte"),
                 .product(name: "Optic", package: "optic"),
+            ]
+        ),
+        .testTarget(
+            name: "HTML Page Tests",
+            dependencies: [
+                .target(name: "HTML Page"),
+                .product(name: "HTML Standard", package: "html-standard"),
+                .product(name: "WHATWG URL", package: "whatwg-url"),
             ]
         ),
         .testTarget(
