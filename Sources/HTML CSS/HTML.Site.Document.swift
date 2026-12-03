@@ -7,7 +7,7 @@
         /// this order, the character set, the viewport, `noindex` when the page is not indexed, the
         /// title, the description, the page's own head, the icons, the manifest, the theme's head and
         /// the style sheet.
-        public struct Document<Head: HTML.View & Sendable, Content: HTML.View & Sendable>: Sendable {
+        public struct Document<Head: HTML.View, Content: HTML.View> {
             public let site: HTML.Site
             public let title: String
             public let description: String?
@@ -35,6 +35,8 @@
             }
         }
     }
+
+    extension HTML.Site.Document: Sendable where Head: Sendable, Content: Sendable {}
 
     extension HTML.Site.Document where Head == HTML.Empty {
         public init(
