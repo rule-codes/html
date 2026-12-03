@@ -1,0 +1,95 @@
+#if CSS
+    public import CSS
+    import HTML
+
+    extension HTML.Site {
+        /// A page of the site: the doctype, the root with its language, and a head that holds, in
+        /// this order, the character set, the viewport, `noindex` when the page is not indexed, the
+        /// title, the description, the page's own head, the icons, the manifest, the theme's head and
+        /// the style sheet.
+        public struct Document<Head: HTML.View & Sendable, Content: HTML.View & Sendable>: Sendable {
+            public let site: HTML.Site
+            public let title: String
+            public let description: String?
+            public let language: String
+            public let indexed: Bool
+            public let head: Head
+            public let content: Content
+
+            public init(
+                _ site: HTML.Site,
+                title: String,
+                description: String? = nil,
+                language: String,
+                indexed: Bool = true,
+                @HTML.Builder head: () -> Head,
+                @HTML.Builder content: () -> Content
+            ) {
+                self.site = site
+                self.title = title
+                self.description = description
+                self.language = language
+                self.indexed = indexed
+                self.head = head()
+                self.content = content()
+            }
+        }
+    }
+
+    extension HTML.Site.Document where Head == HTML.Empty {
+        public init(
+            _ site: HTML.Site,
+            title: String,
+            description: String? = nil,
+            language: String,
+            indexed: Bool = true,
+            @HTML.Builder content: () -> Content
+        ) {
+            self.init(site, title: title, description: description, language: language, indexed: indexed, head: { HTML.Empty() }, content: content)
+        }
+    }
+
+    extension HTML.Site.Document: HTML.View {
+        public var body: some HTML.View {
+            HTML.Doctype()
+            html {
+                HTML.Tag.Element(for: HTML.Head.Element.self) {
+                    meta(charset: "utf-8")
+                    meta(name: .viewport, content: .init(value: site.viewport))
+                    if !indexed {
+                        meta(name: .robots, content: "noindex")
+                    }
+                    HTML.Title.Element { title }
+                    if let description {
+                        meta(name: "description", content: .init(value: description))
+                    }
+                    head
+                    if let icon = site.icon {
+                        if let type = icon.type {
+                            link(href: .init(value: icon.address), rel: .icon, type: .init(value: type))
+                        } else {
+                            link(href: .init(value: icon.address), rel: .icon)
+                        }
+                    }
+                    if let touchIcon = site.touchIcon {
+                        link(href: .init(value: touchIcon), rel: "apple-touch-icon")
+                    }
+                    if let manifest = site.manifest {
+                        link(href: .init(value: manifest), rel: .manifest)
+                    }
+                    HTML.Theme.Head(site.theme)
+                    switch site.style {
+                    case .link(let address):
+                        link(href: .init(value: address), rel: .stylesheet)
+                    case .inline(let text):
+                        HTML.Raw("<style>" + text + "</style>")
+                    }
+                }
+                HTML.Tag.Element(for: HTML.Body.Element.self) {
+                    content
+                }
+            }
+            .attribute("lang", language)
+        }
+    }
+#endif

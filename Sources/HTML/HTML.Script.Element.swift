@@ -10,10 +10,11 @@ extension HTML.Script.Element {
     /// needs one.
     public static func js(nonce: HTML.Nonce.Attribute? = nil) -> Filled {
         let element = Self(nonce: nonce)
-        return element { text }
+        return element { marking }
     }
 
-    private static let text: WHATWG.HTML.Script.Text = {
+    /// The text of `js(nonce:)`, for a content security policy that allows the script by its hash.
+    public static let marking: WHATWG.HTML.Script.Text = {
         do {
             return try WHATWG.HTML.Script.Text(
                 validating: #"document.documentElement.classList.add("js")"#

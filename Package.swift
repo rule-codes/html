@@ -127,6 +127,7 @@ let package = Package(
             branch: "main"
         ),
         .package(url: "https://github.com/rule-codes/ietf-rfc-5646", branch: "main"),
+        .package(url: "https://github.com/rule-codes/theme", branch: "main"),
     ],
     targets: [
         .target(
@@ -154,6 +155,8 @@ let package = Package(
                 .product(name: "CSS Theming", package: "css"),
                 .product(name: "CSS Standard", package: "css-standard"),
                 .product(name: "Color Standard", package: "color-standard"),
+                .product(name: "HTML Standard", package: "html-standard"),
+                .product(name: "Theme", package: "theme"),
             ]
         ),
         .target(
@@ -254,6 +257,7 @@ let package = Package(
                 .target(name: "HTML Robots"),
                 .target(name: "HTML Open Graph"),
                 .product(name: "HTML Rendering Core Test Support", package: "html-render"),
+                .product(name: "Theme", package: "theme"),
                 .product(name: "WHATWG HTML Tokenizer", package: "whatwg-html"),
                 .product(name: "RFC 5646", package: "ietf-rfc-5646"),
                 .product(name: "RFC 4648", package: "ietf-rfc-4648"),
