@@ -15,6 +15,30 @@
     }
 
     extension `Open Graph Meta Element Tests` {
+        /// A website with an image, an address and its locales.
+        static func website(
+            locale: Ogp.Locale,
+            alternates: [Ogp.Locale]
+        ) throws(IETF.RFC.`3986`.Error) -> Ogp.Object {
+            Ogp.Object(
+                title: "The Rock",
+                kind: .website,
+                images: [
+                    Ogp.Image(
+                        try uri("https://example.com/rock.jpg"),
+                        width: 400,
+                        height: 300,
+                        alt: "A shiny red apple with a bite taken out"
+                    )
+                ],
+                url: try uri("https://www.imdb.com/title/tt0117500/"),
+                locale: locale,
+                alternateLocales: alternates
+            )
+        }
+    }
+
+    extension `Open Graph Meta Element Tests` {
         static func uri(_ string: String) throws(IETF.RFC.`3986`.Error) -> IETF.RFC.`3986`.URI {
             try IETF.RFC.`3986`.URI(string)
         }
@@ -32,28 +56,14 @@
             return pairs
         }
 
-        /// Renders the object's elements in a `head`, and reads them back to an object.
-        static func reread(_ object: Ogp.Object) throws -> Ogp.Object {
-            let rendered = try String(HTML.Head.Element { HTML.Meta.Element.ogp(object) })
-            return try Ogp.Object(pairs: pairs(rendered))
+        /// The object's elements, rendered in a `head`.
+        static func rendered(_ object: Ogp.Object) throws(HTML.Context.Configuration.Error) -> String {
+            try String(HTML.Head.Element { HTML.Meta.Element.ogp(object) })
         }
 
-        static func website() throws -> Ogp.Object {
-            Ogp.Object(
-                title: "The Rock",
-                kind: .website,
-                images: [
-                    Ogp.Image(
-                        try uri("https://example.com/rock.jpg"),
-                        width: 400,
-                        height: 300,
-                        alt: "A shiny red apple with a bite taken out"
-                    )
-                ],
-                url: try uri("https://www.imdb.com/title/tt0117500/"),
-                locale: try Ogp.Locale("en_GB"),
-                alternateLocales: [try Ogp.Locale("fr_FR"), try Ogp.Locale("es_ES")]
-            )
+        /// Reads the elements of rendered markup back to an object.
+        static func reread(_ markup: String) throws(Ogp.Error) -> Ogp.Object {
+            try Ogp.Object(pairs: pairs(markup))
         }
     }
 
@@ -66,7 +76,10 @@
 
         @Test
         func `An object, with structured properties after their parent`() throws {
-            let object = try `Open Graph Meta Element Tests`.website()
+            let object = try `Open Graph Meta Element Tests`.website(
+                locale: try Ogp.Locale("en_GB"),
+                alternates: [try Ogp.Locale("fr_FR"), try Ogp.Locale("es_ES")]
+            )
             let rendered = try String(HTML.Head.Element { HTML.Meta.Element.ogp(object) })
             #expect(
                 rendered
@@ -76,8 +89,11 @@
 
         @Test
         func `The elements of a website parse back to the same object`() throws {
-            let object = try `Open Graph Meta Element Tests`.website()
-            #expect(try `Open Graph Meta Element Tests`.reread(object) == object)
+            let object = try `Open Graph Meta Element Tests`.website(
+                locale: try Ogp.Locale("en_GB"),
+                alternates: [try Ogp.Locale("fr_FR"), try Ogp.Locale("es_ES")]
+            )
+            #expect(try `Open Graph Meta Element Tests`.reread(`Open Graph Meta Element Tests`.rendered(object)) == object)
         }
 
         @Test
@@ -126,7 +142,7 @@
                     )
                 ]
             )
-            #expect(try `Open Graph Meta Element Tests`.reread(object) == object)
+            #expect(try `Open Graph Meta Element Tests`.reread(`Open Graph Meta Element Tests`.rendered(object)) == object)
         }
     }
 
@@ -160,7 +176,7 @@
                 description: #"<meta property="og:title" content="x">"#,
                 siteName: "R&D"
             )
-            #expect(try `Open Graph Meta Element Tests`.reread(object) == object)
+            #expect(try `Open Graph Meta Element Tests`.reread(`Open Graph Meta Element Tests`.rendered(object)) == object)
         }
     }
 #endif
