@@ -40,6 +40,8 @@
                 withoutActuallyEscaping(body) { body in
                     // WHY: the job that runs the body is drained before this function returns, on the page's one thread.
                     nonisolated(unsafe) let body = body
+                    // swift-linter:disable:next discarded task
+                    // REASON: the executor's drain below runs this job to its end before `enter` returns, on the page's one thread.
                     Task { @MainActor in body() }
                     WHATWG.HTML.DOM.Loop.Executor.shared.drain()
                 }
