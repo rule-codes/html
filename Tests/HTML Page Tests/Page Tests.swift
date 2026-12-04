@@ -1,6 +1,6 @@
 import HTML_Page
-import WHATWG_HTML
 import Testing
+import WHATWG_HTML
 import WHATWG_URL
 
 extension WHATWG.HTML.Page {
@@ -65,12 +65,14 @@ extension WHATWG.HTML.Page {
 
         @Test
         func `a character reference is decoded once, and what noscript and template hold is left out`() {
-            let page = WHATWG.HTML.Page("""
+            let page = WHATWG.HTML.Page(
+                """
                 <title>Fees &amp;amp; terms</title>
                 <noscript><a href="/terms-noscript">Terms</a></noscript>
                 <template><a href="/privacy-template">Privacy</a></template>
                 <a href="/legal?page=terms&amp;lang=en">Terms &amp;amp; conditions</a>
-                """)
+                """
+            )
             #expect(page.title == "Fees &amp; terms")
             #expect(page.anchors == [Anchor(href: "/legal?page=terms&lang=en", text: "Terms &amp; conditions")])
             #expect(page.link(saying: ["terms"], at: Self.base)?.description == "https://example.com/legal?page=terms&lang=en")

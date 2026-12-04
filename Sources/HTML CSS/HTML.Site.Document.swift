@@ -83,6 +83,7 @@
                     switch site.style {
                     case .link(let address):
                         link(href: .init(value: address), rel: .stylesheet)
+
                     case .inline(let text):
                         HTML.Raw("<style>" + text + "</style>")
                     }

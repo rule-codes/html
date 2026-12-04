@@ -1,5 +1,5 @@
-import WHATWG_HTML
 public import RFC_5646
+import WHATWG_HTML
 
 extension HTML.Hreflang.Attribute {
     /// `x-default`: the alternate page for a reader whose language no other alternate matches.

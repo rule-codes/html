@@ -15,8 +15,10 @@ extension WHATWG.HTML.Page {
                 switch token {
                 case .text(let body):
                     inside?.body += body
+
                 case .start(let tag) where tag.name == element.tag.name:
                     inside?.depth += 1
+
                 case .end(let tag) where tag.name == element.tag.name:
                     if element.depth > 0 {
                         inside?.depth -= 1
@@ -24,6 +26,7 @@ extension WHATWG.HTML.Page {
                         Self.take(element.tag, body: element.body, into: &self)
                         inside = nil
                     }
+
                 default:
                     break
                 }
@@ -32,25 +35,31 @@ extension WHATWG.HTML.Page {
             switch token {
             case .text(let words):
                 plain.append(contentsOf: words.utf8)
+
             case .start(let tag):
                 switch tag.name {
                 case "script", "style", "title", "noscript", "template":
                     inside = (tag, 0, "")
+
                 case "meta":
                     let key = tag[attribute: "property"] ?? tag[attribute: "name"] ?? tag[attribute: "itemprop"]
                     if let key = key?.lowercased(), let content = tag[attribute: "content"], meta[key] == nil {
                         let value = Self.collapsed(content)
                         if !value.isEmpty { meta[key] = value }
                     }
+
                 case "link":
                     if let rel = tag[attribute: "rel"]?.lowercased(), let href = tag[attribute: "href"] {
                         links.append(Link(rel: rel, href: href, size: Self.size(tag[attribute: "sizes"])))
                     }
+
                 case "a":
                     open = tag[attribute: "href"].map { ($0, plain.count) }
+
                 default:
                     plain.append(UInt8(ascii: " "))
                 }
+
             case .end(let tag):
                 if tag.name == "a" {
                     if let anchor = open {
@@ -61,6 +70,7 @@ extension WHATWG.HTML.Page {
                 } else {
                     plain.append(UInt8(ascii: " "))
                 }
+
             case .doctype, .comment, .instruction:
                 break
             }

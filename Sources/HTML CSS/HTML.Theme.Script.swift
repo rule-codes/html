@@ -35,9 +35,11 @@
                 switch scalar {
                 case "\"": text += "\\\""
                 case "\\": text += "\\\\"
+
                 case "<", "\u{2028}", "\u{2029}", "\u{00}"..."\u{1F}":
                     let hex = String(scalar.value, radix: 16)
                     text += "\\u" + String(repeating: "0", count: 4 - hex.count) + hex
+
                 default: text.unicodeScalars.append(scalar)
                 }
             }
