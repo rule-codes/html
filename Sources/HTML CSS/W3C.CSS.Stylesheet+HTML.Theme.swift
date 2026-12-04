@@ -34,7 +34,7 @@
         public static func declarations(
             _ palette: Self,
             in theme: Theme::Theme
-        ) -> [W3C_CSS_Shared.Declaration] {
+        ) -> [W3C.CSS.Declaration] {
             typealias Variable = HTML.Theme.Variable
             let colors: [(Variable.Color, DarkModeColor)] = [
                 (Variable.page, palette.page),

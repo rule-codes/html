@@ -10,12 +10,12 @@
         /// reader's choice, which `HTML.Theme.Choice` buttons make and `HTML.Theme.Switching` keeps.
         public struct Theme: Sendable, Hashable {
             public var palette: Palette
-            public var tokens: Theme::Theme.Product<[W3C_CSS_Shared.Declaration]>
+            public var tokens: Theme::Theme.Product<[W3C.CSS.Declaration]>
             public var key: String?
 
             public init(
                 palette: Palette,
-                tokens: Theme::Theme.Product<[W3C_CSS_Shared.Declaration]> = .init(uniform: []),
+                tokens: Theme::Theme.Product<[W3C.CSS.Declaration]> = .init(uniform: []),
                 key: String? = nil
             ) {
                 self.palette = palette

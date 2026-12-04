@@ -34,7 +34,7 @@ extension `Theme Tests`.Test.Unit {
     func `The stylesheet declares light on the root and dark where the reader or the system asks`() {
         let theme = HTML.Theme(
             palette: `Theme Tests`.palette,
-            tokens: .init(light: [W3C.CSS.Variable<W3C_CSS_Values.Length>("gap")(.rem(1))], dark: [])
+            tokens: .init(light: [W3C.CSS.Variable<W3C.CSS.Length>("gap")(.rem(1))], dark: [])
         )
         let text = W3C.CSS.Stylesheet(theme).description
         #expect(text.contains(":root {"))
