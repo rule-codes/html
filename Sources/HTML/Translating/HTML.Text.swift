@@ -5,8 +5,8 @@ import HTML_Rendering
     import Translating_Dependencies
 
     extension HTML.Text {
-        public init(_ translatedString: TranslatedString) {
-            self = .init("\(translatedString)")
+        public init(_ text: Translating.Text) {
+            self = .init("\(text)")
         }
     }
 #endif

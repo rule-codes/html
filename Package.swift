@@ -75,7 +75,7 @@ let package = Package(
         .package(
             url: "https://github.com/rule-codes/translating",
             branch: "main",
-            traits: [.trait(name: "TranslatingPlatform", condition: .when(traits: ["Translating"]))]
+            traits: [.trait(name: "Dependencies", condition: .when(traits: ["Translating"]))]
         ),
         .package(url: "https://github.com/rule-codes/ascii", branch: "main", traits: ["Coder", "Parser", "Serializer"]),
         .package(url: "https://github.com/rule-codes/coder", branch: "main", traits: ["Carrier", "Map"]),
