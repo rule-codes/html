@@ -23,8 +23,8 @@
     extension `HTML.Drawing Tests`.Test.Unit {
         @Test
         func `HTML.Drawing renders correctly in HTML`() throws {
-            let html = div {
-                h1 { "SVG Test" }
+            let html = HTML.div {
+                HTML.h1 { "SVG Test" }
 
                 HTML.Drawing {
                     svg(
@@ -63,8 +63,8 @@
 
         @Test
         func `Mixed HTML and SVG content`() throws {
-            let html = div {
-                p { "Before SVG" }
+            let html = HTML.div {
+                HTML.p { "Before SVG" }
 
                 HTML.Drawing {
                     svg(
@@ -80,7 +80,7 @@
                     }
                 }
 
-                p { "After SVG" }
+                HTML.p { "After SVG" }
             }
 
             let renderedString = try String(html)
@@ -99,8 +99,8 @@
                     .fill(.named("orange"))
             }
 
-            let html = div {
-                img(svg: svgContent, alt: "Orange circle", encoding: .percent)
+            let html = HTML.div {
+                HTML.img(svg: svgContent, alt: "Orange circle", encoding: .percent)
             }
 
             let renderedString = try String(html)
@@ -119,8 +119,8 @@
                     .fill(.named("purple"))
             }
 
-            let html = div {
-                img(svg: svgContent, alt: "Purple circle", encoding: .base64)
+            let html = HTML.div {
+                HTML.img(svg: svgContent, alt: "Purple circle", encoding: .base64)
             }
 
             let renderedString = try String(html)
@@ -140,8 +140,8 @@
                 </svg>
                 """
 
-            let html = div {
-                img(svg: SVG.Raw(svgString), alt: "Green square", encoding: .percent)
+            let html = HTML.div {
+                HTML.img(svg: SVG.Raw(svgString), alt: "Green square", encoding: .percent)
             }
 
             let renderedString = try String(html)
@@ -161,8 +161,8 @@
                 </svg>
                 """
 
-            let html = div {
-                img(svg: SVG.Raw(svgString), alt: "Blue square", encoding: .base64)
+            let html = HTML.div {
+                HTML.img(svg: SVG.Raw(svgString), alt: "Blue square", encoding: .base64)
             }
 
             let renderedString = try String(html)
@@ -198,8 +198,8 @@
         @Test
         func `HTML.Drawing within styled HTML document renders complete output`() throws {
             let document = HTML.Document {
-                div {
-                    h1 { "SVG Integration" }
+                HTML.div {
+                    HTML.h1 { "SVG Integration" }
                         .css
                         .fontSize(.px(24))
                         .color(DarkModeColor(light: .hex("333333"), dark: .hex("cccccc")))
@@ -217,7 +217,7 @@
                         }
                     }
 
-                    p { "Caption below SVG" }
+                    HTML.p { "Caption below SVG" }
                         .css
                         .textAlign(.center)
                         .marginTop(.px(8))
@@ -227,8 +227,8 @@
                 .maxWidth(.px(600))
                 .margin(.auto)
             } head: {
-                title { "SVG Integration Test" }
-                meta(charset: .utf8)
+                HTML.title { "SVG Integration Test" }
+                HTML.meta(charset: .utf8)
             }
 
             let rendered = try String(document)
@@ -254,7 +254,7 @@
         @Test
         func `multiple SVG elements coexist in a single document`() throws {
             let document = HTML.Document {
-                div {
+                HTML.div {
                     HTML.Drawing {
                         svg(width: 50, height: 50) {
                             circle(cx: .init(25), cy: .init(25), r: .init(20))
@@ -269,7 +269,7 @@
                         }
                     }
 
-                    img(
+                    HTML.img(
                         svg: svg(width: 30, height: 30) {
                             circle(cx: .init(15), cy: .init(15), r: .init(10))
                                 .fill(.named("blue"))
@@ -298,8 +298,8 @@
                     circle(cx: .init(8), cy: .init(8), r: .init(7)).fill(.none).stroke(.currentColor)
                 }
             }
-            let once = try String(div { drawing })
-            let twice = try String(div { drawing })
+            let once = try String(HTML.div { drawing })
+            let twice = try String(HTML.div { drawing })
             #expect(once == twice)
             #expect(once.contains(#"stroke="currentColor""#))
         }
@@ -319,7 +319,7 @@
     extension `HTML.Drawing Tests`.Test.Unit {
         @Test
         func `an HTML element takes its style attribute from typed CSS declarations`() throws {
-            let page = try String(div { "x" }.style { $0.width(.px(40)).opacity(0.5) })
+            let page = try String(HTML.div { "x" }.style { $0.width(.px(40)).opacity(0.5) })
             #expect(page.contains(#"style="width:40px;opacity:0.5""#))
         }
 

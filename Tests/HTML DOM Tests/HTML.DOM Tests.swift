@@ -17,9 +17,9 @@
         let model: Model
 
         var body: some WHATWG.HTML.View {
-            div {
-                p { "Count: \(model.count)" }
-                button { "+" }
+            HTML.div {
+                HTML.p { "Count: \(model.count)" }
+                HTML.button { "+" }
                     .on(.click) { model.count += 1 }
             }
         }
@@ -29,12 +29,12 @@
         let model: Model
 
         var body: some WHATWG.HTML.View {
-            ul {
+            HTML.ul {
                 WHATWG.HTML.ForEach(
                     model.rows,
                     id: { $0 },
                     content: { row in
-                        li { "\(row)" }
+                        HTML.li { "\(row)" }
                     }
                 )
             }
@@ -45,12 +45,12 @@
         let model: Model
 
         var body: some WHATWG.HTML.View {
-            div {
-                input.text()
+            HTML.div {
+                HTML.input.text()
                     .value(Optic<Void, Void, String, String>.Lens(get: { _ in model.name }, set: { _, new in model.name = new }))
-                input.checkbox
+                HTML.input.checkbox
                     .checked(Optic<Void, Void, Bool, Bool>.Lens(get: { _ in model.done }, set: { _, new in model.done = new }))
-                p { "\(model.name) \(model.done ? "done" : "open")" }
+                HTML.p { "\(model.name) \(model.done ? "done" : "open")" }
             }
         }
     }
