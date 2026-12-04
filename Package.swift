@@ -39,6 +39,10 @@ let package = Package(
             description: "HTML Open Graph: the Open Graph meta elements of an Ogp.Object"
         ),
         .trait(
+            name: "WhatwgUrl",
+            description: "HTML Page: what a page says about itself, and its addresses resolved with the WHATWG URL parser"
+        ),
+        .trait(
             name: "Translating",
             description: "Include TranslatedString integration for internationalization support"
         ),
@@ -77,35 +81,8 @@ let package = Package(
             branch: "main",
             traits: [.trait(name: "Dependencies", condition: .when(traits: ["Translating"]))]
         ),
-        .package(url: "https://github.com/rule-codes/ascii", branch: "main", traits: ["Coder", "Parser", "Serializer"]),
-        .package(url: "https://github.com/rule-codes/coder", branch: "main", traits: ["Carrier", "Map"]),
-        .package(url: "https://github.com/rule-codes/ratio", branch: "main", traits: ["Difference", "Ordinal"]),
-        .package(url: "https://github.com/rule-codes/span", branch: "main", traits: ["Byte", "Iterator"]),
-        .package(url: "https://github.com/rule-codes/finite", branch: "main", traits: ["Tagged"]),
-        .package(url: "https://github.com/rule-codes/memory", branch: "main", traits: ["Cursor", "Lock", "Map", "Shared", "MemoryAllocatorArena", "MemoryInline", "MemorySmall"]),
-        .package(url: "https://github.com/rule-codes/affine", branch: "main", traits: ["Tagged", "Vector"]),
         .package(url: "https://github.com/rule-codes/binary", branch: "main", traits: ["Serializer"]),
-        .package(url: "https://github.com/rule-codes/collection", branch: "main", traits: ["Repetition", "Search"]),
-        .package(url: "https://github.com/rule-codes/coordinate", branch: "main", traits: ["Tagged"]),
-        .package(url: "https://github.com/rule-codes/cyclic", branch: "main", traits: ["Index", "Tagged"]),
-        .package(url: "https://github.com/rule-codes/difference", branch: "main", traits: ["Tagged"]),
-        .package(url: "https://github.com/rule-codes/displacement", branch: "main", traits: ["Tagged"]),
-        .package(url: "https://github.com/rule-codes/formatter", branch: "main", traits: ["Conversions", "Number", "Radix", "Tagged"]),
-        .package(url: "https://github.com/rule-codes/geometry", branch: "main", traits: ["Affine"]),
-        .package(url: "https://github.com/rule-codes/iterator", branch: "main", traits: ["Repetition", "Search"]),
-        .package(
-            url: "https://github.com/rule-codes/parser",
-            branch: "main",
-            traits: ["Always", "Append", "Choice", "Either", "Iterator", "IteratorLeaves", "Map", "Optic", "Pair", "Predicate", "Product", "Repetition", "Skip"]
-        ),
-        .package(url: "https://github.com/rule-codes/point", branch: "main", traits: ["Affine", "Tagged"]),
-        .package(url: "https://github.com/rule-codes/predicate", branch: "main", traits: ["Always"]),
         .package(url: "https://github.com/rule-codes/renderer", branch: "main", traits: ["Byte"]),
-        .package(url: "https://github.com/rule-codes/serializer", branch: "main", traits: ["Always", "Byte", "Either", "Map", "Optic", "Pair", "Repetition"]),
-        .package(url: "https://github.com/rule-codes/storage", branch: "main", traits: ["Generational", "Memory"]),
-        .package(url: "https://github.com/rule-codes/text", branch: "main", traits: ["Byte", "Casing"]),
-        .package(url: "https://github.com/rule-codes/time", branch: "main", traits: ["Affine"]),
-        .package(url: "https://github.com/rule-codes/translation", branch: "main", traits: ["Affine"]),
         .package(url: "https://github.com/rule-codes/observer", branch: "main", traits: ["Tracking"]),
         .package(url: "https://github.com/rule-codes/whatwg-dom", branch: "main"),
         .package(url: "https://github.com/rule-codes/sequence", branch: "main"),
@@ -156,6 +133,7 @@ let package = Package(
                 .product(name: "Color W3C CSS", package: "color"),
                 .product(name: "WHATWG HTML", package: "whatwg-html"),
                 .product(name: "Theme", package: "theme"),
+                .product(name: "RFC 5646", package: "ietf-rfc-5646"),
             ]
         ),
         .target(
@@ -197,8 +175,10 @@ let package = Package(
             name: "HTML Page",
             dependencies: [
                 .product(name: "WHATWG HTML", package: "whatwg-html"),
+                .product(name: "WHATWG HTML Shared", package: "whatwg-html"),
                 .product(name: "WHATWG HTML Tokenizer", package: "whatwg-html"),
                 .product(name: "WHATWG URL", package: "whatwg-url"),
+                .product(name: "Ordinal", package: "ordinal"),
             ]
         ),
         .target(
@@ -223,9 +203,8 @@ let package = Package(
             name: "HTML DOM Test Support",
             dependencies: [
                 .target(name: "HTML DOM"),
-                .product(name: "WHATWG DOM", package: "whatwg-dom"),
-                .product(name: "Byte", package: "byte"),
-                .product(name: "Binary", package: "binary"),
+                .product(name: "Byte Test Support", package: "byte"),
+                .product(name: "Binary Test Support", package: "binary"),
             ],
             path: "Tests/Support"
         ),
@@ -245,6 +224,7 @@ let package = Package(
                 .target(name: "HTML Page"),
                 .product(name: "WHATWG HTML", package: "whatwg-html"),
                 .product(name: "WHATWG URL", package: "whatwg-url"),
+                .product(name: "Ordinal", package: "ordinal"),
             ]
         ),
         .testTarget(

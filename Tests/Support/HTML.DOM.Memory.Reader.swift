@@ -1,6 +1,6 @@
 #if Memory
-    import Binary
-    public import Byte
+    import Binary_Test_Support
+    public import Byte_Test_Support
     public import HTML_DOM
 
     extension WHATWG.HTML.DOM.Memory {
