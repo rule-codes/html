@@ -1,6 +1,7 @@
 #if CSS
     import HTML
     import HTML_CSS
+    import RFC_5646
     import Testing
     import Theme
 
@@ -68,11 +69,11 @@
         func `A theme with a key reads the stored choice before the page is drawn`() throws {
             let theme = HTML.Theme(palette: `Theme Tests`.palette, key: "site-theme")
             let stored = try #require(HTML.Theme.Script.stored(theme))
-            #expect(stored.rawValue.contains(#"localStorage.getItem("site-theme")"#))
-            #expect(stored.rawValue.contains("dataset.theme=t"))
+            #expect(stored.description.contains(#"localStorage.getItem("site-theme")"#))
+            #expect(stored.description.contains("dataset.theme=t"))
             let switching = try #require(HTML.Theme.Script.switching(theme))
-            #expect(switching.rawValue.contains(#"k="site-theme""#))
-            #expect(switching.rawValue.contains("[data-theme-set]"))
+            #expect(switching.description.contains(#"k="site-theme""#))
+            #expect(switching.description.contains("[data-theme-set]"))
             #expect(try String(HTML.Theme.Head(theme)).contains(#"localStorage.getItem("site-theme")"#))
         }
 
@@ -94,7 +95,7 @@
                 manifest: "/manifest.json"
             )
             let page = try String(
-                HTML.Site.Document(site, title: "Page", description: "About", language: "en", indexed: false) {
+                HTML.Site.Document(site, title: "Page", description: "About", language: try IETF.RFC.`5646`.Tag("en"), indexing: .noindex) {
                     HTML.Text("Hello")
                 }
             )
@@ -116,14 +117,14 @@
         func `A key cannot end the script or the string`() throws {
             let theme = HTML.Theme(palette: `Theme Tests`.palette, key: #"a"</script><b\"#)
             let stored = try #require(HTML.Theme.Script.stored(theme))
-            #expect(!stored.rawValue.contains("</script"))
-            #expect(stored.rawValue.contains(#"getItem("a\"\u003c/script>\u003cb\\")"#))
+            #expect(!stored.description.contains("</script"))
+            #expect(stored.description.contains(#"getItem("a\"\u003c/script>\u003cb\\")"#))
         }
 
         @Test
         func `An indexed page with an inline style has no noindex and holds its style`() throws {
             let site = HTML.Site(theme: HTML.Theme(palette: `Theme Tests`.palette), style: .inline("body{margin:0}"))
-            let page = try String(HTML.Site.Document(site, title: "T", language: "nl") { HTML.Text("x") })
+            let page = try String(HTML.Site.Document(site, title: "T", language: try IETF.RFC.`5646`.Tag("nl")) { HTML.Text("x") })
             #expect(!page.contains("noindex"))
             #expect(page.contains("<style>body{margin:0}</style>"))
             #expect(!page.contains("localStorage"))

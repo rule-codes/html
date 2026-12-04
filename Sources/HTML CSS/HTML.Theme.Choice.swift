@@ -22,32 +22,11 @@
 
     extension HTML.Theme.Choice: HTML.View {
         public var body: some HTML.View {
-            button { glyph }
+            HTML.button { glyph }
                 .attribute("type", "button")
                 .attribute("data-theme-set", scheme?.description ?? "system")
                 .attribute("aria-label", label)
                 .attribute("title", label)
-        }
-    }
-
-    extension HTML.Theme {
-        /// The script that makes `HTML.Theme.Choice` buttons work; nothing for a theme without a key.
-        ///
-        /// Put it at the end of the body.
-        public struct Switching: Sendable {
-            public let theme: HTML.Theme
-
-            public init(_ theme: HTML.Theme) {
-                self.theme = theme
-            }
-        }
-    }
-
-    extension HTML.Theme.Switching: HTML.View {
-        public var body: some HTML.View {
-            if let switching = HTML.Theme.Script.switching(theme) {
-                script { switching }
-            }
         }
     }
 #endif

@@ -31,6 +31,8 @@
         /// The key as a JavaScript string literal: quotes, backslashes, controls and `<` escaped.
         static func literal(_ key: String) -> String {
             var text = "\""
+            // swift-linter:disable:next string utf8 scanning
+            // REASON: ECMA-262 §12.9.4 (String Literals) escapes by code point: U+2028 and U+2029 are one scalar each, not bytes.
             for scalar in key.unicodeScalars {
                 switch scalar {
                 case "\"": text += "\\\""
