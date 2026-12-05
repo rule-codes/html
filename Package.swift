@@ -168,7 +168,7 @@ let package = Package(
                 .product(name: "SVG", package: "svg"),
                 .product(name: "SVG Rendering", package: "svg-render"),
                 .product(name: "W3C SVG", package: "w3c-svg"),
-                .product(name: "RFC 4648", package: "ietf-rfc-4648"),
+                .product(name: "IETF RFC 4648", package: "ietf-rfc-4648"),
                 .product(name: "WHATWG Form URL Encoded", package: "whatwg-url"),
                 .product(name: "WHATWG HTML Elements", package: "whatwg-html"),
                 .product(name: "WHATWG HTML MediaAttributes", package: "whatwg-html"),
@@ -259,7 +259,7 @@ let package = Package(
                 .product(name: "Theme", package: "theme"),
                 .product(name: "WHATWG HTML Tokenizer", package: "whatwg-html"),
                 .product(name: "RFC 5646", package: "ietf-rfc-5646"),
-                .product(name: "RFC 4648", package: "ietf-rfc-4648"),
+                .product(name: "IETF RFC 4648", package: "ietf-rfc-4648"),
             ],
             path: "Tests/HTML Tests"
         ),

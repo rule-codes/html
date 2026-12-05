@@ -2,7 +2,7 @@
     import Byte
     public import HTML_Rendering
     public import HTML
-    import RFC_4648
+    import IETF_RFC_4648
     public import SVG
     import SVG_Rendering
     import W3C_SVG

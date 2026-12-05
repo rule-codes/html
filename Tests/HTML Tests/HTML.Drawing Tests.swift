@@ -3,7 +3,7 @@
     import HTML_CSS
     import HTML_SVG
     import HTML_Rendering_Core_Test_Support
-    import RFC_4648
+    import IETF_RFC_4648
     import SVG
     import W3C_SVG
     import Testing
@@ -32,9 +32,9 @@
                         height: 100
                     ) {
                         circle(
-                            cx: .init(50),
-                            cy: .init(50),
-                            r: .init(40)
+                            cx: .quantized(50),
+                            cy: .quantized(50),
+                            r: .quantized(40)
                         )
                         .fill(.named("red"))
                         .stroke(.named("black"))
@@ -69,13 +69,13 @@
                 HTML.Drawing {
                     svg(
                         viewBox: .init(
-                            minX: .init(0),
-                            minY: .init(0),
-                            width: .init(100),
-                            height: .init(100)
+                            minX: .quantized(0),
+                            minY: .quantized(0),
+                            width: .quantized(100),
+                            height: .quantized(100)
                         )
                     ) {
-                        rect(x: .init(10), y: .init(10), width: .init(80), height: .init(80))
+                        rect(x: .quantized(10), y: .quantized(10), width: .quantized(80), height: .quantized(80))
                             .fill(.named("green"))
                     }
                 }
@@ -95,7 +95,7 @@
         @Test
         func `img with SVG content as data URI`() throws {
             let svgContent = svg(width: 20, height: 20) {
-                circle(cx: .init(10), cy: .init(10), r: .init(8))
+                circle(cx: .quantized(10), cy: .quantized(10), r: .quantized(8))
                     .fill(.named("orange"))
             }
 
@@ -115,7 +115,7 @@
         @Test
         func `img with SVG content as base64`() throws {
             let svgContent = svg(width: 20, height: 20) {
-                circle(cx: .init(10), cy: .init(10), r: .init(8))
+                circle(cx: .quantized(10), cy: .quantized(10), r: .quantized(8))
                     .fill(.named("purple"))
             }
 
@@ -207,9 +207,9 @@
                     HTML.Drawing {
                         svg(width: 200, height: 200) {
                             circle(
-                                cx: .init(100),
-                                cy: .init(100),
-                                r: .init(80)
+                                cx: .quantized(100),
+                                cy: .quantized(100),
+                                r: .quantized(80)
                             )
                             .fill(.named("blue"))
                             .stroke(.named("navy"))
@@ -257,21 +257,21 @@
                 div {
                     HTML.Drawing {
                         svg(width: 50, height: 50) {
-                            circle(cx: .init(25), cy: .init(25), r: .init(20))
+                            circle(cx: .quantized(25), cy: .quantized(25), r: .quantized(20))
                                 .fill(.named("red"))
                         }
                     }
 
                     HTML.Drawing {
                         svg(width: 50, height: 50) {
-                            rect(x: .init(5), y: .init(5), width: .init(40), height: .init(40))
+                            rect(x: .quantized(5), y: .quantized(5), width: .quantized(40), height: .quantized(40))
                                 .fill(.named("green"))
                         }
                     }
 
                     img(
                         svg: svg(width: 30, height: 30) {
-                            circle(cx: .init(15), cy: .init(15), r: .init(10))
+                            circle(cx: .quantized(15), cy: .quantized(15), r: .quantized(10))
                                 .fill(.named("blue"))
                         },
                         alt: "Blue dot",
@@ -295,7 +295,7 @@
         func `a drawing kept in a constant renders the same each time it is shown`() throws {
             let drawing = HTML.Drawing {
                 svg(width: 16, height: 16) {
-                    circle(cx: .init(8), cy: .init(8), r: .init(7)).fill(.none).stroke(.currentColor)
+                    circle(cx: .quantized(8), cy: .quantized(8), r: .quantized(7)).fill(.none).stroke(.currentColor)
                 }
             }
             let once = try String(div { drawing })
@@ -308,7 +308,7 @@
         func `an SVG element takes its style from typed CSS declarations`() throws {
             let page = try String(
                 HTML.Drawing {
-                    circle(cx: .init(8), cy: .init(8), r: .init(7))
+                    circle(cx: .quantized(8), cy: .quantized(8), r: .quantized(7))
                         .style { $0.fill(.color(.variable("bg"))).opacity(0.5) }
                 }
             )
