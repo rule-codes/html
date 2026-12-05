@@ -1,6 +1,5 @@
 #if Memory
     public import HTML_DOM
-    public import WHATWG_DOM
 
     extension WHATWG.HTML.DOM.Memory {
 

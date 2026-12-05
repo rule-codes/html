@@ -1,6 +1,7 @@
 #if CSS
     public import CSS
     import HTML
+    public import Theme
 
     extension HTML.Theme {
         /// The colors every page of a site is drawn with, each with its light and its dark value.
@@ -64,6 +65,35 @@
                 self.ok = ok
                 self.warn = warn
                 self.danger = danger
+            }
+        }
+    }
+
+    extension HTML.Theme.Palette {
+        /// One declaration per color, in the order the palette lists them.
+        public static func declarations(
+            _ palette: Self,
+            in theme: Theme::Theme
+        ) -> [W3C.CSS.Declaration] {
+            typealias Variable = HTML.Theme.Variable
+            let colors: [(Variable.Color, DarkModeColor)] = [
+                (Variable.page, palette.page),
+                (Variable.surface, palette.surface),
+                (Variable.deep, palette.deep),
+                (Variable.raised, palette.raised),
+                (Variable.ink, palette.ink),
+                (Variable.soft, palette.soft),
+                (Variable.faint, palette.faint),
+                (Variable.line, palette.line),
+                (Variable.onInk, palette.onInk),
+                (Variable.accent, palette.accent),
+                (Variable.focus, palette.focus),
+                (Variable.ok, palette.ok),
+                (Variable.warn, palette.warn),
+                (Variable.danger, palette.danger),
+            ]
+            return colors.map { variable, color in
+                variable(theme == .light ? color.light : color.dark)
             }
         }
     }

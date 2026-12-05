@@ -1,275 +1,391 @@
-import WHATWG_HTML
+public import WHATWG_HTML
 
-public typealias a = HTML.Anchor.Element
+@available(*, deprecated, renamed: "HTML.a")
+public typealias a = HTML.a
 
-public typealias abbr = HTML.Abbreviation.Element
+@available(*, deprecated, renamed: "HTML.abbr")
+public typealias abbr = HTML.abbr
 
-public typealias address = HTML.Address.Element
+@available(*, deprecated, renamed: "HTML.address")
+public typealias address = HTML.address
 
-public typealias area = HTML.Area.Element
+@available(*, deprecated, renamed: "HTML.area")
+public typealias area = HTML.area
 
-public typealias article = HTML.Article.Element
+@available(*, deprecated, renamed: "HTML.article")
+public typealias article = HTML.article
 
-public typealias aside = HTML.Aside.Element
+@available(*, deprecated, renamed: "HTML.aside")
+public typealias aside = HTML.aside
 
-public typealias audio = HTML.Audio.Element
+@available(*, deprecated, renamed: "HTML.audio")
+public typealias audio = HTML.audio
 
-public typealias b = HTML.B.Element
+@available(*, deprecated, renamed: "HTML.b")
+public typealias b = HTML.b
 
-public typealias base = HTML.Base.Element
+@available(*, deprecated, renamed: "HTML.base")
+public typealias base = HTML.base
 
-public typealias body = HTML.Body.Element
+@available(*, deprecated, renamed: "HTML.body")
+public typealias body = HTML.body
 
-public typealias bdi = HTML.BidirectionalIsolate.Element
+@available(*, deprecated, renamed: "HTML.bdi")
+public typealias bdi = HTML.bdi
 
-public typealias bdo = HTML.BidirectionalTextOverride.Element
+@available(*, deprecated, renamed: "HTML.bdo")
+public typealias bdo = HTML.bdo
 
-@available(*, deprecated, message: "Use CSS for styling instead")
-public typealias big = HTML.Big.Element
+@available(*, deprecated, renamed: "HTML.big")
+public typealias big = HTML.big
 
-public typealias blockquote = HTML.BlockQuote.Element
+@available(*, deprecated, renamed: "HTML.blockquote")
+public typealias blockquote = HTML.blockquote
 
-public typealias br = HTML.BR.Element
+@available(*, deprecated, renamed: "HTML.br")
+public typealias br = HTML.br
 
-public typealias button = HTML.Button.Element
+@available(*, deprecated, renamed: "HTML.button")
+public typealias button = HTML.button
 
-public typealias canvas = HTML.Canvas.Element
+@available(*, deprecated, renamed: "HTML.canvas")
+public typealias canvas = HTML.canvas
 
-public typealias caption = HTML.Caption.Element
+@available(*, deprecated, renamed: "HTML.caption")
+public typealias caption = HTML.caption
 
-public typealias center = HTML.Center.Element
+@available(*, deprecated, renamed: "HTML.center")
+public typealias center = HTML.center
 
-public typealias cite = HTML.Cite.Element
+@available(*, deprecated, renamed: "HTML.cite")
+public typealias cite = HTML.cite
 
-public typealias code = HTML.Code.Element
+@available(*, deprecated, renamed: "HTML.code")
+public typealias code = HTML.code
 
-public typealias col = HTML.TableColumn.Element
+@available(*, deprecated, renamed: "HTML.col")
+public typealias col = HTML.col
 
-public typealias colgroup = HTML.TableColumnGroup.Element
+@available(*, deprecated, renamed: "HTML.colgroup")
+public typealias colgroup = HTML.colgroup
 
-public typealias data = HTML.Data.Element
+@available(*, deprecated, renamed: "HTML.data")
+public typealias data = HTML.data
 
-public typealias datalist = HTML.DataList.Element
+@available(*, deprecated, renamed: "HTML.datalist")
+public typealias datalist = HTML.datalist
 
-public typealias dd = HTML.DescriptionDetails.Element
+@available(*, deprecated, renamed: "HTML.dd")
+public typealias dd = HTML.dd
 
-public typealias del = HTML.Del.Element
+@available(*, deprecated, renamed: "HTML.del")
+public typealias del = HTML.del
 
-public typealias details = HTML.Details.Element
+@available(*, deprecated, renamed: "HTML.details")
+public typealias details = HTML.details
 
-public typealias dfn = HTML.Definition.Element
+@available(*, deprecated, renamed: "HTML.dfn")
+public typealias dfn = HTML.dfn
 
-public typealias dialog = HTML.Dialog.Element
+@available(*, deprecated, renamed: "HTML.dialog")
+public typealias dialog = HTML.dialog
 
-@available(*, deprecated, message: "Use <ul> instead.")
-public typealias dir = HTML.Directory.Element
+@available(*, deprecated, renamed: "HTML.dir")
+public typealias dir = HTML.dir
 
-public typealias div = HTML.ContentDivision.Element
+@available(*, deprecated, renamed: "HTML.div")
+public typealias div = HTML.div
 
-public typealias dl = HTML.DescriptionList.Element
+@available(*, deprecated, renamed: "HTML.dl")
+public typealias dl = HTML.dl
 
-public typealias dt = HTML.DescriptionTerm.Element
+@available(*, deprecated, renamed: "HTML.dt")
+public typealias dt = HTML.dt
 
-public typealias em = HTML.Emphasis.Element
+@available(*, deprecated, renamed: "HTML.em")
+public typealias em = HTML.em
 
-public typealias embed = HTML.Embed.Element
+@available(*, deprecated, renamed: "HTML.embed")
+public typealias embed = HTML.embed
 
-public typealias fencedframe = HTML.FencedFrame.Element
+@available(*, deprecated, renamed: "HTML.fencedframe")
+public typealias fencedframe = HTML.fencedframe
 
-public typealias fieldset = HTML.FieldSet.Element
+@available(*, deprecated, renamed: "HTML.fieldset")
+public typealias fieldset = HTML.fieldset
 
-public typealias figcaption = HTML.FigureCaption.Element
+@available(*, deprecated, renamed: "HTML.figcaption")
+public typealias figcaption = HTML.figcaption
 
-public typealias figure = HTML.Figure.Element
+@available(*, deprecated, renamed: "HTML.figure")
+public typealias figure = HTML.figure
 
-@available(*, deprecated, message: "Use CSS for font styling instead.")
-public typealias font = HTML.Font.Element
+@available(*, deprecated, renamed: "HTML.font")
+public typealias font = HTML.font
 
-public typealias footer = HTML.Footer.Element
+@available(*, deprecated, renamed: "HTML.footer")
+public typealias footer = HTML.footer
 
-public typealias form = HTML.Form.Element
+@available(*, deprecated, renamed: "HTML.form")
+public typealias form = HTML.form
 
-public typealias frame = HTML.Frame.Element
+@available(*, deprecated, renamed: "HTML.frame")
+public typealias frame = HTML.frame
 
-@available(*, deprecated, message: "Use <iframe> and modern CSS layout instead.")
-public typealias frameset = HTML.Frameset.Element
+@available(*, deprecated, renamed: "HTML.frameset")
+public typealias frameset = HTML.frameset
 
-public typealias h1 = HTML.H1.Element
-public typealias h2 = HTML.H2.Element
-public typealias h3 = HTML.H3.Element
-public typealias h4 = HTML.H4.Element
-public typealias h5 = HTML.H5.Element
-public typealias h6 = HTML.H6.Element
+@available(*, deprecated, renamed: "HTML.h1")
+public typealias h1 = HTML.h1
 
-public typealias head = HTML.Head.Element
+@available(*, deprecated, renamed: "HTML.h2")
+public typealias h2 = HTML.h2
 
-public typealias header = HTML.Header.Element
+@available(*, deprecated, renamed: "HTML.h3")
+public typealias h3 = HTML.h3
 
-public typealias hgroup = HTML.HeadingGroup.Element
+@available(*, deprecated, renamed: "HTML.h4")
+public typealias h4 = HTML.h4
 
-public typealias hr = HTML.ThematicBreak.Element
+@available(*, deprecated, renamed: "HTML.h5")
+public typealias h5 = HTML.h5
 
-public typealias html = HTML.HtmlRoot.Element
+@available(*, deprecated, renamed: "HTML.h6")
+public typealias h6 = HTML.h6
 
-public typealias i = HTML.IdiomaticText.Element
+@available(*, deprecated, renamed: "HTML.head")
+public typealias head = HTML.head
 
-public typealias iframe = HTML.InlineFrame.Element
+@available(*, deprecated, renamed: "HTML.header")
+public typealias header = HTML.header
 
-public typealias img = HTML.Image.Element
+@available(*, deprecated, renamed: "HTML.hgroup")
+public typealias hgroup = HTML.hgroup
 
-public typealias input = HTML.Input.Element
+@available(*, deprecated, renamed: "HTML.hr")
+public typealias hr = HTML.hr
 
-public typealias ins = HTML.InsertedText.Element
+@available(*, deprecated, renamed: "HTML.html")
+public typealias html = HTML.html
 
-public typealias kbd = HTML.KeyboardInput.Element
+@available(*, deprecated, renamed: "HTML.i")
+public typealias i = HTML.i
 
-public typealias label = HTML.Label.Element
+@available(*, deprecated, renamed: "HTML.iframe")
+public typealias iframe = HTML.iframe
 
-public typealias legend = HTML.Legend.Element
+@available(*, deprecated, renamed: "HTML.img")
+public typealias img = HTML.img
 
-public typealias li = HTML.ListItem.Element
+@available(*, deprecated, renamed: "HTML.input")
+public typealias input = HTML.input
 
-public typealias link = HTML.Link.Element
+@available(*, deprecated, renamed: "HTML.ins")
+public typealias ins = HTML.ins
 
-public typealias main = HTML.Main.Element
+@available(*, deprecated, renamed: "HTML.kbd")
+public typealias kbd = HTML.kbd
 
-public typealias map = HTML.Map.Element
+@available(*, deprecated, renamed: "HTML.label")
+public typealias label = HTML.label
 
-public typealias mark = HTML.Mark.Element
+@available(*, deprecated, renamed: "HTML.legend")
+public typealias legend = HTML.legend
 
-@available(*, deprecated, message: "Use CSS animations instead.")
-public typealias marquee = HTML.Marquee.Element
+@available(*, deprecated, renamed: "HTML.li")
+public typealias li = HTML.li
 
-public typealias menu = HTML.Menu.Element
+@available(*, deprecated, renamed: "HTML.link")
+public typealias link = HTML.link
 
-public typealias meta = HTML.Meta.Element
+@available(*, deprecated, renamed: "HTML.main")
+public typealias main = HTML.main
 
-public typealias meter = HTML.Meter.Element
+@available(*, deprecated, renamed: "HTML.map")
+public typealias map = HTML.map
 
-public typealias nav = HTML.NavigationSection.Element
+@available(*, deprecated, renamed: "HTML.mark")
+public typealias mark = HTML.mark
 
-@available(*, deprecated, message: "Use CSS property 'white-space: nowrap' instead.")
-public typealias nobr = HTML.NoBr.Element
+@available(*, deprecated, renamed: "HTML.marquee")
+public typealias marquee = HTML.marquee
 
-@available(*, deprecated, message: "The <noembed> element is deprecated. Modern browsers support <embed>.")
-public typealias noembed = HTML.EmbedFallback.Element
+@available(*, deprecated, renamed: "HTML.menu")
+public typealias menu = HTML.menu
 
-@available(
-    *,
-    deprecated,
-    message: "The noframes element is obsolete and shouldn't be used in modern web development"
-)
-public typealias noframes = HTML.FrameFallback.Element
+@available(*, deprecated, renamed: "HTML.meta")
+public typealias meta = HTML.meta
 
-public typealias noscript = HTML.Noscript.Element
+@available(*, deprecated, renamed: "HTML.meter")
+public typealias meter = HTML.meter
 
-public typealias object = HTML.ExternalObject.Element
+@available(*, deprecated, renamed: "HTML.nav")
+public typealias nav = HTML.nav
 
-public typealias ol = HTML.OrderedList.Element
+@available(*, deprecated, renamed: "HTML.nobr")
+public typealias nobr = HTML.nobr
 
-public typealias optgroup = HTML.OptionGroup.Element
+@available(*, deprecated, renamed: "HTML.noembed")
+public typealias noembed = HTML.noembed
 
-public typealias option = HTML.Option.Element
+@available(*, deprecated, renamed: "HTML.noframes")
+public typealias noframes = HTML.noframes
 
-public typealias output = HTML.Output.Element
+@available(*, deprecated, renamed: "HTML.noscript")
+public typealias noscript = HTML.noscript
 
-public typealias p = HTML.Paragraph.Element
+@available(*, deprecated, renamed: "HTML.object")
+public typealias object = HTML.object
 
-@available(*, deprecated, message: "Plugin-based content is deprecated. Use modern web standards instead.")
-public typealias param = HTML.Param.Element
+@available(*, deprecated, renamed: "HTML.ol")
+public typealias ol = HTML.ol
 
-public typealias picture = HTML.Picture.Element
+@available(*, deprecated, renamed: "HTML.optgroup")
+public typealias optgroup = HTML.optgroup
 
-@available(
-    *,
-    deprecated,
-    message: "The <plaintext> element is deprecated. Use <pre> or <code> instead."
-)
-public typealias plaintext = HTML.PlainText.Element
+@available(*, deprecated, renamed: "HTML.option")
+public typealias option = HTML.option
 
-public typealias pre = HTML.PreformattedText.Element
+@available(*, deprecated, renamed: "HTML.output")
+public typealias output = HTML.output
 
-public typealias progress = HTML.ProgressIndicator.Element
+@available(*, deprecated, renamed: "HTML.p")
+public typealias p = HTML.p
 
-public typealias q = HTML.InlineQuotation.Element
+@available(*, deprecated, renamed: "HTML.param")
+public typealias param = HTML.param
 
-public typealias rb = HTML.RubyBase.Element
+@available(*, deprecated, renamed: "HTML.picture")
+public typealias picture = HTML.picture
 
-public typealias rp = HTML.RubyParenthesis.Element
+@available(*, deprecated, renamed: "HTML.plaintext")
+public typealias plaintext = HTML.plaintext
 
-public typealias rt = HTML.RubyText.Element
+@available(*, deprecated, renamed: "HTML.pre")
+public typealias pre = HTML.pre
 
-public typealias rtc = HTML.RubyTextContainer.Element
+@available(*, deprecated, renamed: "HTML.progress")
+public typealias progress = HTML.progress
 
-public typealias ruby = HTML.Ruby.Element
+@available(*, deprecated, renamed: "HTML.q")
+public typealias q = HTML.q
 
-public typealias s = HTML.Strikethrough.Element
+@available(*, deprecated, renamed: "HTML.rb")
+public typealias rb = HTML.rb
 
-public typealias samp = HTML.Samp.Element
+@available(*, deprecated, renamed: "HTML.rp")
+public typealias rp = HTML.rp
 
-public typealias script = HTML.Script.Element
+@available(*, deprecated, renamed: "HTML.rt")
+public typealias rt = HTML.rt
 
-public typealias search = HTML.Search.Element
+@available(*, deprecated, renamed: "HTML.rtc")
+public typealias rtc = HTML.rtc
 
-public typealias section = HTML.Section.Element
+@available(*, deprecated, renamed: "HTML.ruby")
+public typealias ruby = HTML.ruby
 
-public typealias select = HTML.Select.Element
+@available(*, deprecated, renamed: "HTML.s")
+public typealias s = HTML.s
 
-public typealias slot = HTML.WebComponentSlot.Element
+@available(*, deprecated, renamed: "HTML.samp")
+public typealias samp = HTML.samp
 
-public typealias small = HTML.Small.Element
+@available(*, deprecated, renamed: "HTML.script")
+public typealias script = HTML.script
 
-public typealias source = HTML.Source.Element
+@available(*, deprecated, renamed: "HTML.search")
+public typealias search = HTML.search
 
-public typealias span = HTML.ContentSpan.Element
+@available(*, deprecated, renamed: "HTML.section")
+public typealias section = HTML.section
 
-@available(*, deprecated, message: "Use <s> for generic strikethrough or <del> for deleted text.")
-public typealias strike = HTML.Strike.Element
+@available(*, deprecated, renamed: "HTML.select")
+public typealias select = HTML.select
 
-public typealias strong = HTML.StrongImportance.Element
+@available(*, deprecated, renamed: "HTML.slot")
+public typealias slot = HTML.slot
 
-public typealias style = HTML.Style.Element
+@available(*, deprecated, renamed: "HTML.small")
+public typealias small = HTML.small
 
-public typealias sub = HTML.Subscript.Element
+@available(*, deprecated, renamed: "HTML.source")
+public typealias source = HTML.source
 
-public typealias summary = HTML.DisclosureSummary.Element
+@available(*, deprecated, renamed: "HTML.span")
+public typealias span = HTML.span
 
-public typealias sup = HTML.Superscript.Element
+@available(*, deprecated, renamed: "HTML.strike")
+public typealias strike = HTML.strike
 
-public typealias table = HTML.Table.Element
+@available(*, deprecated, renamed: "HTML.strong")
+public typealias strong = HTML.strong
 
-public typealias tbody = HTML.TableBody.Element
+@available(*, deprecated, renamed: "HTML.style")
+public typealias style = HTML.style
 
-public typealias td = HTML.TableDataCell.Element
+@available(*, deprecated, renamed: "HTML.sub")
+public typealias sub = HTML.sub
 
-public typealias template = HTML.ContentTemplate.Element
+@available(*, deprecated, renamed: "HTML.summary")
+public typealias summary = HTML.summary
 
-public typealias textarea = HTML.Textarea.Element
+@available(*, deprecated, renamed: "HTML.sup")
+public typealias sup = HTML.sup
 
-public typealias tfoot = HTML.TableFoot.Element
+@available(*, deprecated, renamed: "HTML.table")
+public typealias table = HTML.table
 
-public typealias th = HTML.TableHeader.Element
+@available(*, deprecated, renamed: "HTML.tbody")
+public typealias tbody = HTML.tbody
 
-public typealias thead = HTML.TableHead.Element
+@available(*, deprecated, renamed: "HTML.td")
+public typealias td = HTML.td
 
-public typealias time = HTML.Time.Element
+@available(*, deprecated, renamed: "HTML.template")
+public typealias template = HTML.template
 
-public typealias title = HTML.Title.Element
+@available(*, deprecated, renamed: "HTML.textarea")
+public typealias textarea = HTML.textarea
 
-public typealias tr = HTML.TableRow.Element
+@available(*, deprecated, renamed: "HTML.tfoot")
+public typealias tfoot = HTML.tfoot
 
-public typealias track = HTML.Track.Element
+@available(*, deprecated, renamed: "HTML.th")
+public typealias th = HTML.th
 
-public typealias tt = HTML.TeletypeText.Element
+@available(*, deprecated, renamed: "HTML.thead")
+public typealias thead = HTML.thead
 
-public typealias u = HTML.UnarticulatedAnnotation.Element
+@available(*, deprecated, renamed: "HTML.time")
+public typealias time = HTML.time
 
-public typealias underline = HTML.UnarticulatedAnnotation.Element
+@available(*, deprecated, renamed: "HTML.title")
+public typealias title = HTML.title
 
-public typealias ul = HTML.UnorderedList.Element
+@available(*, deprecated, renamed: "HTML.tr")
+public typealias tr = HTML.tr
 
-public typealias `var` = HTML.Variable.Element
+@available(*, deprecated, renamed: "HTML.track")
+public typealias track = HTML.track
 
-public typealias video = HTML.Video.Element
+@available(*, deprecated, renamed: "HTML.tt")
+public typealias tt = HTML.tt
 
-public typealias wbr = HTML.LineBreakOpportunity.Element
+@available(*, deprecated, renamed: "HTML.u")
+public typealias u = HTML.u
+
+@available(*, deprecated, renamed: "HTML.underline")
+public typealias underline = HTML.underline
+
+@available(*, deprecated, renamed: "HTML.ul")
+public typealias ul = HTML.ul
+
+@available(*, deprecated, renamed: "HTML.var")
+public typealias `var` = HTML.`var`
+
+@available(*, deprecated, renamed: "HTML.video")
+public typealias video = HTML.video
+
+@available(*, deprecated, renamed: "HTML.wbr")
+public typealias wbr = HTML.wbr

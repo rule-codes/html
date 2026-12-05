@@ -1,6 +1,5 @@
 #if CSS
     public import CSS
-    public import Theme
 
     extension W3C.CSS.Stylesheet {
         /// The theme's custom properties, and the scheme the page is drawn in.
@@ -26,35 +25,6 @@
                     dark + HTML.Empty().css.colorScheme(.dark).declared.map(\.declaration)
                 ),
             ])
-        }
-    }
-
-    extension HTML.Theme.Palette {
-        /// One declaration per color, in the order the palette lists them.
-        public static func declarations(
-            _ palette: Self,
-            in theme: Theme::Theme
-        ) -> [W3C.CSS.Declaration] {
-            typealias Variable = HTML.Theme.Variable
-            let colors: [(Variable.Color, DarkModeColor)] = [
-                (Variable.page, palette.page),
-                (Variable.surface, palette.surface),
-                (Variable.deep, palette.deep),
-                (Variable.raised, palette.raised),
-                (Variable.ink, palette.ink),
-                (Variable.soft, palette.soft),
-                (Variable.faint, palette.faint),
-                (Variable.line, palette.line),
-                (Variable.onInk, palette.onInk),
-                (Variable.accent, palette.accent),
-                (Variable.focus, palette.focus),
-                (Variable.ok, palette.ok),
-                (Variable.warn, palette.warn),
-                (Variable.danger, palette.danger),
-            ]
-            return colors.map { variable, color in
-                variable(theme == .light ? color.light : color.dark)
-            }
         }
     }
 #endif
