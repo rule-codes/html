@@ -1,7 +1,7 @@
 #if CSS
     import HTML
     import HTML_CSS
-    import RFC_5646
+    import IETF_RFC_5646
     import Testing
     import Theme
 

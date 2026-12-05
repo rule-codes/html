@@ -1,5 +1,5 @@
 #if Memory
-    public import Byte_Test_Support
+    public import Byte
     public import HTML_DOM
 
     extension WHATWG.HTML.DOM {

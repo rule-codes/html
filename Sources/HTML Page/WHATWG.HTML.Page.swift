@@ -2,7 +2,6 @@
     import Ordinal
     public import WHATWG_HTML
     public import WHATWG_URL
-    import WHATWG_HTML_Shared
     import WHATWG_HTML_Tokenizer
 
     extension WHATWG.HTML {

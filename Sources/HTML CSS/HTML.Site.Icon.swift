@@ -1,5 +1,5 @@
 #if CSS
-    public import CSS
+    import CSS
 
     extension HTML.Site {
         /// The site's icon: its address and, where the address does not say, its media type.

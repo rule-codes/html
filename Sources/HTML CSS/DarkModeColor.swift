@@ -1,7 +1,7 @@
 #if CSS
     public import CSS
     import CSS_Theming
-    import HTML_Rendering
+    import HTML_Render
 
     @available(*, deprecated, renamed: "DarkModeColor")
     public typealias HTMLColor = DarkModeColor

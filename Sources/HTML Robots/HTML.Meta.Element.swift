@@ -1,6 +1,6 @@
 #if GoogleRobotsMetaTag
     public import Google_Robots_Meta_Tag
-    public import HTML_Rendering
+    public import HTML_Render
     public import HTML
 
     extension HTML.Meta.Element {

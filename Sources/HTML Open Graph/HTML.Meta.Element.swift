@@ -1,5 +1,5 @@
 #if OgpMeOpenGraph
-    public import HTML_Rendering
+    public import HTML_Render
     public import HTML
     public import Ogp_Me_Open_Graph
 

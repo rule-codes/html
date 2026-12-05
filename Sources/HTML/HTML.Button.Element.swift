@@ -1,11 +1,10 @@
 import WHATWG_HTML
-import WHATWG_HTML_Elements
 
 extension HTML.Button.Element {
     @HTML.Builder
     public static func submit(
         disabled: HTML.Disabled.Attribute? = nil,
-        form: HTML.Form.Attribute.ID? = nil,
+        form: HTML.Id.Attribute? = nil,
         name: HTML.Name.Attribute? = nil,
         value: HTML.Value.Attribute<String>? = nil,
         autofocus: HTML.Autofocus.Attribute? = nil,

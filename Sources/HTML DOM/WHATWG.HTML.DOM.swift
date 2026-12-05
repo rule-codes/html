@@ -1,5 +1,5 @@
 #if DOM
-    public import HTML_Rendering
+    public import HTML_Render
 
     extension WHATWG.HTML {
         public enum DOM {}

@@ -1,5 +1,5 @@
 #if CSS
-    public import CSS
+    import CSS
 
     extension HTML.Site {
         /// The site's style sheet: a file the page links to, or text the page holds.

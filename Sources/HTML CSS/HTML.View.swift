@@ -1,7 +1,7 @@
 #if CSS
     public import CSS
     import CSS_Theming
-    import HTML_Rendering
+    import HTML_Render
 
     extension HTML.View {
         /// Sets the style attribute from typed CSS declarations, written with the `.css` chain.

@@ -1,5 +1,5 @@
 import ECMA_262
-import HTML_Rendering
+import HTML_Render
 
 extension String.StringInterpolation {
     public mutating func appendInterpolation(html value: some HTML.View) {

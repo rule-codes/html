@@ -1,7 +1,7 @@
 #if SVG && CSS
     public import CSS
     public import HTML
-    public import SVG_Rendering
+    public import SVG_Render
 
     extension SVG.View {
         /// Sets the style attribute from typed CSS declarations, written with the `.css` chain.

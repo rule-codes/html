@@ -1,4 +1,4 @@
-import HTML_Rendering
+import HTML_Render
 
 extension HTML.View {
     public func onclick(_ content: String) -> some HTML.View {

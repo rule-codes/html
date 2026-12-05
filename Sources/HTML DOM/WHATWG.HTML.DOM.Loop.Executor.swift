@@ -1,7 +1,7 @@
 #if DOM
     #if arch(wasm32)
-        import Executor_Hosted
-        import Executor_Primitive
+        import Executor
+        import Executor
         @_spi(ExperimentalCustomExecutors) import _Concurrency
 
         extension WHATWG.HTML.DOM.Loop {
@@ -9,7 +9,7 @@
             // swift-linter:disable:next unchecked sendable without reason
             // REASON: the page's one thread is the only caller; the base class is unchecked Sendable for the same reason,
             // and a subclass of an unchecked Sendable class must state the conformance again.
-            final class Executor: Executor_Primitive::Executor.Hosted, @unchecked Sendable {}
+            final class Executor: Executor::Executor.Hosted, @unchecked Sendable {}
         }
 
         extension WHATWG.HTML.DOM.Loop.Executor: MainExecutor {

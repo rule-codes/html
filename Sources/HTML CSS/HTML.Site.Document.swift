@@ -1,7 +1,7 @@
 #if CSS
     public import CSS
     import HTML
-    public import RFC_5646
+    public import IETF_RFC_5646
 
     extension HTML.Site {
         /// A page of the site: the doctype, the root with its language, and a head that holds, in

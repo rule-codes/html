@@ -1,4 +1,4 @@
-import HTML_Rendering
+import HTML_Render
 import WHATWG_HTML
 
 extension HTML.Meta.Element {

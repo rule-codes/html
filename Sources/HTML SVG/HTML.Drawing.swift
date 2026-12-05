@@ -1,14 +1,13 @@
 #if SVG
     import Byte
-    public import HTML_Rendering
+    public import HTML_Render
     public import HTML
     import IETF_RFC_4648
     public import SVG
-    import SVG_Rendering
+    import SVG_Render
     import W3C_SVG
-    import WHATWG_Form_URL_Encoded
-    import WHATWG_HTML_Elements
-    import WHATWG_HTML_MediaAttributes
+    import WHATWG_URL_Form_Encoding
+    import WHATWG_HTML
 
     /// An SVG drawing placed inside an HTML page.
     ///

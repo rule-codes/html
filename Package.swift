@@ -83,7 +83,7 @@ let package = Package(
         ),
         .package(url: "https://github.com/rule-codes/binary", branch: "main", traits: ["Serializer"]),
         .package(url: "https://github.com/rule-codes/renderer", branch: "main", traits: ["Byte"]),
-        .package(url: "https://github.com/rule-codes/observer", branch: "main", traits: ["Tracking"]),
+        .package(url: "https://github.com/rule-codes/observer", branch: "main", traits: ["SwiftSyntax"]),
         .package(url: "https://github.com/rule-codes/whatwg-dom", branch: "main"),
         .package(url: "https://github.com/rule-codes/sequence", branch: "main"),
         .package(url: "https://github.com/rule-codes/optic", branch: "main"),
@@ -108,12 +108,11 @@ let package = Package(
         .target(
             name: "HTML",
             dependencies: [
-                .product(name: "HTML Rendering", package: "html-render"),
-                .product(name: "Markdown HTML Rendering", package: "markdown-html-render"),
+                .product(name: "HTML Render", package: "html-render"),
+                .product(name: "Markdown HTML Render", package: "markdown-html-render"),
                 .product(name: "ECMA 262", package: "ecma-262"),
                 .product(name: "WHATWG HTML", package: "whatwg-html"),
-                .product(name: "WHATWG HTML Elements", package: "whatwg-html"),
-                .product(name: "RFC 5646", package: "ietf-rfc-5646"),
+                .product(name: "IETF RFC 5646", package: "ietf-rfc-5646"),
                 .product(name: "Translating", package: "translating"),
                 .product(name: "Translating Dependencies", package: "translating"),
             ],
@@ -125,7 +124,7 @@ let package = Package(
             name: "HTML CSS",
             dependencies: [
                 .target(name: "HTML"),
-                .product(name: "HTML Rendering", package: "html-render"),
+                .product(name: "HTML Render", package: "html-render"),
                 .product(name: "CSS", package: "css"),
                 .product(name: "CSS Theming", package: "css"),
                 .product(name: "W3C CSS", package: "w3c-css"),
@@ -133,23 +132,21 @@ let package = Package(
                 .product(name: "Color W3C CSS", package: "color"),
                 .product(name: "WHATWG HTML", package: "whatwg-html"),
                 .product(name: "Theme", package: "theme"),
-                .product(name: "RFC 5646", package: "ietf-rfc-5646"),
+                .product(name: "IETF RFC 5646", package: "ietf-rfc-5646"),
             ]
         ),
         .target(
             name: "HTML SVG",
             dependencies: [
                 .target(name: "HTML"),
-                .product(name: "HTML Rendering", package: "html-render"),
+                .product(name: "HTML Render", package: "html-render"),
                 .product(name: "WHATWG HTML", package: "whatwg-html"),
                 .product(name: "CSS", package: "css"),
                 .product(name: "SVG", package: "svg"),
-                .product(name: "SVG Rendering", package: "svg-render"),
+                .product(name: "SVG Render", package: "svg-render"),
                 .product(name: "W3C SVG", package: "w3c-svg"),
                 .product(name: "IETF RFC 4648", package: "ietf-rfc-4648"),
-                .product(name: "WHATWG Form URL Encoded", package: "whatwg-url"),
-                .product(name: "WHATWG HTML Elements", package: "whatwg-html"),
-                .product(name: "WHATWG HTML MediaAttributes", package: "whatwg-html"),
+                .product(name: "WHATWG URL Form Encoding", package: "whatwg-url"),
                 .product(name: "Byte", package: "byte"),
             ]
         ),
@@ -157,7 +154,7 @@ let package = Package(
             name: "HTML Robots",
             dependencies: [
                 .target(name: "HTML"),
-                .product(name: "HTML Rendering", package: "html-render"),
+                .product(name: "HTML Render", package: "html-render"),
                 .product(name: "WHATWG HTML", package: "whatwg-html"),
                 .product(name: "Google Robots Meta Tag", package: "google-robots-meta-tag"),
             ]
@@ -166,7 +163,7 @@ let package = Package(
             name: "HTML Open Graph",
             dependencies: [
                 .target(name: "HTML"),
-                .product(name: "HTML Rendering", package: "html-render"),
+                .product(name: "HTML Render", package: "html-render"),
                 .product(name: "WHATWG HTML", package: "whatwg-html"),
                 .product(name: "Ogp Me Open Graph", package: "ogp-me-open-graph"),
             ]
@@ -175,7 +172,6 @@ let package = Package(
             name: "HTML Page",
             dependencies: [
                 .product(name: "WHATWG HTML", package: "whatwg-html"),
-                .product(name: "WHATWG HTML Shared", package: "whatwg-html"),
                 .product(name: "WHATWG HTML Tokenizer", package: "whatwg-html"),
                 .product(name: "WHATWG URL", package: "whatwg-url"),
                 .product(name: "Ordinal", package: "ordinal"),
@@ -184,15 +180,14 @@ let package = Package(
         .target(
             name: "HTML DOM",
             dependencies: [
-                .product(name: "HTML Rendering", package: "html-render"),
+                .product(name: "HTML Render", package: "html-render"),
                 .product(name: "Observer", package: "observer"),
                 .product(name: "WHATWG DOM", package: "whatwg-dom"),
                 .product(name: "Sequence", package: "sequence"),
                 .product(name: "Ordinal", package: "ordinal"),
                 .product(name: "Byte", package: "byte"),
                 .product(name: "Binary", package: "binary"),
-                .product(name: "Executor Hosted", package: "executor"),
-                .product(name: "Executor Primitive", package: "executor"),
+                .product(name: "Executor", package: "executor"),
                 .product(name: "Renderer Document", package: "renderer"),
             ],
             swiftSettings: [
@@ -203,8 +198,8 @@ let package = Package(
             name: "HTML DOM Test Support",
             dependencies: [
                 .target(name: "HTML DOM"),
-                .product(name: "Byte Test Support", package: "byte"),
-                .product(name: "Binary Test Support", package: "binary"),
+                .product(name: "Byte", package: "byte"),
+                .product(name: "Binary", package: "binary"),
             ],
             path: "Tests/Support"
         ),
@@ -235,10 +230,10 @@ let package = Package(
                 .target(name: "HTML SVG"),
                 .target(name: "HTML Robots"),
                 .target(name: "HTML Open Graph"),
-                .product(name: "HTML Rendering Core Test Support", package: "html-render"),
+                .product(name: "HTML Render Test Support", package: "html-render"),
                 .product(name: "Theme", package: "theme"),
                 .product(name: "WHATWG HTML Tokenizer", package: "whatwg-html"),
-                .product(name: "RFC 5646", package: "ietf-rfc-5646"),
+                .product(name: "IETF RFC 5646", package: "ietf-rfc-5646"),
                 .product(name: "IETF RFC 4648", package: "ietf-rfc-4648"),
             ],
             path: "Tests/HTML Tests"

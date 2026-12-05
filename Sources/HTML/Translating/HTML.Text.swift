@@ -1,4 +1,4 @@
-import HTML_Rendering
+import HTML_Render
 
 #if TRANSLATING
     public import Translating

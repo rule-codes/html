@@ -1,5 +1,5 @@
 #if CSS
-    public import CSS
+    import CSS
 
     extension HTML.Site.Document {
         /// Whether a search engine may index the page: `index`, or `noindex`, which the page's head

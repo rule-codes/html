@@ -1,6 +1,6 @@
 #if DOM
     #if arch(wasm32)
-        import Executor_Hosted
+        import Executor
         @_spi(ExperimentalCustomExecutors) import _Concurrency
     #endif
 
