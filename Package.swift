@@ -36,7 +36,7 @@ let package = Package(
         ),
         .trait(
             name: "OgpMeOpenGraph",
-            description: "HTML Open Graph: the Open Graph meta elements of an Ogp.Object"
+            description: "HTML Open Graph: the Open Graph meta elements of an Ogp.OpenGraph.Object"
         ),
         .trait(
             name: "WhatwgUrl",
@@ -165,7 +165,7 @@ let package = Package(
                 .target(name: "HTML"),
                 .product(name: "HTML Render", package: "html-render"),
                 .product(name: "WHATWG HTML", package: "whatwg-html"),
-                .product(name: "Ogp Me Open Graph", package: "ogp-me-open-graph"),
+                .product(name: "Ogp Open Graph", package: "ogp-me-open-graph"),
             ]
         ),
         .target(
