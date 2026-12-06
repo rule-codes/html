@@ -19,8 +19,8 @@
     extension HTML.View {
 
         public func gradient(
-            bottom: DarkModeColor,
-            top: DarkModeColor
+            bottom: CSS.Color,
+            top: CSS.Color
         ) -> some HTML.View {
             self
                 .css
@@ -37,9 +37,9 @@
         }
 
         public func gradient(
-            bottom: DarkModeColor,
-            middle: DarkModeColor,
-            top: DarkModeColor
+            bottom: CSS.Color,
+            middle: CSS.Color,
+            top: CSS.Color
         ) -> some HTML.View {
             self
                 .css

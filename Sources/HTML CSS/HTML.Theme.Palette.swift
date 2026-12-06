@@ -10,46 +10,46 @@
         /// names, so a style reads `.variable(HTML.Theme.Variable.ink)` and never a color.
         public struct Palette: Sendable, Hashable {
             /// The page behind everything.
-            public var page: DarkModeColor
+            public var page: CSS.Color
             /// A surface on the page: a card, a field, a sidebar.
-            public var surface: DarkModeColor
+            public var surface: CSS.Color
             /// A surface set deeper than `surface`: a pressed or selected one.
-            public var deep: DarkModeColor
+            public var deep: CSS.Color
             /// A surface raised above the page: a menu, a dialog.
-            public var raised: DarkModeColor
+            public var raised: CSS.Color
             /// Text and lines drawn at full strength, and a filled button.
-            public var ink: DarkModeColor
+            public var ink: CSS.Color
             /// Text that says less: a hint, a caption.
-            public var soft: DarkModeColor
+            public var soft: CSS.Color
             /// Text that says least: a placeholder, a disabled control.
-            public var faint: DarkModeColor
+            public var faint: CSS.Color
             /// A rule or a border.
-            public var line: DarkModeColor
+            public var line: CSS.Color
             /// Text and glyphs on `ink`.
-            public var onInk: DarkModeColor
+            public var onInk: CSS.Color
             /// The one color the site is known by.
-            public var accent: DarkModeColor
+            public var accent: CSS.Color
             /// The ring around what has the keyboard's focus.
-            public var focus: DarkModeColor
-            public var ok: DarkModeColor
-            public var warn: DarkModeColor
-            public var danger: DarkModeColor
+            public var focus: CSS.Color
+            public var ok: CSS.Color
+            public var warn: CSS.Color
+            public var danger: CSS.Color
 
             public init(
-                page: DarkModeColor,
-                surface: DarkModeColor,
-                deep: DarkModeColor,
-                raised: DarkModeColor,
-                ink: DarkModeColor,
-                soft: DarkModeColor,
-                faint: DarkModeColor,
-                line: DarkModeColor,
-                onInk: DarkModeColor,
-                accent: DarkModeColor,
-                focus: DarkModeColor,
-                ok: DarkModeColor,
-                warn: DarkModeColor,
-                danger: DarkModeColor
+                page: CSS.Color,
+                surface: CSS.Color,
+                deep: CSS.Color,
+                raised: CSS.Color,
+                ink: CSS.Color,
+                soft: CSS.Color,
+                faint: CSS.Color,
+                line: CSS.Color,
+                onInk: CSS.Color,
+                accent: CSS.Color,
+                focus: CSS.Color,
+                ok: CSS.Color,
+                warn: CSS.Color,
+                danger: CSS.Color
             ) {
                 self.page = page
                 self.surface = surface
@@ -76,7 +76,7 @@
             in theme: Theme::Theme
         ) -> [W3C.CSS.Declaration] {
             typealias Variable = HTML.Theme.Variable
-            let colors: [(Variable.Color, DarkModeColor)] = [
+            let colors: [(Variable.Color, CSS.Color)] = [
                 (Variable.page, palette.page),
                 (Variable.surface, palette.surface),
                 (Variable.deep, palette.deep),

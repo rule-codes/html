@@ -202,7 +202,7 @@
                     HTML.h1 { "SVG Integration" }
                         .css
                         .fontSize(.px(24))
-                        .color(DarkModeColor(light: .hex("333333"), dark: .hex("cccccc")))
+                        .color(CSS.Color(light: .hex("333333"), dark: .hex("cccccc")))
 
                     HTML.Drawing {
                         svg(width: 200, height: 200) {

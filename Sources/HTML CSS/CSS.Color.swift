@@ -3,13 +3,13 @@
     import CSS_Theming
     import HTML_Render
 
-    extension DarkModeColor {
+    extension CSS.Color {
         private typealias sRGB = IEC.`61966`.`2`.`1`.SRGB
 
         public static func midpoint(
-            from color1: DarkModeColor,
-            to color2: DarkModeColor
-        ) -> DarkModeColor? {
+            from color1: CSS.Color,
+            to color2: CSS.Color
+        ) -> CSS.Color? {
             func midpoint(
                 _ c1: W3C.CSS.Color,
                 _ c2: W3C.CSS.Color
@@ -27,10 +27,10 @@
             let darkMid = midpoint(color1.dark, color2.dark)
 
             guard let light = lightMid, let dark = darkMid else { return nil }
-            return DarkModeColor(light: light, dark: dark)
+            return CSS.Color(light: light, dark: dark)
         }
 
-        public static func readable(on backgroundColor: DarkModeColor) -> Self {
+        public static func readable(on backgroundColor: CSS.Color) -> Self {
             guard let srgb = sRGB(backgroundColor.light) else {
                 return .init(.hex("000000"))
             }
