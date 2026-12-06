@@ -76,8 +76,6 @@ extension HTML {
 
     public typealias embed = HTML.Embed.Element
 
-    public typealias fencedframe = HTML.FencedFrame.Element
-
     public typealias fieldset = HTML.FieldSet.Element
 
     public typealias figcaption = HTML.FigureCaption.Element
@@ -270,8 +268,6 @@ extension HTML {
     public typealias tt = HTML.TeletypeText.Element
 
     public typealias u = HTML.UnarticulatedAnnotation.Element
-
-    public typealias underline = HTML.UnarticulatedAnnotation.Element
 
     public typealias ul = HTML.UnorderedList.Element
 
