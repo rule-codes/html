@@ -1,5 +1,4 @@
 #if Memory
-    public import Byte
     public import HTML_DOM
 
     extension WHATWG.HTML.DOM {

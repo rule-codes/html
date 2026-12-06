@@ -1,7 +1,6 @@
 #if DOM
     #if arch(wasm32)
         import Executor
-        import Executor
         @_spi(ExperimentalCustomExecutors) import _Concurrency
 
         extension WHATWG.HTML.DOM.Loop {

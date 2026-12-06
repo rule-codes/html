@@ -3,9 +3,6 @@
     import CSS_Theming
     import HTML_Render
 
-    @available(*, deprecated, renamed: "DarkModeColor")
-    public typealias HTMLColor = DarkModeColor
-
     extension DarkModeColor {
         private typealias sRGB = IEC.`61966`.`2`.`1`.SRGB
 

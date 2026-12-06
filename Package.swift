@@ -197,9 +197,7 @@ let package = Package(
         .target(
             name: "HTML DOM Test Support",
             dependencies: [
-                .target(name: "HTML DOM"),
-                .product(name: "Byte", package: "byte"),
-                .product(name: "Binary", package: "binary"),
+                .target(name: "HTML DOM")
             ],
             path: "Tests/Support"
         ),
