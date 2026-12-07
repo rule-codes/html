@@ -24,5 +24,25 @@
             }
         }
     }
-
+    extension HTML.Theme {
+        /// Plain system colors: a white or a black page, near-black or near-white ink, and one blue.
+        public static let plain = HTML.Theme(
+            palette: HTML.Theme.Palette(
+                page: .init(light: .hex("ffffff"), dark: .hex("000000")),
+                surface: .init(light: .hex("f5f5f7"), dark: .hex("1c1c1e")),
+                deep: .init(light: .hex("e8e8ed"), dark: .hex("2c2c2e")),
+                raised: .init(light: .hex("ffffff"), dark: .hex("1c1c1e")),
+                ink: .init(light: .hex("1d1d1f"), dark: .hex("f5f5f7")),
+                soft: .init(light: .hex("6e6e73"), dark: .hex("a1a1a6")),
+                faint: .init(light: .hex("86868b"), dark: .hex("6e6e73")),
+                line: .init(light: .hex("d2d2d7"), dark: .hex("424245")),
+                onInk: .init(light: .hex("ffffff"), dark: .hex("1d1d1f")),
+                accent: .init(light: .hex("0071e3"), dark: .hex("4da3ff")),
+                focus: .init(light: .hex("0071e3"), dark: .hex("4da3ff")),
+                ok: .init(light: .hex("1a6b3c"), dark: .hex("7ddc9c")),
+                warn: .init(light: .hex("9a5b00"), dark: .hex("ffb55c")),
+                danger: .init(light: .hex("b3261e"), dark: .hex("ff8a80"))
+            )
+        )
+    }
 #endif

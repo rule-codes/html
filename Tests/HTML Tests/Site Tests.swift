@@ -96,6 +96,16 @@
         }
     }
 
+    extension `Site Tests`.Test.Unit {
+        @Test
+        func `A setting of its own has the plain theme, the site's sheet and a frame with only the mark`() {
+            let setting = HTML.Site.Setting(mark: .init("census", to: "/"))
+            #expect(setting.site.theme == .plain)
+            #expect(setting.site.style == .inline(HTML.Site.Sheet.text(.plain)))
+            #expect(setting.frame == HTML.Site.Frame(mark: .init("census", to: "/")))
+        }
+    }
+
     extension `Site Tests`.Test.`Edge Case` {
         @Test
         func `A frame without a person, a notice or footer links draws none`() throws {
