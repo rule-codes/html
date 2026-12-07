@@ -188,6 +188,7 @@ let package = Package(
                 .product(name: "Byte", package: "byte"),
                 .product(name: "Binary", package: "binary"),
                 .product(name: "Executor", package: "executor"),
+                .product(name: "Renderer", package: "renderer"),
                 .product(name: "Renderer Document", package: "renderer"),
             ],
             swiftSettings: [
@@ -229,6 +230,10 @@ let package = Package(
                 .target(name: "HTML Robots"),
                 .target(name: "HTML Open Graph"),
                 .product(name: "HTML Render Test Support", package: "html-render"),
+                .product(name: "SVG", package: "svg"),
+                .product(name: "W3C SVG", package: "w3c-svg"),
+                .product(name: "Ogp Open Graph", package: "ogp-me-open-graph"),
+                .product(name: "Google Robots Meta Tag", package: "google-robots-meta-tag"),
                 .product(name: "Theme", package: "theme"),
                 .product(name: "WHATWG HTML Tokenizer", package: "whatwg-html"),
                 .product(name: "IETF RFC 5646", package: "ietf-rfc-5646"),
