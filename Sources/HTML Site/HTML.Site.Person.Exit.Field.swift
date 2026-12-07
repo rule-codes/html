@@ -1,5 +1,5 @@
-#if CSS
-    import CSS
+#if Site
+    public import HTML_CSS
 
     extension HTML.Site.Person.Exit {
         /// One hidden field of the form: its name and its value.

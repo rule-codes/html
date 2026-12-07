@@ -1,5 +1,5 @@
-#if CSS
-    import CSS
+#if Site
+    public import HTML_CSS
 
     extension HTML.Site.Person {
         /// A signed-in person: the name the header shows, the way to the account and the way out.

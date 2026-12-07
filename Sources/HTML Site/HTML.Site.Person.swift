@@ -1,5 +1,5 @@
-#if CSS
-    import CSS
+#if Site
+    public import HTML_CSS
 
     extension HTML.Site {
         /// Who a page is drawn for, as its header shows it: a guest with the way to sign in, or a

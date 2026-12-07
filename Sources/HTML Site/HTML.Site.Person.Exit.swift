@@ -1,5 +1,5 @@
-#if CSS
-    import CSS
+#if Site
+    public import HTML_CSS
 
     extension HTML.Site.Person {
         /// The way out: a form the header posts, with what its button says, where it posts and the

@@ -15,6 +15,7 @@ let package = Package(
         .library(name: "HTML", targets: ["HTML"]),
         .library(name: "HTML CSS", targets: ["HTML CSS"]),
         .library(name: "HTML SVG", targets: ["HTML SVG"]),
+        .library(name: "HTML Site", targets: ["HTML Site"]),
         .library(name: "HTML Robots", targets: ["HTML Robots"]),
         .library(name: "HTML Open Graph", targets: ["HTML Open Graph"]),
         .library(name: "HTML Page", targets: ["HTML Page"]),
@@ -29,6 +30,11 @@ let package = Package(
         .trait(
             name: "SVG",
             description: "HTML SVG: an SVG drawing inside an HTML page, inline or as an image"
+        ),
+        .trait(
+            name: "Site",
+            description: "HTML Site: a site's frame, with its sidebar and its navigation bar",
+            enabledTraits: ["CSS", "SVG"]
         ),
         .trait(
             name: "GoogleRobotsMetaTag",
@@ -136,6 +142,19 @@ let package = Package(
             ]
         ),
         .target(
+            name: "HTML Site",
+            dependencies: [
+                .target(name: "HTML"),
+                .target(name: "HTML CSS"),
+                .target(name: "HTML SVG"),
+                .product(name: "CSS", package: "css"),
+                .product(name: "W3C CSS", package: "w3c-css"),
+                .product(name: "SVG", package: "svg"),
+                .product(name: "W3C SVG", package: "w3c-svg"),
+                .product(name: "WHATWG HTML", package: "whatwg-html"),
+            ]
+        ),
+        .target(
             name: "HTML SVG",
             dependencies: [
                 .target(name: "HTML"),
@@ -227,6 +246,7 @@ let package = Package(
                 .target(name: "HTML"),
                 .target(name: "HTML CSS"),
                 .target(name: "HTML SVG"),
+                .target(name: "HTML Site"),
                 .target(name: "HTML Robots"),
                 .target(name: "HTML Open Graph"),
                 .product(name: "HTML Render Test Support", package: "html-render"),
