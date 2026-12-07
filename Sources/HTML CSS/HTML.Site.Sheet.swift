@@ -195,6 +195,16 @@
                     .background(.none)
                     .border(.init(width: .px(1), style: .solid, color: .variable(Variable.line)))
             }
+            Rule(Selector.class(Class.field)) {
+                $0.font(.global(.inherit))
+                    .color(.variable(Variable.ink))
+                    .background(.variable(Variable.page))
+                    .border(.init(width: .px(1), style: .solid, color: .variable(Variable.line)))
+                    .borderRadius(.init(radius: .px(980)))
+                    .padding(.verticalHorizontal(.rem(0.55), .rem(1.1)))
+                    .margin(.sides(.px(0), .rem(0.5), .rem(0.5), .px(0)))
+                    .minWidth(.rem(14))
+            }
             Rule(Selector.class(Class.cards)) {
                 $0.display(.grid)
                     .gridTemplateColumns(.autoFit([.minMax(.rem(16), .fr(1))]))

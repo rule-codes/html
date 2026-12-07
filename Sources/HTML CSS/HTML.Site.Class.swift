@@ -24,5 +24,6 @@
         public static let card: HTML.Class.Name = "site-card"
         public static let note: HTML.Class.Name = "site-note"
         public static let number: HTML.Class.Name = "site-number"
+        public static let field: HTML.Class.Name = "site-field"
     }
 #endif
