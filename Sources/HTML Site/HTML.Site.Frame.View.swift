@@ -34,15 +34,9 @@
 
     extension HTML.Site.Frame.View: HTML.View {
         public var body: some HTML.View {
-            HTML.div {
-                HTML.script { HTML.Site.Frame.Script.restoring }
+            HTML.Site.Frame.Shell(close: frame.sidebar.labels.close) {
                 HTML.Site.Sidebar.View(frame.sidebar, current: current)
-                HTML.button { HTML.Empty() }
-                    .class(HTML.Site.Class.scrim)
-                    .attribute("type", "button")
-                    .attribute("tabindex", "-1")
-                    .attribute("data-site-shut", "")
-                    .attribute("aria-label", frame.sidebar.labels.close)
+            } content: {
                 HTML.div {
                     HTML.Site.Bar.View(frame.bar)
                     HTML.main { content }
@@ -63,9 +57,6 @@
                 }
                 .class(HTML.Site.Class.page)
             }
-            .class(HTML.Site.Class.shell)
-            .attribute("id", Self.id)
-            HTML.script { HTML.Site.Frame.Script.source }
         }
     }
 #endif

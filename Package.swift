@@ -152,6 +152,7 @@ let package = Package(
                 .product(name: "SVG", package: "svg"),
                 .product(name: "W3C SVG", package: "w3c-svg"),
                 .product(name: "WHATWG HTML", package: "whatwg-html"),
+                .product(name: "Theme", package: "theme"),
             ]
         ),
         .target(

@@ -20,13 +20,14 @@
         public static let source: WHATWG.HTML.Script.Text = #"""
             (()=>{const d=document,r=d.documentElement,s=d.getElementById("site-shell"),side=d.getElementById("site-side");
             if(!s||!side)return;
-            const n=matchMedia("(max-width: 760px)"),page=s.querySelector(".site-page");
+            const n=matchMedia("(max-width: 760px)");
             const sided=()=>s.classList.contains("site-sided");
             const shown=()=>{const on=n.matches?sided():!r.classList.contains("site-sideless");d.querySelectorAll("[data-site-side]").forEach((b)=>b.setAttribute("aria-expanded",String(on)))};
-            const drawer=(on)=>{const open=on&&n.matches;s.classList.toggle("site-sided",open);side.inert=n.matches&&!on;if(page)page.inert=open;
+            const drawer=(on)=>{const open=on&&n.matches;s.classList.toggle("site-sided",open);side.inert=n.matches&&!on;for(const m of s.children)if(m!==side&&m.tagName!=="SCRIPT"&&!m.hasAttribute("data-site-shut"))m.inert=open;
             if(open)requestAnimationFrame(()=>{const f=side.querySelector("a, button");if(f)f.focus()});shown()};
             const toggle=()=>{if(n.matches){const on=!sided();drawer(on);if(!on){const b=s.querySelector(".site-burger");if(b)b.focus()}}
-            else{const closed=r.classList.toggle("site-sideless");try{if(closed)localStorage.setItem("site-rail","1");else localStorage.removeItem("site-rail")}catch(e){}shown()}};
+            else{const closed=r.classList.toggle("site-sideless");try{if(closed)localStorage.setItem("site-rail","1");else localStorage.removeItem("site-rail")}catch(e){}
+            r.classList.toggle("site-opening",!closed);if(!closed)setTimeout(()=>r.classList.remove("site-opening"),320);shown()}};
             drawer(false);n.addEventListener("change",()=>drawer(false));
             d.addEventListener("click",(e)=>{const el=(q)=>e.target.closest&&e.target.closest(q);if(el("[data-site-side]"))toggle();else if(el("[data-site-shut]"))drawer(false)});
             d.addEventListener("keydown",(e)=>{if(e.key==="Escape"){if(sided())toggle();return}

@@ -33,20 +33,61 @@
             Selector.class(Class.sideless).descendant(selector)
         }
         static let reached = Selector.Pseudo.Class.is([.pseudo(.hover), .pseudo(.focusVisible)])
+        static let brand = Selector.class(Class.brand)
+        static let toggle = Selector.attribute("data-site-side")
+        static let row = Selector.class(Class.row)
+        static let dark = Selector.attribute("data-theme", .equal, "dark")
+        static let light = Selector.attribute("data-theme", .equal, "light")
+        static let bottom: W3C.CSS.Calculation = .maximum([.px(8), .environment(.safeAreaInsetBottom, fallback: .px(0))])
+
+        static func eased(_ property: W3C.CSS.Declaration.Name, _ duration: W3C.CSS.Time) -> W3C.CSS.Transition {
+            W3C.CSS.Transition(property: .custom(property), duration: duration, timingFunction: .init(.variable(HTML.Site.Frame.Variable.ease)))
+        }
+
+        static func shadow(_ near: Double, _ far: Double) -> W3C.CSS.BoxShadow {
+            .multiple([
+                .init(offsetX: .px(0), offsetY: .px(6), blurRadius: .px(20), color: .rgba(0, 0, 0, near)),
+                .init(offsetX: .px(0), offsetY: .px(24), blurRadius: .px(60), spreadRadius: .px(-12), color: .rgba(0, 0, 0, far)),
+            ])
+        }
     }
 
     extension HTML.Site.Frame.Sheet {
-        /// The shell, the sidebar with its rows, its foot and its menu, the page beside it and the footer.
+        /// The shell, the sidebar with its head, its rows, its foot and its menu, the page beside it and
+        /// the footer. A shadow is black at some opacity in both schemes; every other color is the theme's.
         public static let shell = W3C.CSS.Stylesheet {
+            Rule(root) {
+                $0.set(HTML.Site.Frame.Variable.pop, shadow(0.1, 0.22))
+                    .set(HTML.Site.Frame.Variable.ease, .cubicBezier(0.4, 0, 0.2, 1))
+            }
+            Rule.media(W3C.CSS.Media.prefersColorScheme(.dark)) {
+                Rule(root.pseudo(.not([light]))) { $0.set(HTML.Site.Frame.Variable.pop, shadow(0.5, 0.8)) }
+            }
+            Rule(root.attribute("data-theme", .equal, "dark")) { $0.set(HTML.Site.Frame.Variable.pop, shadow(0.5, 0.8)) }
             Rule(Selector.class(Class.shell)) {
-                $0.display(.grid)
-                    .gridTemplateColumns(.tracks([.px(side), .minMax(.px(0), .fr(1))]))
+                $0.set(HTML.Site.Frame.Variable.side, .calculation(.sum(.px(side), .environment(.safeAreaInsetLeft, fallback: .px(0)))))
+                    .display(.grid)
+                    .gridTemplateColumns(.tracks([.length(.variable(HTML.Site.Frame.Variable.side)), .minMax(.px(0), .fr(1))]))
                     .minHeight(.dvh(100))
+                    .transition(eased("grid-template-columns", .s(0.28)))
             }
             Rule(
                 root.pseudo(.not([Selector.class(Class.settled)])).descendant(Selector.class(Class.shell)),
                 root.pseudo(.not([Selector.class(Class.settled)])).descendant(Selector.class(Class.shell)).descendant(Selector.universal)
-            ) { $0.transition(.none).important() }
+            ) { $0.transition(.none).important().animation(.none).important() }
+            Rule(
+                Selector.class(Class.shell).descendant(Selector.type("button")),
+                Selector.class(Class.shell).descendant(Selector.type("textarea"))
+            ) { $0.font(.global(.inherit)) }
+            Rule(
+                Selector.class(Class.shell).descendant(Selector.pseudo(.`is`([Selector.type("button"), Selector.type("a"), Selector.type("summary")])).pseudo(.focusVisible))
+            ) {
+                $0.outline(.widthStyleColor(.px(2), .solid, .color(.variable(Variable.focus))))
+                    .outlineOffset(.px(2))
+            }
+            Rule(
+                Selector.class(Class.shell).descendant(Selector.pseudo(.`is`([Selector.type("button"), Selector.type("summary")])).pseudo(.active))
+            ) { $0.opacity(0.7) }
             Rule(Selector.class(Class.side)) {
                 $0.display(.flex)
                     .flexDirection(.column)
@@ -54,11 +95,14 @@
                     .top(.px(0))
                     .height(.dvh(100))
                     .minHeight(.px(0))
+                    .isolation(.isolate)
+                    .boxSizing(.borderBox)
+                    .paddingLeft(.calc(.environment(.safeAreaInsetLeft, fallback: .px(0))))
                     .background(.variable(Variable.surface))
-                    .fontSize(.px(14))
-                    .lineHeight(.px(20))
+                    .fontSize(.rem(0.875))
+                    .lineHeight(.rem(1.25))
             }
-            Rule(Selector.class(Class.brand)) {
+            Rule(brand) {
                 $0.display(.flex)
                     .alignItems(.center)
                     .justifyContent(.spaceBetween)
@@ -66,19 +110,30 @@
                     .minHeight(.px(52))
                     .padding(.sides(.px(0), .px(8), .px(0), .px(17)))
                     .marginBottom(.px(6))
+                    .position(.relative)
             }
             Rule(Selector.class(Class.mark)) {
-                $0.color(.variable(Variable.ink))
+                $0.display(.inlineFlex)
+                    .alignItems(.center)
+                    .gap(.px(10))
+                    .color(.variable(Variable.ink))
                     .fontSize(.px(16))
                     .fontWeight(.number(600))
-                    .letterSpacing(.em(-0.01))
+                    .letterSpacing(.em(-0.02))
                     .textDecoration(.none)
+                    .borderRadius(.init(radius: .px(8)))
+            }
+            Rule(brand.descendant(Selector.class(Class.mark))) { $0.marginRight(.auto) }
+            Rule(Selector.class(Class.logo)) { $0.flex(.none).display(.block).width(.px(18)).height(.px(18)) }
+            Rule(Selector.class(Class.logo).descendant(Selector.type("svg"))) {
+                $0.display(.block).width(.percent(100)).height(.percent(100))
             }
             Rule(Selector.class(Class.icon)) {
                 $0.all(.unset)
                     .boxSizing(.borderBox)
                     .display(.grid)
                     .placeItems(.center)
+                    .position(.relative)
                     .flex(.none)
                     .width(.px(36))
                     .height(.px(36))
@@ -86,8 +141,47 @@
                     .color(.variable(Variable.soft))
                     .cursor(.pointer)
             }
+            Rule(Selector.class(Class.icon).descendant(Selector.type("svg"))) {
+                $0.width(.px(20)).height(.px(20)).strokeWidth(.number(1.7))
+            }
             Rule(Selector.class(Class.icon).pseudo(.hover)) {
                 $0.background(.variable(Variable.deep)).color(.variable(Variable.ink))
+            }
+            Rule(Selector.class(Class.tip)) {
+                $0.position(.absolute)
+                    .zIndex(.integer(40))
+                    .top(.calc(.sum(.percentage(100), .px(6))))
+                    .left(.percent(50))
+                    .transform(.translateX(.percentage(-50)))
+                    .display(.flex)
+                    .alignItems(.center)
+                    .gap(.px(8))
+                    .padding(.sides(.px(5), .px(6), .px(5), .px(12)))
+                    .borderRadius(.init(radius: .px(999)))
+                    .background(.variable(Variable.raised))
+                    .color(.variable(Variable.ink))
+                    .boxShadow(.variable(HTML.Site.Frame.Variable.pop))
+                    .fontSize(.rem(0.8125))
+                    .lineHeight(.rem(1.25))
+                    .fontWeight(.number(500))
+                    .whiteSpace(.nowrap)
+                    .pointerEvents(.none)
+                    .opacity(0)
+                    .transition(W3C.CSS.Transition(property: .custom("opacity"), duration: .s(0.12), delay: .s(0.25)))
+            }
+            Rule(Selector.class(Class.tip).pseudo(.not([Selector.pseudo(.has([.child(Selector.type("kbd"))]))]))) {
+                $0.paddingRight(.px(12))
+            }
+            Rule(Selector.class(Class.tip).descendant(Selector.type("kbd"))) {
+                $0.all(.unset)
+                    .padding(.verticalHorizontal(.px(0), .px(7)))
+                    .borderRadius(.init(radius: .px(999)))
+                    .background(.variable(Variable.deep))
+                    .color(.variable(Variable.ink))
+                    .fontSize(.rem(0.75))
+            }
+            Rule.media(W3C.CSS.Media.hover(.hover)) {
+                Rule(Selector.class(Class.icon).pseudo(reached).descendant(Selector.class(Class.tip))) { $0.opacity(1) }
             }
             Rule(Selector.class(Class.rows)) {
                 $0.flex(.custom(grow: 1, shrink: 1, basis: .percentage(0)))
@@ -95,8 +189,15 @@
                     .overflowY(.auto)
                     .padding(.topHorizontalBottom(.px(0), .px(8), .px(12)))
             }
-            Rule(Selector.class(Class.row)) {
-                $0.position(.relative)
+            Rule(Selector.class(Class.rows).pseudo(.focusVisible)) {
+                $0.outline(.widthStyleColor(.px(2), .solid, .color(.variable(Variable.focus))))
+                    .outlineOffset(.px(-2))
+                    .borderRadius(.init(radius: .px(12)))
+            }
+            Rule(Selector.class(Class.group)) { $0.padding(.sides(.px(4), .px(8), .px(12), .px(8))) }
+            Rule(row) {
+                $0.all(.unset)
+                    .position(.relative)
                     .boxSizing(.borderBox)
                     .display(.flex)
                     .alignItems(.center)
@@ -105,28 +206,40 @@
                     .padding(.verticalHorizontal(.px(6), .px(9)))
                     .borderRadius(.init(radius: .px(12)))
                     .color(.variable(Variable.ink))
-                    .textDecoration(.none)
+                    .cursor(.pointer)
             }
-            Rule(Selector.class(Class.row).next(Selector.class(Class.row))) { $0.marginTop(.px(4)) }
-            Rule(Selector.class(Class.row).pseudo(.hover)) { $0.background(.variable(Variable.deep)) }
-            Rule(Selector.class(Class.row).class(Class.on)) {
-                $0.background(.variable(Variable.deep)).fontWeight(.number(500))
+            Rule(row.next(row)) { $0.marginTop(.px(4)) }
+            Rule(row.pseudo(.hover)) { $0.background(.variable(Variable.deep)) }
+            Rule(row.class(Class.on)) { $0.background(.variable(Variable.deep)).fontWeight(.number(500)) }
+            Rule(row.descendant(Selector.type("svg"))) {
+                $0.flex(.none).width(.px(18)).height(.px(18)).strokeWidth(.number(1.7))
             }
-            Rule(Selector.class(Class.row).child(Selector.type("svg"))) {
-                $0.flex(.none).width(.px(18)).height(.px(18))
+            Rule(row.descendant(Selector.type("small"))) {
+                $0.display(.block).fontSize(.rem(0.75)).lineHeight(.rem(1)).color(.variable(Variable.soft))
             }
-            Rule(Selector.class(Class.row).child(Selector.type("span"))) {
-                $0.minWidth(.px(0))
+            Rule(row.child(Selector.type("span"))) {
+                $0.flex(.custom(grow: 1, shrink: 1, basis: .percentage(0)))
+                    .minWidth(.px(0))
+                    .display(.flex)
+                    .alignItems(.center)
+                    .justifyContent(.spaceBetween)
+                    .gap(.px(8))
                     .overflow(.hidden)
                     .textOverflow(.ellipsis)
                     .whiteSpace(.nowrap)
             }
+            Rule(row.descendant(Selector.type("kbd"))) {
+                $0.all(.unset).color(.variable(Variable.soft)).fontSize(.rem(0.75)).opacity(0)
+            }
+            Rule(row.pseudo(reached).descendant(Selector.type("kbd"))) { $0.opacity(1) }
+            Rule(row.class(Class.trail)) { $0.display(.none) }
             Rule(Selector.class(Class.foot)) {
                 $0.display(.flex)
                     .alignItems(.center)
                     .gap(.px(6))
-                    .minHeight(.px(62))
-                    .padding(.px(8))
+                    .minHeight(.calc(.sum(.px(54), bottom)))
+                    .boxSizing(.borderBox)
+                    .padding(.topHorizontalBottom(.px(8), .px(8), .calculation(bottom)))
             }
             Rule(Selector.class(Class.account)) {
                 $0.all(.unset)
@@ -141,7 +254,7 @@
                     .cursor(.pointer)
             }
             Rule(Selector.class(Class.account).pseudo(.hover)) { $0.background(.variable(Variable.deep)) }
-            Rule(Selector.class(Class.account).child(Selector.type("span").pseudo(.lastChild))) { $0.minWidth(.px(0)) }
+            Rule(Selector.class(Class.account).child(Selector.type("span").pseudo(.nthChild(2)))) { $0.minWidth(.px(0)) }
             Rule(Selector.class(Class.account).descendant(Selector.type("b"))) {
                 $0.display(.block)
                     .fontWeight(.number(500))
@@ -150,10 +263,7 @@
                     .whiteSpace(.nowrap)
             }
             Rule(Selector.class(Class.account).descendant(Selector.type("small"))) {
-                $0.display(.block)
-                    .fontSize(.px(12))
-                    .lineHeight(.px(16))
-                    .color(.variable(Variable.soft))
+                $0.display(.block).fontSize(.rem(0.75)).lineHeight(.rem(1)).color(.variable(Variable.soft))
             }
             Rule(Selector.class(Class.avatar)) {
                 $0.flex(.none)
@@ -162,11 +272,18 @@
                     .width(.px(26))
                     .height(.px(26))
                     .borderRadius(.init(radius: .percentage(50)))
+                    .overflow(.hidden)
                     .background(.variable(Variable.deep))
                     .color(.variable(Variable.ink))
+                    .fontSize(.rem(0.75))
+            }
+            Rule(Selector.class(Class.avatar).descendant(Selector.type("svg"))) { $0.width(.px(16)).height(.px(16)) }
+            Rule(Selector.class(Class.avatar).descendant(Selector.type("img"))) {
+                $0.width(.percent(100)).height(.percent(100)).objectFit(.cover)
             }
             Rule(Selector.class(Class.pill)) {
-                $0.boxSizing(.borderBox)
+                $0.all(.unset)
+                    .boxSizing(.borderBox)
                     .display(.inlineFlex)
                     .alignItems(.center)
                     .justifyContent(.center)
@@ -174,51 +291,65 @@
                     .minHeight(.px(36))
                     .padding(.verticalHorizontal(.px(7), .px(16)))
                     .borderRadius(.init(radius: .px(999)))
-                    .background(.variable(Variable.deep))
+                    .background(.variable(Variable.surface))
                     .color(.variable(Variable.ink))
-                    .fontSize(.px(14))
-                    .lineHeight(.px(20))
+                    .fontSize(.rem(0.875))
+                    .lineHeight(.rem(1.25))
                     .fontWeight(.number(500))
+                    .cursor(.pointer)
                     .textDecoration(.none)
                     .whiteSpace(.nowrap)
             }
-            Rule(Selector.class(Class.pill).pseudo(.hover)) { $0.background(.variable(Variable.line)) }
+            Rule(Selector.class(Class.pill).pseudo(.hover)) { $0.background(.variable(Variable.deep)) }
+            Rule(Selector.class(Class.foot).descendant(Selector.class(Class.pill))) { $0.background(.variable(Variable.deep)) }
             Rule(Selector.class(Class.menu)) {
                 $0.inset(.auto)
                     .position(.fixed)
                     .left(.px(8))
                     .bottom(.px(66))
                     .width(.px(244))
+                    .maxHeight(.calc(.difference(.dvh(100), .px(90))))
+                    .overflowY(.auto)
                     .boxSizing(.borderBox)
                     .margin(.px(0))
                     .padding(.px(8))
-                    .border(.init(width: .px(1), style: .solid, color: .variable(Variable.line)))
+                    .border(.init(width: .px(0)))
                     .borderRadius(.init(radius: .px(24)))
                     .background(.variable(Variable.raised))
                     .color(.variable(Variable.ink))
-                    .fontSize(.px(14))
-                    .lineHeight(.px(20))
+                    .boxShadow(.variable(HTML.Site.Frame.Variable.pop))
+                    .fontSize(.rem(0.875))
+                    .lineHeight(.rem(1.25))
             }
             Rule(Selector.class(Class.menu).pseudo(.popoverOpen)) { $0.display(.grid) }
-            Rule(
-                Selector.class(Class.menu).child(Selector.type("a")),
-                Selector.class(Class.out)
-            ) {
+            Rule(Selector.class(Class.menu).child(Selector.type("a"))) {
+                $0.padding(.verticalHorizontal(.px(8), .px(12)))
+                    .borderRadius(.init(radius: .px(12)))
+                    .color(.variable(Variable.ink))
+                    .textDecoration(.none)
+            }
+            Rule(Selector.class(Class.out)) {
                 $0.all(.unset)
                     .boxSizing(.borderBox)
-                    .display(.flex)
-                    .alignItems(.center)
-                    .gap(.px(10))
                     .width(.percent(100))
                     .padding(.verticalHorizontal(.px(8), .px(12)))
                     .borderRadius(.init(radius: .px(12)))
-                    .color(.variable(Variable.ink))
                     .cursor(.pointer)
             }
             Rule(
+                Selector.class(Class.menu).child(Selector.type("a")),
+                Selector.class(Class.out),
+                Selector.class(Class.help).child(Selector.type("summary"))
+            ) { $0.display(.flex).alignItems(.center).gap(.px(10)) }
+            Rule(
                 Selector.class(Class.menu).child(Selector.type("a").pseudo(.hover)),
-                Selector.class(Class.out).pseudo(.hover)
+                Selector.class(Class.out).pseudo(.hover),
+                Selector.class(Class.help).child(Selector.type("summary").pseudo(.hover))
             ) { $0.background(.variable(Variable.surface)) }
+            Rule(
+                Selector.class(Class.menu).child(Selector.type("a")).child(Selector.type("svg")),
+                Selector.class(Class.out).child(Selector.type("svg"))
+            ) { $0.width(.px(18)).height(.px(18)).flex(.none) }
             Rule(Selector.class(Class.menu).descendant(Selector.type("form"))) { $0.margin(.px(0)) }
             Rule(Selector.class(Class.menu).child(Selector.type("hr"))) {
                 $0.height(.px(1))
@@ -227,12 +358,70 @@
                     .background(.variable(Variable.line))
             }
             Rule(Selector.class(Class.who)) {
-                $0.padding(.topHorizontalBottom(.px(6), .px(12), .px(2)))
+                $0.padding(.topHorizontalBottom(.px(6), .px(12), .px(8)))
                     .color(.variable(Variable.soft))
                     .overflow(.hidden)
                     .textOverflow(.ellipsis)
                     .whiteSpace(.nowrap)
             }
+            Rule(Selector.class(Class.prefs)) {
+                $0.display(.flex)
+                    .alignItems(.center)
+                    .justifyContent(.spaceBetween)
+                    .gap(.px(8))
+                    .padding(.topHorizontalBottom(.px(2), .px(4), .px(8)))
+            }
+            Rule(Selector.class(Class.themes)) {
+                $0.display(.none)
+                    .width(.fitContent)
+                    .padding(.px(2))
+                    .borderRadius(.init(radius: .px(999)))
+                    .background(.variable(Variable.surface))
+            }
+            Rule(scripted.descendant(Selector.class(Class.themes))) { $0.display(.inlineFlex) }
+            Rule(Selector.class(Class.themes).descendant(Selector.type("button"))) {
+                $0.display(.grid)
+                    .placeItems(.center)
+                    .width(.px(28))
+                    .height(.px(28))
+                    .border(.init(width: .px(0)))
+                    .borderRadius(.init(radius: .px(999)))
+                    .background(.none)
+                    .color(.variable(Variable.soft))
+                    .cursor(.pointer)
+            }
+            Rule(Selector.class(Class.themes).descendant(Selector.type("button").attribute("aria-pressed", .equal, "true"))) {
+                $0.background(.variable(Variable.page)).color(.variable(Variable.ink))
+            }
+            Rule(Selector.class(Class.help).child(Selector.type("summary"))) {
+                $0.padding(.verticalHorizontal(.px(8), .px(12)))
+                    .borderRadius(.init(radius: .px(12)))
+                    .cursor(.pointer)
+                    .listStyle(.none)
+            }
+            Rule(Selector.class(Class.help).child(Selector.type("summary").pseudo(Selector.Pseudo.Element.webkitDetailsMarker))) { $0.display(.none) }
+            Rule(Selector.class(Class.help).child(Selector.type("summary")).child(Selector.type("span"))) {
+                $0.flex(.custom(grow: 1, shrink: 1, basis: .auto))
+            }
+            Rule(Selector.class(Class.sub)) {
+                $0.position(.fixed)
+                    .left(.px(258))
+                    .bottom(.px(66))
+                    .width(.px(244))
+                    .boxSizing(.borderBox)
+                    .display(.grid)
+                    .padding(.px(8))
+                    .borderRadius(.init(radius: .px(24)))
+                    .background(.variable(Variable.raised))
+                    .boxShadow(.variable(HTML.Site.Frame.Variable.pop))
+            }
+            Rule(Selector.class(Class.sub).child(Selector.type("a"))) {
+                $0.padding(.verticalHorizontal(.px(8), .px(12)))
+                    .borderRadius(.init(radius: .px(12)))
+                    .color(.variable(Variable.ink))
+                    .textDecoration(.none)
+            }
+            Rule(Selector.class(Class.sub).child(Selector.type("a").pseudo(.hover))) { $0.background(.variable(Variable.surface)) }
             Rule(Selector.class(Class.scrim)) { $0.all(.unset).display(.none) }
             Rule(Selector.class(Class.page)) {
                 $0.minWidth(.px(0)).display(.flex).flexDirection(.column)
@@ -274,51 +463,129 @@
                 $0.color(.variable(Variable.ink))
             }
             Rule(
-                root.pseudo(.not([scripted])).descendant(Selector.attribute("data-site-side"))
+                root.pseudo(.not([scripted])).descendant(Selector.pseudo(.`is`([Selector.class(Class.burger), toggle])))
             ) { $0.display(.none).important() }
+            Rule(root.pseudo(.not([scripted])).descendant(Selector.class(Class.side))) {
+                $0.position(.`static`).transform(.none).visibility(.visible).height(.auto)
+            }
+            Rule.media(W3C.CSS.Media.pointer(.coarse)) {
+                Rule(
+                    Selector.class(Class.shell).descendant(Selector.pseudo(.`is`([Selector.class(Class.pill), row]))),
+                    Selector.class(Class.menu).child(Selector.type("a")),
+                    Selector.class(Class.out)
+                ) { $0.minHeight(.px(44)).boxSizing(.borderBox) }
+                Rule(Selector.class(Class.icon)) { $0.width(.px(44)).height(.px(44)) }
+                Rule(Selector.class(Class.themes).descendant(Selector.type("button"))) { $0.minWidth(.px(44)).minHeight(.px(44)) }
+            }
+            Rule.media(W3C.CSS.Media.forcedColors(.active)) {
+                Rule(Selector.class(Class.pill)) { $0.border(.init(width: .px(1), style: .solid)) }
+                Rule(row.class(Class.on)) {
+                    $0.outline(.widthStyleColor(.px(2), .solid, .color(.system(.highlight)))).outlineOffset(.px(-2))
+                }
+            }
         }
     }
 
     extension HTML.Site.Frame.Sheet {
         /// On a wide screen, the sidebar the reader collapsed: a rail that shows each row's glyph and names
-        /// the row beside it under the cursor or the keyboard's focus.
+        /// the row beside it under the cursor or the keyboard's focus. While it opens again, the sidebar
+        /// stands at its open width and is uncovered.
         public static let railed = W3C.CSS.Stylesheet {
             Rule.media(W3C.CSS.Media.minWidth(.px(narrow + 1))) {
+                Rule(Selector.class(Class.shell).child(Selector.class(Class.side))) {
+                    $0.width(.calc(.sum(.px(side), .environment(.safeAreaInsetLeft, fallback: .px(0)))))
+                }
+                Rule(Selector.class(Class.opening).descendant(Selector.class(Class.side))) {
+                    $0.animation(.single(.init(name: "site-reveal", duration: .ms(280), timingFunction: .init(.variable(HTML.Site.Frame.Variable.ease)))))
+                }
                 Rule(collapsed(Selector.class(Class.shell))) {
-                    $0.gridTemplateColumns(.tracks([.px(rail), .minMax(.px(0), .fr(1))]))
+                    $0.set(HTML.Site.Frame.Variable.side, .calculation(.sum(.px(rail), .environment(.safeAreaInsetLeft, fallback: .px(0)))))
                 }
                 Rule(collapsed(Selector.class(Class.side))) {
-                    $0.background(.variable(Variable.page)).zIndex(.integer(30))
+                    $0.overflow(.visible).zIndex(.integer(30)).background(.variable(Variable.page)).width(.auto)
                 }
                 Rule(
-                    collapsed(Selector.class(Class.brand).descendant(Selector.class(Class.mark))),
+                    collapsed(brand.descendant(Selector.class(Class.word))),
+                    collapsed(brand.descendant(Selector.attribute("data-site-search"))),
                     collapsed(Selector.class(Class.foot).descendant(Selector.class(Class.pill))),
-                    collapsed(Selector.class(Class.account).child(Selector.type("span").pseudo(.lastChild)))
+                    collapsed(Selector.class(Class.account).child(Selector.type("span").pseudo(.nthChild(2))))
                 ) { $0.display(.none) }
-                Rule(collapsed(Selector.class(Class.brand))) { $0.padding(.verticalHorizontal(.px(0), .px(8))) }
+                Rule(collapsed(brand.descendant(toggle))) {
+                    $0.position(.absolute).inset(.px(8)).background(.variable(Variable.surface))
+                }
+                Rule(collapsed(brand.pseudo(.has([.descendant(Selector.class(Class.logo))])).descendant(toggle))) { $0.opacity(0) }
+                Rule(
+                    collapsed(brand.hover.descendant(toggle)),
+                    collapsed(brand.descendant(toggle.focusVisible))
+                ) { $0.opacity(1) }
+                Rule(collapsed(brand.descendant(Selector.class(Class.logo)))) {
+                    $0.transition(W3C.CSS.Transition(property: .custom("opacity"), duration: .s(0.15)))
+                }
+                Rule(
+                    collapsed(brand.hover.descendant(Selector.class(Class.logo))),
+                    collapsed(brand.pseudo(.has([.descendant(toggle.focusVisible)])).descendant(Selector.class(Class.logo)))
+                ) { $0.opacity(0) }
                 Rule(collapsed(Selector.class(Class.rows))) { $0.overflow(.visible) }
-                Rule(collapsed(Selector.class(Class.row))) { $0.width(.px(36)) }
-                Rule(collapsed(Selector.class(Class.row).child(Selector.type("span")))) {
+                Rule(collapsed(row)) { $0.width(.px(36)).color(.variable(Variable.ink)) }
+                Rule(collapsed(row.class(Class.trail))) { $0.display(.flex) }
+                Rule(
+                    collapsed(row.child(Selector.type("span"))),
+                    collapsed(brand.descendant(Selector.class(Class.tip)))
+                ) {
                     $0.position(.absolute)
                         .zIndex(.integer(40))
-                        .top(.px(4))
-                        .left(.px(44))
-                        .padding(.verticalHorizontal(.px(4), .px(12)))
+                        .top(.percent(50))
+                        .left(.calc(.sum(.percentage(100), .px(6))))
+                        .transform(.translateY(.percentage(-50)))
+                        .display(.flex)
+                        .alignItems(.center)
+                        .gap(.px(8))
+                        .padding(.verticalHorizontal(.px(5), .px(12)))
                         .borderRadius(.init(radius: .px(999)))
-                        .border(.init(width: .px(1), style: .solid, color: .variable(Variable.line)))
                         .background(.variable(Variable.raised))
                         .color(.variable(Variable.ink))
-                        .fontSize(.px(13))
+                        .boxShadow(.variable(HTML.Site.Frame.Variable.pop))
+                        .fontSize(.rem(0.8125))
+                        .lineHeight(.rem(1.25))
                         .fontWeight(.number(500))
-                        .overflow(.visible)
+                        .whiteSpace(.nowrap)
                         .pointerEvents(.none)
                         .opacity(0)
+                        .transition(.none)
+                        .overflow(.visible)
                 }
-                Rule(collapsed(Selector.class(Class.row).pseudo(reached).child(Selector.type("span")))) {
+                Rule(collapsed(row.pseudo(reached).child(Selector.type("span")))) {
                     $0.opacity(1)
                         .transition(W3C.CSS.Transition(property: .custom("opacity"), duration: .s(0.12), delay: .s(0.15)))
                 }
-                Rule(collapsed(Selector.class(Class.account))) { $0.flex(.none) }
+                Rule(collapsed(brand.descendant(Selector.class(Class.icon).pseudo(reached)).descendant(Selector.class(Class.tip)))) {
+                    $0.transition(W3C.CSS.Transition(property: .custom("opacity"), duration: .s(0.12), delay: .s(0.15)))
+                }
+                Rule(collapsed(row.child(Selector.type("span")).descendant(Selector.type("kbd")))) {
+                    $0.all(.unset)
+                        .opacity(1)
+                        .marginRight(.px(-6))
+                        .padding(.verticalHorizontal(.px(0), .px(7)))
+                        .borderRadius(.init(radius: .px(999)))
+                        .background(.variable(Variable.deep))
+                        .color(.variable(Variable.soft))
+                        .fontSize(.rem(0.75))
+                }
+                Rule(collapsed(Selector.class(Class.account))) { $0.flex(.none).paddingRight(.px(5)) }
+            }
+            Rule.media(W3C.CSS.Media.hover(.none).and(W3C.CSS.Media.minWidth(.px(narrow + 1)))) {
+                Rule(collapsed(brand.descendant(toggle))) { $0.opacity(1) }
+                Rule(collapsed(brand.descendant(Selector.class(Class.mark)))) { $0.visibility(.hidden) }
+            }
+            Rule.media(W3C.CSS.Media.pointer(.coarse).and(W3C.CSS.Media.minWidth(.px(narrow + 1)))) {
+                Rule(collapsed(brand.descendant(toggle))) { $0.inset(.px(4)) }
+            }
+            Rule.keyframes("site-reveal") {
+                Rule.keyframe(.from) { $0.clipPath(.custom("inset(0 208px 0 0)")) }
+                Rule.keyframe(.to) { $0.clipPath(.custom("inset(0 0 0 0)")) }
+            }
+            Rule.media(W3C.CSS.Media.prefersReducedMotion()) {
+                Rule(Selector.class(Class.opening).descendant(Selector.class(Class.side))) { $0.animation(.none) }
             }
         }
     }
@@ -330,10 +597,9 @@
                 Rule(Selector.class(Class.shell)) {
                     $0.gridTemplateColumns(.tracks([.minMax(.px(0), .fr(1))]))
                 }
-                Rule(Selector.class(Class.side)) {
-                    $0.position(.static).height(.auto)
-                }
-                Rule(scripted.descendant(Selector.class(Class.side))) {
+                Rule(Selector.class(Class.side)) { $0.position(.`static`).height(.auto) }
+                Rule(brand) { $0.paddingLeft(.px(18)) }
+                Rule(scripted.descendant(Selector.class(Class.shell)).descendant(Selector.class(Class.side))) {
                     $0.position(.fixed)
                         .zIndex(.integer(30))
                         .inset(.sides(top: .from(.px(0)), right: .auto, bottom: .from(.px(0)), left: .from(.px(0))))
@@ -342,31 +608,20 @@
                         .boxSizing(.borderBox)
                         .transform(.translateX(.percentage(-102)))
                         .visibility(.hidden)
-                        .transition(
-                            .list(
-                                W3C.CSS.Transition(property: .custom("transform"), duration: .s(0.25)),
-                                W3C.CSS.Transition(property: .custom("visibility"), duration: .s(0.25))
-                            )
-                        )
+                        .transition(.list(eased("transform", .s(0.25)), W3C.CSS.Transition(property: .custom("visibility"), duration: .s(0.25))))
                 }
                 Rule(scripted.descendant(Selector.class(Class.shell).class(Class.sided)).descendant(Selector.class(Class.side))) {
                     $0.transform(.none)
                         .visibility(.visible)
-                        .borderRight(.init(width: .px(1), style: .solid, color: .variable(Variable.line)))
-                        .transition(
-                            .list(
-                                W3C.CSS.Transition(property: .custom("transform"), duration: .s(0.25)),
-                                W3C.CSS.Transition(property: .custom("visibility"), duration: .s(0))
-                            )
-                        )
+                        .transition(.list(eased("transform", .s(0.25)), W3C.CSS.Transition(property: .custom("visibility"), duration: .s(0))))
+                        .boxShadow(.variable(HTML.Site.Frame.Variable.pop))
                 }
                 Rule(Selector.class(Class.shell).class(Class.sided).descendant(Selector.class(Class.scrim))) {
                     $0.display(.block)
                         .position(.fixed)
                         .inset(.px(0))
                         .zIndex(.integer(29))
-                        .background(.variable(Variable.ink))
-                        .opacity(0.3)
+                        .background(.rgba(0, 0, 0, 0.3))
                 }
                 Rule(scripted.descendant(Selector.class(Class.bar))) {
                     $0.display(.grid)
@@ -376,16 +631,26 @@
                         .minHeight(.px(60))
                         .padding(.verticalHorizontal(.px(8), .px(14)))
                 }
-                Rule(Selector.class(Class.bar).descendant(Selector.class(Class.mark))) { $0.textAlign(.center) }
-                Rule(Selector.class(Class.bar).descendant(Selector.class(Class.pill))) {
-                    $0.justifySelf(.end).background(.variable(Variable.surface))
-                }
+                Rule(Selector.class(Class.bar).descendant(Selector.class(Class.mark))) { $0.justifySelf(.center) }
                 Rule(
-                    Selector.class(Class.icon),
-                    Selector.class(Class.burger)
-                ) { $0.width(.px(44)).height(.px(44)) }
-                Rule(Selector.class(Class.row)) { $0.minHeight(.px(44)) }
-                Rule(Selector.class(Class.menu)) { $0.bottom(.px(70)) }
+                    Selector.class(Class.bar).child(Selector.pseudo(.lastChild).pseudo(.not([Selector.class(Class.mark), Selector.class(Class.burger)])))
+                ) { $0.justifySelf(.end).margin(.px(0)) }
+                Rule(Selector.class(Class.bar).descendant(Selector.class(Class.burger))) {
+                    $0.margin(.px(0)).width(.px(44)).height(.px(44))
+                }
+                Rule(Selector.class(Class.bar).descendant(Selector.class(Class.burger)).descendant(Selector.type("svg"))) {
+                    $0.width(.px(22)).height(.px(22))
+                }
+                Rule(Selector.class(Class.sub)) {
+                    $0.position(.`static`)
+                        .width(.auto)
+                        .padding(.sides(.px(0), .px(0), .px(0), .px(28)))
+                        .boxShadow(.none)
+                        .background(.none)
+                }
+                Rule(Selector.class(Class.help).attribute("open").child(Selector.type("summary")).child(Selector.type("svg").pseudo(.lastChild))) {
+                    $0.transform(.rotate(.deg(90)))
+                }
                 Rule(
                     Selector.class(Class.main),
                     Selector.class(Class.footer)

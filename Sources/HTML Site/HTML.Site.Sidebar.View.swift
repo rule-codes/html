@@ -19,112 +19,107 @@
         /// The element the navigation bar's button and the sidebar's own button control.
         public static let id = "site-side"
         /// The person's menu, which the button at the sidebar's foot opens.
-        static let menu = "site-menu"
+        public static let menu = "site-menu"
+    }
+
+    extension HTML.Site.Sidebar.View {
+        var name: String {
+            switch sidebar.person {
+            case .member(let member): member.name
+            case .guest, nil: sidebar.labels.guest
+            }
+        }
+
+        var note: String? {
+            switch sidebar.person {
+            case .member: nil
+            case .guest, nil: sidebar.labels.absent
+            }
+        }
     }
 
     extension HTML.Site.Sidebar.View: HTML.View {
         public var body: some HTML.View {
-            HTML.nav {
-                HTML.div {
-                    HTML.a(href: .init(value: sidebar.mark.address)) { sidebar.mark.label }
-                        .class(HTML.Site.Class.mark)
-                    HTML.button { HTML.Site.Glyph.side }
+            HTML.Site.Sidebar.Column(label: sidebar.labels.name) {
+                HTML.Site.Sidebar.Brand(toggle: .init(sidebar.labels.toggle, keys: "⇧⌘S")) {
+                    HTML.a(href: .init(value: sidebar.mark.address)) {
+                        if let logo = sidebar.logo {
+                            HTML.span { logo }.class(HTML.Site.Class.logo)
+                        }
+                        HTML.span { sidebar.mark.label }.class(HTML.Site.Class.word)
+                    }
+                    .class(HTML.Site.Class.mark)
+                } actions: {
+                    if let search = sidebar.search {
+                        HTML.a(href: .init(value: search.address)) {
+                            HTML.Site.Glyph.glass
+                            HTML.Site.Sidebar.Tip(search.label)
+                        }
                         .class(HTML.Site.Class.icon)
-                        .attribute("type", "button")
-                        .attribute("data-site-side", "")
-                        .attribute("aria-label", sidebar.labels.toggle)
-                        .attribute("title", sidebar.labels.toggle)
-                        .attribute("aria-controls", Self.id)
-                        .attribute("aria-expanded", "true")
-                        .attribute("aria-keyshortcuts", "Meta+Shift+S Control+Shift+S")
+                        .attribute("data-site-search", "")
+                        .attribute("aria-label", search.label)
+                    }
                 }
-                .class(HTML.Site.Class.brand)
                 HTML.div {
                     sidebar.rows.map { row in
-                        HTML.a(href: .init(value: row.link.address)) {
-                            row.glyph
-                            HTML.span { row.link.label }
-                        }
-                        .class(row.link.address == current ? [HTML.Site.Class.row, HTML.Site.Class.on] : [HTML.Site.Class.row])
-                        .attribute("aria-current", row.link.address == current ? "page" : nil)
+                        HTML.Site.Sidebar.Row.View(row, current: current)
+                    }
+                    if let search = sidebar.search {
+                        HTML.Site.Sidebar.Row.View(.init(search, glyph: HTML.Site.Glyph.glass, railed: true))
                     }
                 }
                 .class(HTML.Site.Class.rows)
                 if let person = sidebar.person {
-                    HTML.div {
-                        HTML.button {
-                            HTML.span { HTML.Site.Glyph.person }
-                                .class(HTML.Site.Class.avatar)
-                                .attribute("aria-hidden", "true")
-                            HTML.span {
-                                switch person {
-                                case .guest:
-                                    HTML.b { sidebar.labels.guest }
-                                    HTML.small { sidebar.labels.absent }
-
-                                case .member(let member):
-                                    HTML.b { member.name }
-                                }
-                            }
-                        }
-                        .class(HTML.Site.Class.account)
-                        .attribute("type", "button")
-                        .attribute("popovertarget", Self.menu)
-                        .attribute("aria-label", sidebar.labels.account)
+                    HTML.Site.Sidebar.Foot(name: name, note: note, label: sidebar.labels.account) {
+                        HTML.Site.Glyph.person
+                    } aside: {
                         if case .guest(let entrance) = person {
                             HTML.a(href: .init(value: entrance.address)) { entrance.label }
                                 .class(HTML.Site.Class.pill)
                         }
-                        HTML.div {
-                            switch person {
-                            case .guest(let entrance):
-                                sidebar.menu.map { link in
-                                    HTML.a(href: .init(value: link.address)) { link.label }
-                                }
-                                if !sidebar.menu.isEmpty {
-                                    HTML.hr()
-                                }
-                                HTML.a(href: .init(value: entrance.address)) {
-                                    HTML.Site.Glyph.person
-                                    entrance.label
-                                }
-
-                            case .member(let member):
-                                HTML.div { member.name }.class(HTML.Site.Class.who)
-                                HTML.hr()
-                                HTML.a(href: .init(value: member.account.address)) { member.account.label }
-                                sidebar.menu.map { link in
-                                    HTML.a(href: .init(value: link.address)) { link.label }
-                                }
-                                HTML.hr()
-                                HTML.Tag.Element(tag: "form") {
-                                    member.exit.fields.map { field in
-                                        HTML.Tag.Element<Never>(tag: "input")
-                                            .attribute("type", "hidden")
-                                            .attribute("name", field.name)
-                                            .attribute("value", field.value)
-                                    }
-                                    HTML.Tag.Element(tag: "button") {
-                                        HTML.Site.Glyph.leave
-                                        member.exit.label
-                                    }
-                                    .class(HTML.Site.Class.out)
-                                    .attribute("type", "submit")
-                                }
-                                .attribute("method", "post")
-                                .attribute("action", member.exit.action)
-                            }
+                    } menu: {
+                        if case .member(let member) = person {
+                            HTML.div { member.name }.class(HTML.Site.Class.who)
+                            HTML.hr()
+                            HTML.a(href: .init(value: member.account.address)) { member.account.label }
                         }
-                        .class(HTML.Site.Class.menu)
-                        .attribute("id", Self.menu)
-                        .attribute("popover", "")
+                        if let themes = sidebar.themes {
+                            HTML.div { themes }.class(HTML.Site.Class.prefs)
+                        }
+                        sidebar.menu.map { link in
+                            HTML.a(href: .init(value: link.address)) { link.label }
+                        }
+                        if !sidebar.menu.isEmpty || sidebar.themes != nil {
+                            HTML.hr()
+                        }
+                        switch person {
+                        case .guest(let entrance):
+                            HTML.a(href: .init(value: entrance.address)) {
+                                HTML.Site.Glyph.person
+                                entrance.label
+                            }
+
+                        case .member(let member):
+                            HTML.Tag.Element(tag: "form") {
+                                member.exit.fields.map { field in
+                                    HTML.Tag.Element<Never>(tag: "input")
+                                        .attribute("type", "hidden")
+                                        .attribute("name", field.name)
+                                        .attribute("value", field.value)
+                                }
+                                HTML.Tag.Element(tag: "button") {
+                                    HTML.Site.Glyph.leave
+                                    member.exit.label
+                                }
+                                .class(HTML.Site.Class.out)
+                                .attribute("type", "submit")
+                            }
+                            .attribute("method", "post")
+                            .attribute("action", member.exit.action)
+                        }
                     }
-                    .class(HTML.Site.Class.foot)
                 }
             }
-            .class(HTML.Site.Class.side)
-            .attribute("id", Self.id)
-            .attribute("aria-label", sidebar.labels.name)
         }
     }
 #endif

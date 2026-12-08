@@ -126,7 +126,35 @@
         }
 
         @Test
-        func `The frame's style holds the theme, the parts and the frame, and names no color of its own`() {
+        func `A sidebar with a logo, a search and a theme chooser draws each, and a row shows its keys`() throws {
+            var sidebar = HTML.Site.Sidebar(
+                mark: .init("example", to: "/"),
+                logo: HTML.Site.Glyph.screen,
+                search: .init("Search", to: "/find"),
+                rows: [.init(.init("New", to: "/new"), glyph: HTML.Site.Glyph.sun, keys: "N", hook: "data-new", on: true)],
+                person: .guest(entrance: .init("Sign in", to: "/sign-in")),
+                themes: .init(name: "Appearance", system: "System", light: "Light", dark: "Dark"),
+                labels: .init(name: "Menu", toggle: "Hide", close: "Close", account: "You", guest: "Guest", absent: "Not signed in")
+            )
+            let page = try String(HTML.Site.Sidebar.View(sidebar))
+            #expect(page.contains(#"<span class="site-logo">"#))
+            #expect(page.contains(#"<span class="site-word">example</span>"#))
+            #expect(page.contains(#"data-site-search"#))
+            #expect(page.contains(#"<a class="site-row site-trail" href="/find">"#))
+            #expect(page.contains(#"<a class="site-row site-on" aria-current="page" data-new href="/new">"#))
+            #expect(page.contains("<kbd>N</kbd>"))
+            #expect(page.contains(#"<span class="site-themes" role="group" aria-label="Appearance">"#))
+            #expect(page.contains(#"data-theme-set="dark""#))
+            #expect(page.contains(#"<span class="site-tip" aria-hidden="true">Hide<kbd>⇧⌘S</kbd></span>"#))
+            sidebar.search = nil
+            sidebar.themes = nil
+            let plain = try String(HTML.Site.Sidebar.View(sidebar))
+            #expect(!plain.contains("data-site-search"))
+            #expect(!plain.contains("site-themes"))
+        }
+
+        @Test
+        func `The frame's style holds the theme, the parts and the frame, and names no color but the black of a shadow`() {
             let text = HTML.Site.Frame.Sheet.text(HTML.Theme(palette: `Theme Tests`.palette))
             #expect(text.contains("--page:#ffffff"))
             #expect(text.contains(".site-side"))
@@ -140,7 +168,7 @@
             let rules = [HTML.Site.Sheet.base, HTML.Site.Sheet.parts, HTML.Site.Frame.Sheet.shell, HTML.Site.Frame.Sheet.railed, HTML.Site.Frame.Sheet.drawn]
                 .map(\.description).joined()
             #expect(!rules.contains("#"))
-            #expect(!rules.contains("rgb"))
+            #expect(!rules.replacing("rgba(0, 0, 0,", with: "").contains("rgb"))
         }
     }
 

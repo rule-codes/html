@@ -38,6 +38,22 @@
         public static let who: HTML.Class.Name = "site-who"
         public static let out: HTML.Class.Name = "site-out"
         public static let scrim: HTML.Class.Name = "site-scrim"
+        /// In the sidebar's head: the mark's drawing, and its name beside it.
+        public static let logo: HTML.Class.Name = "site-logo"
+        public static let word: HTML.Class.Name = "site-word"
+        /// The name of a control that shows a glyph alone.
+        public static let tip: HTML.Class.Name = "site-tip"
+        /// A row that shows in the rail alone.
+        public static let trail: HTML.Class.Name = "site-trail"
+        /// A group of rows under the places, which does not scroll.
+        public static let group: HTML.Class.Name = "site-group"
+        /// In the person's menu: the choices, a list that folds open, and what it holds.
+        public static let prefs: HTML.Class.Name = "site-prefs"
+        public static let themes: HTML.Class.Name = "site-themes"
+        public static let help: HTML.Class.Name = "site-help"
+        public static let sub: HTML.Class.Name = "site-sub"
+        /// On the root: the sidebar is opening from the rail.
+        public static let opening: HTML.Class.Name = "site-opening"
         public static let page: HTML.Class.Name = "site-page"
         public static let bar: HTML.Class.Name = "site-bar"
         public static let burger: HTML.Class.Name = "site-burger"

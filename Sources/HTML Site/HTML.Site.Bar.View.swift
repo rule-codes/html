@@ -15,22 +15,15 @@
 
     extension HTML.Site.Bar.View: HTML.View {
         public var body: some HTML.View {
-            HTML.header {
-                HTML.button { HTML.Site.Glyph.side }
-                    .class(HTML.Site.Class.icon, HTML.Site.Class.burger)
-                    .attribute("type", "button")
-                    .attribute("data-site-side", "")
-                    .attribute("aria-label", bar.open)
-                    .attribute("aria-controls", HTML.Site.Sidebar.View.id)
-                    .attribute("aria-expanded", "false")
+            HTML.Site.Bar.Strip(open: bar.open) {
                 HTML.a(href: .init(value: bar.mark.address)) { bar.mark.label }
                     .class(HTML.Site.Class.mark)
+            } trailing: {
                 if let trailing = bar.trailing {
                     HTML.a(href: .init(value: trailing.address)) { trailing.label }
                         .class(HTML.Site.Class.pill)
                 }
             }
-            .class(HTML.Site.Class.bar)
         }
     }
 #endif
