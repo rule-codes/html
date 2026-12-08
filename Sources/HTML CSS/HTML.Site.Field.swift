@@ -1,8 +1,9 @@
-#if Site
-    public import HTML_CSS
+#if CSS
+    import CSS
+    public import HTML
 
     extension HTML.Site {
-        /// One hidden field of a form the frame draws: its name and its value.
+        /// One hidden field of a form: its name and its value.
         public struct Field: Sendable, Hashable {
             public var name: String
             public var value: String
