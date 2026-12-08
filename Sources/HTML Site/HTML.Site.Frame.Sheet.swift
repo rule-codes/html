@@ -366,6 +366,7 @@
             }
             Rule(Selector.class(Class.prefs)) {
                 $0.display(.flex)
+                    .flexWrap(.wrap)
                     .alignItems(.center)
                     .justifyContent(.spaceBetween)
                     .gap(.px(8))
