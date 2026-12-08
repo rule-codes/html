@@ -8,6 +8,10 @@
     }
 
     extension HTML.Site.Finder.Script {
+        /// How the options of one group are chosen for what is typed: those whose words hold it, a match in the name
+        /// before a match in the words only, each in the list's order, at most `most`.
+        public static let ranked = #"(rows, t, most) => { const hits = rows.filter((r) => r.k.includes(t)); const named = hits.filter((r) => r.name.toLowerCase().includes(t)); return named.concat(hits.filter((r) => !named.includes(r))).slice(0, most); }"#
+
         /// Opens the finder from every `data-site-finder` control and from Command or Control and K, fetches its
         /// list the first time (or as soon as a pointer nears a control), and shows the options whose words hold
         /// what is typed: in each group at most its `data-most`, a match in the name before a match in the words.
@@ -30,7 +34,7 @@
                 .catch(() => { loading = null; }));
               const plain = (s) => s.replace(/­/g, "");
               const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
-              const ranked = (rows, t, most) => { const hits = rows.filter((r) => r.k.includes(t)); const named = hits.filter((r) => r.name.toLowerCase().includes(t)); return named.concat(hits.filter((r) => !named.includes(r))).slice(0, most); };
+              const ranked = \#(ranked);
               let shown = [], chosen = -1;
               const pick = (i) => {
                 shown.forEach((o, k) => o.setAttribute("aria-selected", k === i ? "true" : "false"));

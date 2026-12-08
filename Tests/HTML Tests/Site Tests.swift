@@ -283,4 +283,30 @@
             #expect(page.contains(#"<section class="site-setting"><h2>Security</h2><p>Your sign-in.</p><a class="site-setgo" href="https://id.example/account">Manage</a></section>"#))
         }
     }
+    #if canImport(JavaScriptCore)
+        import JavaScriptCore
+
+        extension `Site Tests`.Test.Unit {
+            @Test
+            func `The finder lists a match in the name before a match in the words only, each in the list's order`() throws {
+                let context = try #require(JSContext())
+                context.evaluateScript(
+                    """
+                    var ranked = \(HTML.Site.Finder.Script.ranked);
+                    var rows = [
+                        { name: "Advocaten Noord", k: "advocaten noord huurrecht" },
+                        { name: "Huurcommissie", k: "huurcommissie geschillen" },
+                        { name: "Juridisch Loket", k: "juridisch loket huur en werk" },
+                        { name: "Woonbond huurders", k: "woonbond huurders" },
+                        { name: "Notaris", k: "notaris akten" }
+                    ];
+                    var names = (t, most) => ranked(rows, t, most).map((r) => r.name).join("|");
+                    """
+                )
+                #expect(context.evaluateScript("names('huur', 6)")?.toString() == "Huurcommissie|Woonbond huurders|Advocaten Noord|Juridisch Loket")
+                #expect(context.evaluateScript("names('huur', 3)")?.toString() == "Huurcommissie|Woonbond huurders|Advocaten Noord")
+                #expect(context.evaluateScript("names('zzz', 6)")?.toString() == "")
+            }
+        }
+    #endif
 #endif
