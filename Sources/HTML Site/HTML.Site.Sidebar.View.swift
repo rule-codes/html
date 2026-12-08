@@ -4,13 +4,16 @@
 
     extension HTML.Site.Sidebar {
         /// The sidebar as a page shows it. The row whose address is `current` is marked as the place the reader is in.
+        /// Where the page holds a finder, the search opens it, and says that ⌘K does too.
         public struct View: Sendable {
             public let sidebar: HTML.Site.Sidebar
             public let current: String?
+            public let finds: Bool
 
-            public init(_ sidebar: HTML.Site.Sidebar, current: String? = nil) {
+            public init(_ sidebar: HTML.Site.Sidebar, current: String? = nil, finds: Bool = false) {
                 self.sidebar = sidebar
                 self.current = current
+                self.finds = finds
             }
         }
     }
@@ -53,11 +56,13 @@
                     if let search = sidebar.search {
                         HTML.a(href: .init(value: search.address)) {
                             HTML.Site.Glyph.glass
-                            HTML.Site.Sidebar.Tip(search.label)
+                            HTML.Site.Sidebar.Tip(search.label, keys: finds ? HTML.Site.Finder.keys : nil)
                         }
                         .class(HTML.Site.Class.icon)
                         .attribute("data-site-search", "")
+                        .attribute(HTML.Site.Finder.hook, finds ? "" : nil)
                         .attribute("aria-label", search.label)
+                        .attribute("aria-keyshortcuts", finds ? "Meta+K Control+K" : nil)
                     }
                 }
                 HTML.div {
@@ -65,7 +70,15 @@
                         HTML.Site.Sidebar.Row.View(row, current: current)
                     }
                     if let search = sidebar.search {
-                        HTML.Site.Sidebar.Row.View(.init(search, glyph: HTML.Site.Glyph.glass, railed: true))
+                        HTML.Site.Sidebar.Row.View(
+                            .init(
+                                search,
+                                glyph: HTML.Site.Glyph.glass,
+                                keys: finds ? HTML.Site.Finder.keys : nil,
+                                hook: finds ? HTML.Site.Finder.hook : nil,
+                                railed: true
+                            )
+                        )
                     }
                 }
                 .class(HTML.Site.Class.rows)
@@ -79,44 +92,14 @@
                         }
                     } menu: {
                         if case .member(let member) = person {
-                            HTML.div { member.name }.class(HTML.Site.Class.who)
-                            HTML.hr()
-                            HTML.a(href: .init(value: member.account.address)) { member.account.label }
+                            HTML.Site.Menu.Header(member.name)
+                            HTML.Site.Menu.Divider()
                         }
-                        if let themes = sidebar.themes {
-                            HTML.div { themes }.class(HTML.Site.Class.prefs)
+                        sidebar.menu
+                        if !sidebar.menu.isEmpty {
+                            HTML.Site.Menu.Divider()
                         }
-                        sidebar.menu.map { link in
-                            HTML.a(href: .init(value: link.address)) { link.label }
-                        }
-                        if !sidebar.menu.isEmpty || sidebar.themes != nil {
-                            HTML.hr()
-                        }
-                        switch person {
-                        case .guest(let entrance):
-                            HTML.a(href: .init(value: entrance.address)) {
-                                HTML.Site.Glyph.person
-                                entrance.label
-                            }
-
-                        case .member(let member):
-                            HTML.Tag.Element(tag: "form") {
-                                member.exit.fields.map { field in
-                                    HTML.Tag.Element<Never>(tag: "input")
-                                        .attribute("type", "hidden")
-                                        .attribute("name", field.name)
-                                        .attribute("value", field.value)
-                                }
-                                HTML.Tag.Element(tag: "button") {
-                                    HTML.Site.Glyph.leave
-                                    member.exit.label
-                                }
-                                .class(HTML.Site.Class.out)
-                                .attribute("type", "submit")
-                            }
-                            .attribute("method", "post")
-                            .attribute("action", member.exit.action)
-                        }
+                        HTML.Site.Menu.Way(person)
                     }
                 }
             }

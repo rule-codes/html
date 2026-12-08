@@ -3,7 +3,7 @@
 
     extension HTML.Site.Frame {
         /// A page's body inside the frame: the sidebar, then the navigation bar, the content in a column of
-        /// the given width and the footer. The sidebar's row whose address is `current` is marked as the
+        /// the given width and the footer, and after them the finder. The sidebar's row whose address is `current` is marked as the
         /// place the reader is in.
         public struct View<Content: HTML.View> {
             public let frame: HTML.Site.Frame
@@ -35,7 +35,7 @@
     extension HTML.Site.Frame.View: HTML.View {
         public var body: some HTML.View {
             HTML.Site.Frame.Shell(close: frame.sidebar.labels.close) {
-                HTML.Site.Sidebar.View(frame.sidebar, current: current)
+                HTML.Site.Sidebar.View(frame.sidebar, current: current, finds: frame.finder != nil)
             } content: {
                 HTML.div {
                     HTML.Site.Bar.View(frame.bar)
@@ -56,6 +56,9 @@
                     .class(width == .wide ? [HTML.Site.Class.footer, HTML.Site.Class.wide] : [HTML.Site.Class.footer])
                 }
                 .class(HTML.Site.Class.page)
+            }
+            if let finder = frame.finder {
+                HTML.Site.Finder.View(finder)
             }
         }
     }

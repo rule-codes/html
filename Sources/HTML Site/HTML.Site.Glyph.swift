@@ -34,7 +34,7 @@
             SVG.path(d: "M4 21c0-4 3.6-7 8-7s8 3 8 7")
         }
 
-        /// A door with an arrow out of it: the way out.
+        /// A magnifying glass: the way to search.
         public static let glass = line(size: 20) {
             SVG.circle(cx: 11, cy: 11, r: 7)
             SVG.path(d: "M21 21l-4.3-4.3")
@@ -54,9 +54,33 @@
             SVG.path(d: "M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z")
         }
 
+        /// A door with an arrow out of it: the way out.
         public static let leave = line(size: 16) {
             SVG.path(d: "M9 21H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3")
             SVG.path(d: "M16 17l5-5-5-5M21 12H9")
+        }
+
+        /// A question in a circle: the way to help.
+        public static let help = line(size: 18) {
+            SVG.circle(cx: 12, cy: 12, r: 9)
+            SVG.path(d: "M9.500 9.500a2.500 2.500 0 1 1 3.700 2.200c-.800.450-1.200 1-1.200 1.800M12 17h.010")
+        }
+
+        /// A point to the right: what folds open beside.
+        public static let chevron = line(size: 14) {
+            SVG.path(d: "M9 6l6 6-6 6")
+        }
+
+        /// Two sliders: the settings.
+        public static let sliders = line(size: 18) {
+            SVG.path(d: "M4 7h8M16 7h4M4 17h4M12 17h8")
+            SVG.circle(cx: 14, cy: 7, r: 2)
+            SVG.circle(cx: 10, cy: 17, r: 2)
+        }
+
+        /// A cross: what closes.
+        public static let close = line {
+            SVG.path(d: "M6 6l12 12M18 6L6 18")
         }
     }
 #endif

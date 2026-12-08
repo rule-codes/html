@@ -3,8 +3,8 @@
     import HTML_SVG
     import Theme
 
-    extension HTML.Site.Sidebar {
-        /// The words of the control that chooses the page's scheme: its name, and the three choices.
+    extension HTML.Site {
+        /// The control that chooses the page's scheme, with its words: its name, and the three choices.
         public struct Themes: Sendable, Hashable {
             public var name: String
             public var system: String
@@ -20,7 +20,7 @@
         }
     }
 
-    extension HTML.Site.Sidebar.Themes: HTML.View {
+    extension HTML.Site.Themes: HTML.View {
         /// Three buttons, which work where the page holds `HTML.Theme.Switching` for a theme with a key.
         public var body: some HTML.View {
             HTML.span {

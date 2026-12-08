@@ -21,10 +21,10 @@
         public static let wide = 72.0
         public static let narrow = 760.0
 
-        /// The theme's custom properties, the page's rules, the parts' rules and the frame's, then `more`,
+        /// The theme's custom properties, the page's rules, the parts' rules and the frame's with its finder and its settings page, then `more`,
         /// as the text of one sheet.
         public static func text(_ theme: HTML.Theme, adding more: [W3C.CSS.Stylesheet] = []) -> String {
-            HTML.Site.Sheet.text(theme, adding: [shell, railed, drawn] + more)
+            HTML.Site.Sheet.text(theme, adding: [shell, railed, drawn, finder, settings] + more)
         }
 
         static let root = Selector.pseudo(.root)

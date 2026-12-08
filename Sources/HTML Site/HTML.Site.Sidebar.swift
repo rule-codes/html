@@ -16,9 +16,8 @@
             public var search: HTML.Site.Link?
             public var rows: [Row]
             public var person: HTML.Site.Person?
-            public var menu: [HTML.Site.Link]
-            /// The control in the person's menu that chooses the page's scheme.
-            public var themes: Themes?
+            /// What the person's menu holds between the person's address and the way in or out.
+            public var menu: [HTML.Site.Menu.Entry]
             public var labels: Labels
 
             public init(
@@ -27,8 +26,7 @@
                 search: HTML.Site.Link? = nil,
                 rows: [Row] = [],
                 person: HTML.Site.Person? = nil,
-                menu: [HTML.Site.Link] = [],
-                themes: Themes? = nil,
+                menu: [HTML.Site.Menu.Entry] = [],
                 labels: Labels
             ) {
                 self.mark = mark
@@ -37,7 +35,6 @@
                 self.rows = rows
                 self.person = person
                 self.menu = menu
-                self.themes = themes
                 self.labels = labels
             }
         }

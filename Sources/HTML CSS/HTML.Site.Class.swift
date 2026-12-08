@@ -68,4 +68,32 @@
         /// On the root: the page has been drawn once, so what moves may move.
         public static let settled: HTML.Class.Name = "site-settled"
     }
+    extension HTML.Site.Class {
+        /// The finder: the dialog, its field's form, its button that closes it, its list and the keys at its foot.
+        public static let finder: HTML.Class.Name = "site-finder"
+        public static let fhead: HTML.Class.Name = "site-fhead"
+        public static let fclose: HTML.Class.Name = "site-fclose"
+        public static let fbody: HTML.Class.Name = "site-fbody"
+        public static let fkeys: HTML.Class.Name = "site-fkeys"
+        /// The finder's list: the start, the results, what they say when nothing matches, a group, an option,
+        /// a heading, a row of pills, a pill, and the tile that holds a drawing.
+        public static let fstart: HTML.Class.Name = "site-fstart"
+        public static let fresults: HTML.Class.Name = "site-fresults"
+        public static let fnone: HTML.Class.Name = "site-fnone"
+        public static let fgroup: HTML.Class.Name = "site-fgroup"
+        public static let fopt: HTML.Class.Name = "site-fopt"
+        public static let fhd: HTML.Class.Name = "site-fhd"
+        public static let fpills: HTML.Class.Name = "site-fpills"
+        public static let fpill: HTML.Class.Name = "site-fpill"
+        public static let fart: HTML.Class.Name = "site-fart"
+    }
+
+    extension HTML.Site.Class {
+        /// The settings page: the page, its head, a section, a row and the way elsewhere at a section's end.
+        public static let settings: HTML.Class.Name = "site-settings"
+        public static let sethead: HTML.Class.Name = "site-sethead"
+        public static let setting: HTML.Class.Name = "site-setting"
+        public static let setrow: HTML.Class.Name = "site-setrow"
+        public static let setgo: HTML.Class.Name = "site-setgo"
+    }
 #endif

@@ -29,7 +29,7 @@
                     .init(.init("Licence", to: "/licence"), glyph: HTML.Site.Glyph.side),
                 ],
                 person: .guest(entrance: .init("Sign in", to: "https://id.example/sign-in")),
-                menu: [.init("Terms", to: "/terms")],
+                menu: [.item(.init(.init("Terms", to: "/terms")))],
                 labels: labels
             ),
             notice: "A notice.",
@@ -80,7 +80,7 @@
         }
 
         @Test
-        func `A member has a name, the way to the account and a form that leads out`() throws {
+        func `A member has a name, the address at the top of the menu and a form that leads out`() throws {
             var frame = `Site Tests`.frame
             frame.sidebar.person = .member(
                 .init(
@@ -91,7 +91,7 @@
             )
             let page = try String(HTML.Site.Frame.View(frame) { HTML.Empty() })
             #expect(page.contains("<b>Ada</b>"))
-            #expect(page.contains(#"<a href="https://id.example/account">Account</a>"#))
+            #expect(page.contains(#"<div class="site-who">Ada</div><hr><a href="/terms">Terms</a><hr><form"#))
             #expect(page.contains(#"action="https://id.example/sign-out""#))
             #expect(page.contains(#"name="return""#))
             #expect(page.contains("Sign out</button>"))
@@ -126,14 +126,13 @@
         }
 
         @Test
-        func `A sidebar with a logo, a search and a theme chooser draws each, and a row shows its keys`() throws {
+        func `A sidebar with a logo and a search draws each, and a row shows its keys`() throws {
             var sidebar = HTML.Site.Sidebar(
                 mark: .init("example", to: "/"),
                 logo: HTML.Site.Glyph.screen,
                 search: .init("Search", to: "/find"),
                 rows: [.init(.init("New", to: "/new"), glyph: HTML.Site.Glyph.sun, keys: "N", hook: "data-new", on: true)],
                 person: .guest(entrance: .init("Sign in", to: "/sign-in")),
-                themes: .init(name: "Appearance", system: "System", light: "Light", dark: "Dark"),
                 labels: .init(name: "Menu", toggle: "Hide", close: "Close", account: "You", guest: "Guest", absent: "Not signed in")
             )
             let page = try String(HTML.Site.Sidebar.View(sidebar))
@@ -143,14 +142,11 @@
             #expect(page.contains(#"<a class="site-row site-trail" href="/find">"#))
             #expect(page.contains(#"<a class="site-row site-on" aria-current="page" data-new href="/new">"#))
             #expect(page.contains("<kbd>N</kbd>"))
-            #expect(page.contains(#"<span class="site-themes" role="group" aria-label="Appearance">"#))
-            #expect(page.contains(#"data-theme-set="dark""#))
             #expect(page.contains(#"<span class="site-tip" aria-hidden="true">Hide<kbd>⇧⌘S</kbd></span>"#))
+            #expect(!page.contains(HTML.Site.Finder.hook))
             sidebar.search = nil
-            sidebar.themes = nil
             let plain = try String(HTML.Site.Sidebar.View(sidebar))
             #expect(!plain.contains("data-site-search"))
-            #expect(!plain.contains("site-themes"))
         }
 
         @Test
@@ -165,7 +161,12 @@
             #expect(text.contains("@media (max-width: 640px)"))
             #expect(text.contains("@media (max-width: 760px)"))
             #expect(text.contains("@media (min-width: 761px)"))
-            let rules = [HTML.Site.Sheet.base, HTML.Site.Sheet.parts, HTML.Site.Frame.Sheet.shell, HTML.Site.Frame.Sheet.railed, HTML.Site.Frame.Sheet.drawn]
+            #expect(text.contains(".site-finder"))
+            #expect(text.contains(".site-setrow"))
+            let rules = [
+                HTML.Site.Sheet.base, HTML.Site.Sheet.parts, HTML.Site.Frame.Sheet.shell, HTML.Site.Frame.Sheet.railed, HTML.Site.Frame.Sheet.drawn,
+                HTML.Site.Frame.Sheet.finder, HTML.Site.Frame.Sheet.settings,
+            ]
                 .map(\.description).joined()
             #expect(!rules.contains("#"))
             #expect(!rules.replacing("rgba(0, 0, 0,", with: "").contains("rgb"))
@@ -191,6 +192,95 @@
             #expect(!page.contains("site-menu"))
             #expect(page.contains(#"<footer class="site-footer"></footer>"#))
             #expect(HTML.Site.Bar(frame.sidebar).trailing == nil)
+        }
+    }
+    extension `Site Tests` {
+        static let finder = HTML.Site.Finder(
+            action: "/packages",
+            value: "buf",
+            kept: [.init(name: "layer", value: "atoms")],
+            source: "/finder?v=1a2b",
+            labels: .init(name: "Search", placeholder: "Search the packages", close: "Close", move: "to move", open: "to open", shut: "to close")
+        )
+    }
+
+    extension `Site Tests`.Test.Unit {
+        @Test
+        func `A frame with a finder holds its dialog and script after the shell, and its search opens it with ⌘K`() throws {
+            var frame = `Site Tests`.frame
+            frame.sidebar.search = .init("Search", to: "/packages")
+            frame.finder = `Site Tests`.finder
+            let page = try String(HTML.Site.Frame.View(frame) { HTML.Empty() })
+            #expect(page.contains(#"<dialog class="site-finder" id="site-finder" aria-label="Search">"#))
+            #expect(page.contains(#"data-src="/finder?v=1a2b""#))
+            #expect(page.contains(#"<form class="site-fhead" method="get" action="/packages" role="search">"#))
+            #expect(page.contains(#"value="buf""#))
+            #expect(page.contains(#"<input type="hidden" name="layer" value="atoms">"#))
+            #expect(page.contains(#"data-site-finder aria-label="Search" aria-keyshortcuts="Meta+K Control+K""#))
+            #expect(page.contains("<kbd>⌘K</kbd>"))
+            let before = page.split(separator: "<dialog", omittingEmptySubsequences: false)
+            #expect(before.count == 2)
+            #expect(before.first?.hasSuffix("<script>" + HTML.Site.Frame.Script.source.rawValue + "</script>") == true)
+            #expect(page.hasSuffix("</dialog><script>" + HTML.Site.Finder.Script.source.rawValue + "</script>"))
+        }
+
+        @Test
+        func `An option is found by its name, its note and its words, and a group says how many it shows`() throws {
+            let list = try String(
+                HTML.Site.Finder.Results(none: "Nothing found") {
+                    HTML.Site.Finder.Group("Packages", most: 6) {
+                        HTML.Site.Finder.Option("/packages/buffer", name: "Buffer", note: "Bytes in a row", words: ["Atoms"], glyph: HTML.Site.Glyph.side)
+                    }
+                }
+            )
+            #expect(list.contains(#"<div class="site-fgroup" role="group" aria-label="Packages" data-most="6">"#))
+            #expect(list.contains(#"<a class="site-fopt" role="option" hidden data-k="buffer bytes in a row atoms" href="/packages/buffer">"#))
+            #expect(list.contains(#"<b data-name="Buffer">Buffer</b><small>Bytes in a row</small>"#))
+            #expect(list.contains(#"<p class="site-fnone" hidden>Nothing found</p>"#))
+            #expect(list.hasPrefix(#"<div class="site-fresults" hidden>"#))
+        }
+
+        @Test
+        func `The finder's script finds the list, the options and its controls by the kit's own names`() {
+            let script = HTML.Site.Finder.Script.source.rawValue
+            for name in [HTML.Site.Finder.id, "[" + HTML.Site.Finder.hook + "]"] + [
+                HTML.Site.Class.fbody, HTML.Site.Class.fstart, HTML.Site.Class.fresults, HTML.Site.Class.fnone,
+                HTML.Site.Class.fgroup, HTML.Site.Class.fopt, HTML.Site.Class.fclose,
+            ].map({ "." + $0.rawValue }) {
+                #expect(script.contains("\"" + name + "\""), "\(name)")
+            }
+        }
+
+        @Test
+        func `A menu draws an item with its drawing, a divider, and a submenu that folds open`() throws {
+            let menu = try String(
+                HTML.Site.Menu.Entry.item(.init(.init("Settings", to: "/settings"), glyph: HTML.Site.Glyph.sliders, hook: "data-closed"))
+            )
+            #expect(menu.hasPrefix(#"<a data-closed href="/settings"><svg"#))
+            #expect(menu.hasSuffix("</svg>Settings</a>"))
+            let help = try String(HTML.Site.Menu.Submenu("Help", links: [.init("Terms", to: "/terms")]))
+            #expect(help.hasPrefix(#"<details class="site-help"><summary><svg"#))
+            #expect(help.contains(#"<span>Help</span>"#))
+            #expect(help.hasSuffix(#"<div class="site-sub"><a href="/terms">Terms</a></div></details>"#))
+            #expect(try String(HTML.Site.Menu.Divider()) == "<hr>")
+        }
+
+        @Test
+        func `A settings page has its head, and a section with its rows, its line and its way elsewhere`() throws {
+            let page = try String(
+                HTML.Site.Settings.Page(title: "Settings", address: "ada@example.com") {
+                    HTML.Site.Settings.Section("Appearance") {
+                        HTML.Site.Settings.Row("Theme") {
+                            HTML.Site.Themes(name: "Appearance", system: "System", light: "Light", dark: "Dark")
+                        }
+                    }
+                    HTML.Site.Settings.Section("Security", text: "Your sign-in.", action: .init("Manage", to: "https://id.example/account"))
+                }
+            )
+            #expect(page.hasPrefix(#"<div class="site-settings"><div class="site-sethead"><h1>Settings</h1><p>ada@example.com</p></div>"#))
+            #expect(page.contains(#"<section class="site-setting"><h2>Appearance</h2><div class="site-setrow"><span>Theme</span><span class="site-themes" role="group" aria-label="Appearance">"#))
+            #expect(page.contains(#"data-theme-set="dark""#))
+            #expect(page.contains(#"<section class="site-setting"><h2>Security</h2><p>Your sign-in.</p><a class="site-setgo" href="https://id.example/account">Manage</a></section>"#))
         }
     }
 #endif
