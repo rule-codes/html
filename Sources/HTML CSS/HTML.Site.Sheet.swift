@@ -219,19 +219,30 @@
                 Rule(Selector.class(Class.table).descendant(Selector.type("thead"))) { $0.display(.none) }
                 Rule(Selector.class(Class.table).descendant(Selector.type("tr"))) {
                     $0.display(.block)
-                        .paddingBlock(.uniform(.rem(0.6)))
+                        .paddingBlock(.uniform(.rem(0.75)))
                         .borderBottom(.init(width: .px(1), style: .solid, color: .variable(Variable.line)))
                 }
                 Rule(Selector.class(Class.table).descendant(Selector.type("td"))) {
-                    $0.display(.block)
-                        .padding(.px(0))
+                    $0.display(.flex)
+                        .flexWrap(.wrap)
+                        .justifyContent(.spaceBetween)
+                        .gap(.rem(1))
+                        .padding(.verticalHorizontal(.rem(0.1), .px(0)))
                         .border(.init(width: .px(0)))
+                }
+                Rule(Selector.class(Class.table).descendant(Selector.type("td").pseudo(.empty))) { $0.display(.none) }
+                Rule(Selector.class(Class.table).descendant(Selector.type("td").pseudo(.firstChild))) {
+                    $0.display(.block)
+                        .fontWeight(.number(500))
+                        .paddingBottom(.rem(0.25))
                 }
                 Rule(Selector.class(Class.table).descendant(Selector.type("td").pseudo(Selector.Pseudo.Element.before))) {
                     $0.content(.attr(name: "data-head"))
-                        .display(.block)
-                        .fontSize(.px(13))
+                        .fontSize(.px(14))
                         .color(.variable(Variable.soft))
+                }
+                Rule(Selector.class(Class.table).descendant(Selector.type("td").pseudo(.firstChild).pseudo(Selector.Pseudo.Element.before))) {
+                    $0.display(.none)
                 }
             }
         }
