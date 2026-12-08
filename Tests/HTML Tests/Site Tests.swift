@@ -288,7 +288,7 @@
 
         extension `Site Tests`.Test.Unit {
             @Test
-            func `The finder lists a match in the name before a match in the words only, each in the list's order`() throws {
+            func `The finder lists the exact name, then a name that begins with it, then one that holds it, then the words only`() throws {
                 let context = try #require(JSContext())
                 context.evaluateScript(
                     """
@@ -300,12 +300,18 @@
                         { name: "Woonbond huurders", k: "woonbond huurders" },
                         { name: "Notaris", k: "notaris akten" }
                     ];
-                    var names = (t, most) => ranked(rows, t, most).map((r) => r.name).join("|");
+                    var packages = [
+                        { name: "postgresql", k: "postgresql" },
+                        { name: "sql", k: "sql" },
+                        { name: "sqlite", k: "sqlite" }
+                    ];
+                    var names = (t, most, list) => ranked(list || rows, t, most).map((r) => r.name).join("|");
                     """
                 )
                 #expect(context.evaluateScript("names('huur', 6)")?.toString() == "Huurcommissie|Woonbond huurders|Advocaten Noord|Juridisch Loket")
                 #expect(context.evaluateScript("names('huur', 3)")?.toString() == "Huurcommissie|Woonbond huurders|Advocaten Noord")
                 #expect(context.evaluateScript("names('zzz', 6)")?.toString() == "")
+                #expect(context.evaluateScript("names('sql', 6, packages)")?.toString() == "sql|sqlite|postgresql")
             }
         }
     #endif
