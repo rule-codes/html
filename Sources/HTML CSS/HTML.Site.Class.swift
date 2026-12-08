@@ -96,4 +96,39 @@
         public static let setrow: HTML.Class.Name = "site-setrow"
         public static let setgo: HTML.Class.Name = "site-setgo"
     }
+
+    extension HTML.Site.Class {
+        /// A policy: the line above its title, the line that says its version, and the whole of it.
+        public static let kicker: HTML.Class.Name = "site-kicker"
+        public static let version: HTML.Class.Name = "site-version"
+        public static let legal: HTML.Class.Name = "site-legal"
+        /// A notice, and whether it says that something was done or what went wrong.
+        public static let notice: HTML.Class.Name = "site-notice"
+        public static let done: HTML.Class.Name = "site-done"
+        public static let problem: HTML.Class.Name = "site-problem"
+        /// The row of links to the page in each language.
+        public static let languages: HTML.Class.Name = "site-languages"
+        /// A field of a form: the whole, one with a problem, its hint, its problem, what is read only to a screen
+        /// reader, the input, an input of digits and one in a typewriter face.
+        public static let input: HTML.Class.Name = "site-input"
+        public static let wrong: HTML.Class.Name = "site-wrong"
+        public static let hint: HTML.Class.Name = "site-hint"
+        public static let error: HTML.Class.Name = "site-error"
+        public static let unseen: HTML.Class.Name = "site-unseen"
+        public static let entry: HTML.Class.Name = "site-entry"
+        public static let digits: HTML.Class.Name = "site-digits"
+        public static let typed: HTML.Class.Name = "site-typed"
+        /// A listing: the list, a row, its headline with its title and its facts, the mark that it opens, what
+        /// it opens to, and its row of buttons.
+        public static let listing: HTML.Class.Name = "site-listing"
+        public static let item: HTML.Class.Name = "site-item"
+        public static let headline: HTML.Class.Name = "site-headline"
+        public static let heading: HTML.Class.Name = "site-heading"
+        public static let facts: HTML.Class.Name = "site-facts"
+        public static let more: HTML.Class.Name = "site-more"
+        public static let opened: HTML.Class.Name = "site-opened"
+        public static let actions: HTML.Class.Name = "site-actions"
+        /// How many a chip's list holds.
+        public static let count: HTML.Class.Name = "site-count"
+    }
 #endif

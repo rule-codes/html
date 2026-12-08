@@ -26,7 +26,7 @@
         /// The theme's custom properties, the page's rules and the parts' rules, then `more`, as the text of
         /// one sheet. A site whose pages stand in a frame takes `HTML.Site.Frame.Sheet.text(_:adding:)`.
         public static func text(_ theme: HTML.Theme, adding more: [W3C.CSS.Stylesheet] = []) -> String {
-            ([W3C.CSS.Stylesheet(theme), base, parts] + more)
+            ([W3C.CSS.Stylesheet(theme), base, parts, forms, listing] + more)
                 .map(W3C.CSS.Stylesheet.Formatter().callAsFunction)
                 .joined()
         }
