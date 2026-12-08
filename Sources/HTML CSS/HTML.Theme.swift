@@ -1,5 +1,6 @@
 #if CSS
     public import CSS
+    public import Domain
     public import Theme
 
     extension HTML {
@@ -12,15 +13,18 @@
             public var palette: Palette
             public var tokens: Theme::Theme.Product<[W3C.CSS.Declaration]>
             public var key: String?
+            public var domain: Domain?
 
             public init(
                 palette: Palette,
                 tokens: Theme::Theme.Product<[W3C.CSS.Declaration]> = .init(uniform: []),
-                key: String? = nil
+                key: String? = nil,
+                domain: Domain? = nil
             ) {
                 self.palette = palette
                 self.tokens = tokens
                 self.key = key
+                self.domain = domain
             }
         }
     }

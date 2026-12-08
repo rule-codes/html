@@ -4,6 +4,11 @@
     import IETF_RFC_5646
     import Testing
     import Theme
+    import Domain
+
+    #if canImport(JavaScriptCore)
+        import JavaScriptCore
+    #endif
 
     enum `Theme Tests` {}
 
@@ -130,4 +135,46 @@
             #expect(!page.contains("localStorage"))
         }
     }
+    #if canImport(JavaScriptCore)
+        extension `Theme Tests`.Test.Unit {
+            static func run(_ script: WHATWG.HTML.Script.Text, stored: String?, cookie: String, click: String? = nil) -> (theme: String, cookie: String)? {
+                guard let context = JSContext() else { return nil }
+                context.evaluateScript(
+                    """
+                    var store = { "site-theme": \(stored.map { "\"\($0)\"" } ?? "null") };
+                    var localStorage = { getItem: (k) => store[k] === undefined ? null : store[k], setItem: (k, v) => { store[k] = v; } };
+                    var jar = "\(cookie)", written = "", listeners = [];
+                    var document = {
+                        documentElement: { dataset: {} },
+                        querySelectorAll: () => [],
+                        addEventListener: (n, f) => listeners.push(f)
+                    };
+                    Object.defineProperty(document, "cookie", { get: () => jar, set: (v) => { written = v; } });
+                    """
+                )
+                context.evaluateScript(script.description)
+                if let click {
+                    context.evaluateScript(#"listeners.forEach((f) => f({ target: { closest: () => ({ dataset: { themeSet: "\#(click)" } }) } }))"#)
+                }
+                let theme = context.evaluateScript("document.documentElement.dataset.theme || ''")?.toString() ?? ""
+                let written = context.evaluateScript("written")?.toString() ?? ""
+                return (theme, written)
+            }
+
+            @Test
+            func `A theme with a domain reads the choice its sign-in host cannot store, and keeps each choice on the domain`() throws {
+                let theme = HTML.Theme(palette: `Theme Tests`.palette, key: "site-theme", domain: try Domain("example.org"))
+                let stored = try #require(HTML.Theme.Script.stored(theme))
+                #expect(try #require(Self.run(stored, stored: nil, cookie: "a=1; site-theme=dark")).theme == "dark")
+                #expect(try #require(Self.run(stored, stored: "light", cookie: "site-theme=dark")).theme == "light")
+                #expect(try #require(Self.run(stored, stored: nil, cookie: "other-site-theme=dark")).theme.isEmpty)
+                let switching = try #require(HTML.Theme.Script.switching(theme))
+                let chosen = try #require(Self.run(switching, stored: nil, cookie: "", click: "light"))
+                #expect(chosen.cookie.hasPrefix("site-theme=light;domain=example.org;path=/;"))
+                #expect(try #require(Self.run(switching, stored: "dark", cookie: "")).cookie.hasPrefix("site-theme=dark;"))
+                let alone = try #require(HTML.Theme.Script.switching(HTML.Theme(palette: `Theme Tests`.palette, key: "site-theme")))
+                #expect(try #require(Self.run(alone, stored: nil, cookie: "", click: "dark")).cookie.isEmpty)
+            }
+        }
+    #endif
 #endif

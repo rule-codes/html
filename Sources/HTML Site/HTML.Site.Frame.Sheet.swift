@@ -602,9 +602,9 @@
                 Rule(scripted.descendant(Selector.class(Class.shell)).descendant(Selector.class(Class.side))) {
                     $0.position(.fixed)
                         .zIndex(.integer(30))
-                        .inset(.sides(top: .from(.px(0)), right: .auto, bottom: .from(.px(0)), left: .from(.px(0))))
+                        .inset(.sides(top: .from(.px(0)), right: .auto, bottom: .auto, left: .from(.px(0))))
                         .width(.calc(.minimum([.px(300), .vw(84)])))
-                        .height(.auto)
+                        .height(.dvh(100))
                         .boxSizing(.borderBox)
                         .transform(.translateX(.percentage(-102)))
                         .visibility(.hidden)

@@ -109,6 +109,7 @@ let package = Package(
         ),
         .package(url: "https://github.com/rule-codes/ietf-rfc-5646", branch: "main"),
         .package(url: "https://github.com/rule-codes/theme", branch: "main"),
+        .package(url: "https://github.com/rule-codes/domain", branch: "main"),
     ],
     targets: [
         .target(
@@ -139,6 +140,7 @@ let package = Package(
                 .product(name: "WHATWG HTML", package: "whatwg-html"),
                 .product(name: "Theme", package: "theme"),
                 .product(name: "IETF RFC 5646", package: "ietf-rfc-5646"),
+                .product(name: "Domain", package: "domain"),
             ]
         ),
         .target(
@@ -255,6 +257,7 @@ let package = Package(
                 .product(name: "W3C SVG", package: "w3c-svg"),
                 .product(name: "Ogp Open Graph", package: "ogp-me-open-graph"),
                 .product(name: "Google Robots Meta Tag", package: "google-robots-meta-tag"),
+                .product(name: "Domain", package: "domain"),
                 .product(name: "Theme", package: "theme"),
                 .product(name: "WHATWG HTML Tokenizer", package: "whatwg-html"),
                 .product(name: "IETF RFC 5646", package: "ietf-rfc-5646"),
