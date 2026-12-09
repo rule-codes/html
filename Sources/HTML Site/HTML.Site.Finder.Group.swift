@@ -6,11 +6,13 @@
         public struct Group<Options: HTML.View> {
             public let title: String
             public let most: Int
+            public let glyph: HTML.Drawing?
             public let options: Options
 
-            public init(_ title: String, most: Int = 4, @HTML.Builder options: () -> Options) {
+            public init(_ title: String, most: Int = 4, glyph: HTML.Drawing? = nil, @HTML.Builder options: () -> Options) {
                 self.title = title
                 self.most = most
+                self.glyph = glyph
                 self.options = options()
             }
         }
@@ -22,6 +24,9 @@
         public var body: some HTML.View {
             HTML.div {
                 HTML.p { title }.class(HTML.Site.Class.fhd)
+                if let glyph {
+                    HTML.Tag.Element(tag: "template") { glyph }.class(HTML.Site.Class.fglyph)
+                }
                 options
             }
             .class(HTML.Site.Class.fgroup)

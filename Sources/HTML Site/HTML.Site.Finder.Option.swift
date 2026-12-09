@@ -42,8 +42,8 @@
     }
 
     extension HTML.Site.Finder.Option where Art == HTML.Site.Finder.Art {
-        /// An option drawn with one of the frame's line drawings.
-        public init(_ address: String, name: String, note: String? = nil, words: [String] = [], glyph: HTML.Drawing) {
+        /// An option drawn with one of the frame's line drawings, or an empty tile stamped from its group's template.
+        public init(_ address: String, name: String, note: String? = nil, words: [String] = [], glyph: HTML.Drawing? = nil) {
             self.init(address, name: name, note: note, words: words) { HTML.Site.Finder.Art(glyph) }
         }
     }

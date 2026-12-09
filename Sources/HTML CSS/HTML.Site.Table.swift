@@ -7,10 +7,12 @@
         /// each row becomes a block, and each `HTML.Site.Cell` says its column's head itself.
         public struct Table<Rows: HTML.View> {
             public let heads: [String]
+            public let numbers: Set<Int>
             public let rows: Rows
 
-            public init(_ heads: [String], @HTML.Builder rows: () -> Rows) {
+            public init(_ heads: [String], numbers: Set<Int> = [], @HTML.Builder rows: () -> Rows) {
                 self.heads = heads
+                self.numbers = numbers
                 self.rows = rows()
             }
         }
@@ -23,7 +25,11 @@
             HTML.table {
                 HTML.thead {
                     HTML.tr {
-                        heads.map { head in HTML.th { head }.attribute("scope", "col") }
+                        heads.indices.map { index in
+                            HTML.th { heads[index] }
+                                .attribute("scope", "col")
+                                .attribute("class", numbers.contains(index) ? HTML.Site.Class.number.rawValue : nil)
+                        }
                     }
                 }
                 HTML.tbody { rows }

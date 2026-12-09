@@ -10,6 +10,7 @@
     extension HTML.Site.Class {
         public static let table: HTML.Class.Name = "site-table"
         public static let code: HTML.Class.Name = "site-code"
+        public static let copy: HTML.Class.Name = "site-copy"
         public static let lead: HTML.Class.Name = "site-lead"
         public static let soft: HTML.Class.Name = "site-soft"
         public static let action: HTML.Class.Name = "site-action"
@@ -86,6 +87,7 @@
         public static let fpills: HTML.Class.Name = "site-fpills"
         public static let fpill: HTML.Class.Name = "site-fpill"
         public static let fart: HTML.Class.Name = "site-fart"
+        public static let fglyph: HTML.Class.Name = "site-fglyph"
     }
 
     extension HTML.Site.Class {

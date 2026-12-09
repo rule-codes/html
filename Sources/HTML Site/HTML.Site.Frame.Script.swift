@@ -29,7 +29,7 @@
             else{const closed=r.classList.toggle("site-sideless");try{if(closed)localStorage.setItem("site-rail","1");else localStorage.removeItem("site-rail")}catch(e){}
             r.classList.toggle("site-opening",!closed);if(!closed)setTimeout(()=>r.classList.remove("site-opening"),320);shown()}};
             drawer(false);n.addEventListener("change",()=>drawer(false));
-            d.addEventListener("click",(e)=>{const el=(q)=>e.target.closest&&e.target.closest(q);if(el("[data-site-side]"))toggle();else if(el("[data-site-shut]"))drawer(false)});
+            d.addEventListener("click",(e)=>{const el=(q)=>e.target.closest&&e.target.closest(q);if(el("[data-site-side]"))toggle();else if(el("[data-site-shut]"))drawer(false);else{const c=el("[data-copy]");if(c&&navigator.clipboard){const was=c.textContent;navigator.clipboard.writeText(c.dataset.copy).then(()=>{c.textContent=c.dataset.copied||"Copied";setTimeout(()=>{c.textContent=was},1500)}).catch(()=>{})}}});
             d.addEventListener("keydown",(e)=>{if(e.key==="Escape"){if(sided())toggle();return}
             if((e.metaKey||e.ctrlKey)&&e.shiftKey&&e.key.toLowerCase()==="s"){e.preventDefault();toggle()}});
             requestAnimationFrame(()=>requestAnimationFrame(()=>r.classList.add("site-settled")))})();

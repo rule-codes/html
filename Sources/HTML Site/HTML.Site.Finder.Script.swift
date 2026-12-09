@@ -55,7 +55,9 @@
                   const title = (o) => plain(o.querySelector("[data-name]").dataset.name);
                   const taken = t ? ranked(opts.map((o) => ({ o, k: plain(o.dataset.k), name: title(o) })), t, most).map((r) => r.o) : [];
                   opts.forEach((o) => { o.hidden = !taken.includes(o); });
+                  const tpl = g.querySelector("template.site-fglyph");
                   taken.forEach((o) => {
+                    if (tpl) { const art = o.querySelector(".site-fart"); if (art && !art.firstChild) art.appendChild(tpl.content.cloneNode(true)); }
                     o.parentNode.appendChild(o); shown.push(o);
                     const b = o.querySelector("[data-name]"), name = title(o), at = name.toLowerCase().indexOf(t);
                     b.innerHTML = at < 0 ? esc(name) : esc(name.slice(0, at)) + "<strong>" + esc(name.slice(at, at + t.length)) + "</strong>" + esc(name.slice(at + t.length));

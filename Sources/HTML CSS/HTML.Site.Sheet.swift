@@ -201,12 +201,21 @@
                 $0.fontSize(.px(14))
                     .fontWeight(.number(500))
                     .color(.variable(Variable.soft))
+                    .whiteSpace(.nowrap)
+                    .overflowWrap(.normal)
+            }
+            Rule(
+                Selector.class(Class.table).descendant(Selector.type("th").class(Class.number)),
+                Selector.class(Class.table).descendant(Selector.type("td").class(Class.number))
+            ) {
+                $0.textAlign(.right)
             }
             Rule(Selector.class(Class.number)) {
                 $0.whiteSpace(.nowrap).fontVariantNumeric(.options([.tabularNums]))
             }
             Rule(Selector.class(Class.code)) {
-                $0.background(.variable(Variable.surface))
+                $0.position(.relative)
+                    .background(.variable(Variable.surface))
                     .borderRadius(.init(radius: .px(16)))
                     .padding(.verticalHorizontal(.rem(1), .rem(1.25)))
                     .margin(.topHorizontalBottom(.px(0), .px(0), .rem(1)))
@@ -214,6 +223,25 @@
                     .overflowWrap(.normal)
                     .fontSize(.px(14))
                     .lineHeight(.multiple(1.5))
+            }
+            Rule(Selector.class(Class.copy)) {
+                $0.float(.right)
+                    .font(.global(.inherit))
+                    .fontFamily(sans)
+                    .fontSize(.px(12))
+                    .lineHeight(.px(18))
+                    .fontWeight(.number(500))
+                    .color(.variable(Variable.soft))
+                    .background(.variable(Variable.page))
+                    .border(.init(width: .px(1), style: .solid, color: .variable(Variable.line)))
+                    .borderRadius(.init(radius: .px(999)))
+                    .padding(.verticalHorizontal(.px(2), .px(10)))
+                    .margin(.sides(.px(0), .px(0), .px(0), .rem(0.75)))
+                    .cursor(.pointer)
+            }
+            Rule(Selector.class(Class.copy).pseudo(.hover)) {
+                $0.color(.variable(Variable.ink))
+                    .background(.variable(Variable.deep))
             }
             Rule.media(W3C.CSS.Media.maxWidth(.px(narrow))) {
                 Rule(Selector.class(Class.table).descendant(Selector.type("thead"))) { $0.display(.none) }
