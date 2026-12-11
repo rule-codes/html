@@ -4,7 +4,7 @@
     import W3C_SVG
 
     extension HTML.Site {
-        @frozen public enum Glyph {}
+        public enum Glyph {}
     }
 
     extension HTML.Site.Glyph {
