@@ -2,8 +2,6 @@
     public import HTML_CSS
 
     extension HTML.Site.Settings {
-        /// One section of the settings page: its heading, a line that says what it holds, its rows, and a way
-        /// elsewhere at its end.
         public struct Section<Rows: HTML.View> {
             public let title: String
             public let text: String?

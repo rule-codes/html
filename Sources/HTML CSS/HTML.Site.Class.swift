@@ -3,7 +3,6 @@
     public import HTML
 
     extension HTML.Site {
-        /// The class names the site's style sheet styles.
         public enum Class {}
     }
 
@@ -39,21 +38,15 @@
         public static let who: HTML.Class.Name = "site-who"
         public static let out: HTML.Class.Name = "site-out"
         public static let scrim: HTML.Class.Name = "site-scrim"
-        /// In the sidebar's head: the mark's drawing, and its name beside it.
         public static let logo: HTML.Class.Name = "site-logo"
         public static let word: HTML.Class.Name = "site-word"
-        /// The name of a control that shows a glyph alone.
         public static let tip: HTML.Class.Name = "site-tip"
-        /// A row that shows in the rail alone.
         public static let trail: HTML.Class.Name = "site-trail"
-        /// A group of rows under the places, which does not scroll.
         public static let group: HTML.Class.Name = "site-group"
-        /// In the person's menu: the choices, a list that folds open, and what it holds.
         public static let prefs: HTML.Class.Name = "site-prefs"
         public static let themes: HTML.Class.Name = "site-themes"
         public static let help: HTML.Class.Name = "site-help"
         public static let sub: HTML.Class.Name = "site-sub"
-        /// On the root: the sidebar is opening from the rail.
         public static let opening: HTML.Class.Name = "site-opening"
         public static let page: HTML.Class.Name = "site-page"
         public static let bar: HTML.Class.Name = "site-bar"
@@ -62,22 +55,16 @@
         public static let main: HTML.Class.Name = "site-main"
         public static let footer: HTML.Class.Name = "site-footer"
         public static let wide: HTML.Class.Name = "site-wide"
-        /// On the root: the reader collapsed the sidebar to a rail.
         public static let sideless: HTML.Class.Name = "site-sideless"
-        /// On the shell: the drawer is open.
         public static let sided: HTML.Class.Name = "site-sided"
-        /// On the root: the page has been drawn once, so what moves may move.
         public static let settled: HTML.Class.Name = "site-settled"
     }
     extension HTML.Site.Class {
-        /// The finder: the dialog, its field's form, its button that closes it, its list and the keys at its foot.
         public static let finder: HTML.Class.Name = "site-finder"
         public static let fhead: HTML.Class.Name = "site-fhead"
         public static let fclose: HTML.Class.Name = "site-fclose"
         public static let fbody: HTML.Class.Name = "site-fbody"
         public static let fkeys: HTML.Class.Name = "site-fkeys"
-        /// The finder's list: the start, the results, what they say when nothing matches, a group, an option,
-        /// a heading, a row of pills, a pill, and the tile that holds a drawing.
         public static let fstart: HTML.Class.Name = "site-fstart"
         public static let fresults: HTML.Class.Name = "site-fresults"
         public static let fnone: HTML.Class.Name = "site-fnone"
@@ -91,7 +78,6 @@
     }
 
     extension HTML.Site.Class {
-        /// The settings page: the page, its head, a section, a row and the way elsewhere at a section's end.
         public static let settings: HTML.Class.Name = "site-settings"
         public static let sethead: HTML.Class.Name = "site-sethead"
         public static let setting: HTML.Class.Name = "site-setting"
@@ -100,18 +86,13 @@
     }
 
     extension HTML.Site.Class {
-        /// A policy: the line above its title, the line that says its version, and the whole of it.
         public static let kicker: HTML.Class.Name = "site-kicker"
         public static let version: HTML.Class.Name = "site-version"
         public static let legal: HTML.Class.Name = "site-legal"
-        /// A notice, and whether it says that something was done or what went wrong.
         public static let notice: HTML.Class.Name = "site-notice"
         public static let done: HTML.Class.Name = "site-done"
         public static let problem: HTML.Class.Name = "site-problem"
-        /// The row of links to the page in each language.
         public static let languages: HTML.Class.Name = "site-languages"
-        /// A field of a form: the whole, one with a problem, its hint, its problem, what is read only to a screen
-        /// reader, the input, an input of digits and one in a typewriter face.
         public static let input: HTML.Class.Name = "site-input"
         public static let wrong: HTML.Class.Name = "site-wrong"
         public static let hint: HTML.Class.Name = "site-hint"
@@ -120,8 +101,6 @@
         public static let entry: HTML.Class.Name = "site-entry"
         public static let digits: HTML.Class.Name = "site-digits"
         public static let typed: HTML.Class.Name = "site-typed"
-        /// A listing: the list, a row, its headline with its title and its facts, the mark that it opens, what
-        /// it opens to, and its row of buttons.
         public static let listing: HTML.Class.Name = "site-listing"
         public static let item: HTML.Class.Name = "site-item"
         public static let headline: HTML.Class.Name = "site-headline"
@@ -130,7 +109,6 @@
         public static let more: HTML.Class.Name = "site-more"
         public static let opened: HTML.Class.Name = "site-opened"
         public static let actions: HTML.Class.Name = "site-actions"
-        /// How many a chip's list holds.
         public static let count: HTML.Class.Name = "site-count"
     }
 #endif

@@ -2,7 +2,6 @@
     public import HTML_CSS
 
     extension HTML.Site.Settings {
-        /// One row of a section: what it sets, and the control that sets it.
         public struct Row<Control: HTML.View> {
             public let label: String
             public let control: Control

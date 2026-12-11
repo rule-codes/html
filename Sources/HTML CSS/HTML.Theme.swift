@@ -4,11 +4,6 @@
     public import Theme
 
     extension HTML {
-        /// A site's look in the light and the dark scheme: its palette, the custom properties only
-        /// it sets, and where the scheme a reader chose is kept.
-        ///
-        /// Without a key the page follows the system's scheme alone. With a key it also follows the
-        /// reader's choice, which `HTML.Theme.Choice` buttons make and `HTML.Theme.Switching` keeps.
         public struct Theme: Sendable, Hashable {
             public var palette: Palette
             public var tokens: Theme::Theme.Product<[W3C.CSS.Declaration]>
@@ -29,7 +24,6 @@
         }
     }
     extension HTML.Theme {
-        /// Plain system colors: a white or a black page, near-black or near-white ink, and one blue.
         public static let plain = HTML.Theme(
             palette: HTML.Theme.Palette(
                 page: .init(light: .hex("ffffff"), dark: .hex("000000")),

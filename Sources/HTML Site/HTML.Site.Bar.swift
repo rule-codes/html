@@ -2,8 +2,6 @@
     public import HTML_CSS
 
     extension HTML.Site {
-        /// The navigation bar above a page on a narrow screen: the button that opens the sidebar, the
-        /// mark that leads home, and one link at its end.
         public struct Bar: Sendable, Hashable {
             public var mark: HTML.Site.Link
             public var open: String
@@ -18,8 +16,6 @@
     }
 
     extension HTML.Site.Bar {
-        /// The bar that belongs to `sidebar`: its mark, its name on the button, and at the end the way
-        /// to sign in for a guest or the way to the account for a member.
         public init(_ sidebar: HTML.Site.Sidebar) {
             let trailing: HTML.Site.Link? =
                 switch sidebar.person {

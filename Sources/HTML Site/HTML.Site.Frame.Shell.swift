@@ -2,15 +2,12 @@
     public import HTML_CSS
 
     extension HTML.Site.Frame {
-        /// The frame's outer element: the sidebar, the button that closes the drawer, and what stands beside
-        /// the sidebar; then the script that makes the buttons work.
         public struct Shell<Side: HTML.View, Content: HTML.View> {
             public let close: String
             public let states: [HTML.Class.Name]
             public let side: Side
             public let content: Content
 
-            /// `states` are the site's own classes on the shell, for what its own sheet styles.
             public init(
                 close: String,
                 states: [HTML.Class.Name] = [],

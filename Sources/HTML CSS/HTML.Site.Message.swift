@@ -3,7 +3,6 @@
     public import HTML
 
     extension HTML.Site {
-        /// A page that says one thing and offers one way on: a thanks, a refusal, a page not found.
         public struct Message: Sendable, Hashable {
             public var title: String
             public var text: String

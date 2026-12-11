@@ -3,7 +3,6 @@
     public import HTML
 
     extension HTML.Site {
-        /// A list of things to look after, one row each: an account, a maker, a report, a delivery.
         public struct Listing<Rows: HTML.View> {
             public let rows: Rows
 

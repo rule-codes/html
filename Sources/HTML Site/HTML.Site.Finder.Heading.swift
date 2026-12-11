@@ -2,7 +2,6 @@
     public import HTML_CSS
 
     extension HTML.Site.Finder {
-        /// A heading of the start, with what the site sets at its end.
         public struct Heading<Trailing: HTML.View> {
             public let title: String
             public let trailing: Trailing

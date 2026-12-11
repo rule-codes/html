@@ -2,7 +2,6 @@
     public import HTML_CSS
 
     extension HTML.Site.Settings {
-        /// The settings page: its title, the address of the person it is drawn for, and its sections.
         public struct Page<Content: HTML.View> {
             public let title: String
             public let address: String?

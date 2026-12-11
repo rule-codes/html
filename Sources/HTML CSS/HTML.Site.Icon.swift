@@ -2,7 +2,6 @@
     import CSS
 
     extension HTML.Site {
-        /// The site's icon: its address and, where the address does not say, its media type.
         public struct Icon: Sendable, Hashable {
             public var address: String
             public var type: String?

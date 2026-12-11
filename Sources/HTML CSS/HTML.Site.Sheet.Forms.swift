@@ -2,7 +2,6 @@
     public import CSS
 
     extension HTML.Site.Sheet {
-        /// A form's fields, a notice, the row of languages and a policy.
         public static let forms = W3C.CSS.Stylesheet {
             Rule(Selector.class(Class.unseen)) {
                 $0.position(.absolute)
@@ -86,7 +85,6 @@
             Rule(Selector.class(Class.legal).descendant(Selector.type("section"))) { $0.margin(.topHorizontalBottom(.px(0), .px(0), .rem(1.5))) }
         }
 
-        /// A listing of rows, each with its headline, what it opens to and its buttons, and the count on a chip.
         public static let listing = W3C.CSS.Stylesheet {
             Rule(Selector.class(Class.listing)) {
                 $0.listStyle(.none)

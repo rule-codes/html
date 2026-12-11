@@ -15,7 +15,6 @@
     }
 
     extension `Open Graph Meta Element Tests` {
-        /// A website with an image, an address and its locales.
         static func website(
             locale: Ogp.OpenGraph.Locale,
             alternates: [Ogp.OpenGraph.Locale]
@@ -43,7 +42,6 @@
             try IETF.RFC.`3986`.URI(string)
         }
 
-        /// Reads the `property` and `content` of each `meta` start tag of the markup, in order.
         static func pairs(_ markup: String) -> [Ogp.OpenGraph.Pair] {
             var tokenizer = HTML.Tokenizer(markup)
             var pairs: [Ogp.OpenGraph.Pair] = []
@@ -56,12 +54,10 @@
             return pairs
         }
 
-        /// The object's elements, rendered in a `head`.
         static func rendered(_ object: Ogp.OpenGraph.Object) throws(HTML.Context.Configuration.Error) -> String {
             try String(HTML.Head.Element { HTML.Meta.Element.ogp(object) })
         }
 
-        /// Reads the elements of rendered markup back to an object.
         static func reread(_ markup: String) throws(Ogp.OpenGraph.Error) -> Ogp.OpenGraph.Object {
             try Ogp.OpenGraph.Object(pairs: pairs(markup))
         }

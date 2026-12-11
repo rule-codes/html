@@ -2,8 +2,6 @@
     public import HTML_CSS
 
     extension HTML.Site.Sidebar {
-        /// The name of a control that shows a glyph alone, with the keys that do the same; it shows under the
-        /// cursor or the keyboard's focus.
         public struct Tip: Sendable, Hashable {
             public var text: String
             public var keys: String?

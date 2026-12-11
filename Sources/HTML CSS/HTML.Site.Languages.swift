@@ -4,8 +4,6 @@
     public import IETF_RFC_5646
 
     extension HTML.Site {
-        /// The same page in each language it is read in, as a row of links; the language the page is in is marked.
-        /// `hook` names an attribute every link carries, for the site's own script.
         public struct Languages: Sendable, Hashable {
             public var ways: [Way]
             public var current: IETF.RFC.`5646`.Tag?
@@ -20,7 +18,6 @@
     }
 
     extension HTML.Site.Languages {
-        /// The page in one language: what its link says, where it leads and the language it is in.
         public struct Way: Sendable, Hashable {
             public var label: String
             public var address: String

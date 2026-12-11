@@ -3,8 +3,6 @@
     import HTML_SVG
 
     extension HTML.Site.Sidebar {
-        /// The head of the sidebar: the mark that leads home, the site's own controls, and the button that
-        /// collapses and opens the sidebar.
         public struct Brand<Mark: HTML.View, Actions: HTML.View> {
             public let toggle: HTML.Site.Sidebar.Tip
             public let mark: Mark

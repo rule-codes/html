@@ -3,7 +3,6 @@
     public import HTML
 
     extension HTML.Site {
-        /// One hidden field of a form: its name and its value.
         public struct Field: Sendable, Hashable {
             public var name: String
             public var value: String

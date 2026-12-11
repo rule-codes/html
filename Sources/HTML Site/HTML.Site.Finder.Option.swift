@@ -2,8 +2,6 @@
     public import HTML_CSS
 
     extension HTML.Site.Finder {
-        /// One option of a group: a link with its picture, its name and a line under it. It matches what is
-        /// typed when its name or one of its `words` holds it.
         public struct Option<Art: HTML.View> {
             public let address: String
             public let name: String
@@ -42,7 +40,6 @@
     }
 
     extension HTML.Site.Finder.Option where Art == HTML.Site.Finder.Art {
-        /// An option drawn with one of the frame's line drawings, or an empty tile stamped from its group's template.
         public init(_ address: String, name: String, note: String? = nil, words: [String] = [], glyph: HTML.Drawing? = nil) {
             self.init(address, name: name, note: note, words: words) { HTML.Site.Finder.Art(glyph) }
         }

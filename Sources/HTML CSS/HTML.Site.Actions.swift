@@ -3,7 +3,6 @@
     public import HTML
 
     extension HTML.Site {
-        /// What can be done with a row of a listing, as a row of buttons.
         public struct Actions<Content: HTML.View> {
             public let content: Content
 

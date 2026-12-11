@@ -2,7 +2,6 @@
     public import HTML_CSS
 
     extension HTML.Site.Finder {
-        /// A row of pills in the start.
         public struct Pills<Content: HTML.View> {
             public let content: Content
 

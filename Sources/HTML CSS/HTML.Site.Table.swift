@@ -3,8 +3,6 @@
     public import HTML
 
     extension HTML.Site {
-        /// A table of data: one head per column and the rows the builder gives. On a narrow screen
-        /// each row becomes a block, and each `HTML.Site.Cell` says its column's head itself.
         public struct Table<Rows: HTML.View> {
             public let heads: [String]
             public let numbers: Set<Int>

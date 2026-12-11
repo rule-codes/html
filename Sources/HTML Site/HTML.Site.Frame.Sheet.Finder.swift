@@ -3,8 +3,6 @@
     public import HTML_CSS
 
     extension HTML.Site.Frame.Sheet {
-        /// The finder: the dialog over a dimmed page, its field, its list with the start, groups and options, and
-        /// the keys at its foot, which a narrow screen leaves out.
         public static let finder = W3C.CSS.Stylesheet {
             Rule(Selector.class(Class.finder)) {
                 $0.padding(.px(0))
@@ -186,8 +184,6 @@
             }
         }
 
-        /// The settings page: its head, each section as a card, a row with its control at its end, and the way
-        /// elsewhere as a quiet button.
         public static let settings = W3C.CSS.Stylesheet {
             Rule(Selector.class(Class.settings)) { $0.display(.grid).gap(.px(16)) }
             Rule(Selector.class(Class.sethead).child(Selector.type("h1"))) { $0.margin(.px(0)) }

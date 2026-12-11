@@ -2,7 +2,6 @@
     public import HTML_CSS
 
     extension HTML.Site.Menu {
-        /// The top of the menu: the address of the person it is drawn for.
         public struct Header: Sendable, Hashable {
             public var address: String
 

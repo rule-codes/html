@@ -4,12 +4,10 @@
     import Domain
 
     extension HTML.Theme {
-        /// The scripts that keep the scheme a reader chose. A theme without a key has none.
         public enum Script {}
     }
 
     extension HTML.Theme.Script {
-        /// Before the page is drawn: the stored choice, `light` or `dark`, as the root's `data-theme`.
         public static func stored(_ theme: HTML.Theme) -> WHATWG.HTML.Script.Text? {
             guard let key = theme.key.map(literal) else { return nil }
             guard theme.domain != nil else {
@@ -22,8 +20,6 @@
             )
         }
 
-        /// After the page is drawn: a click on a `data-theme-set` button stores its choice and shows it,
-        /// and each such button says by `aria-pressed` whether its choice is the one in force.
         public static func switching(_ theme: HTML.Theme) -> WHATWG.HTML.Script.Text? {
             guard let key = theme.key.map(literal) else { return nil }
             let keep = theme.domain.map(\.name).map(literal).map { domain in
@@ -40,7 +36,6 @@
             )
         }
 
-        /// The key as a JavaScript string literal: quotes, backslashes, controls and `<` escaped.
         static func literal(_ key: String) -> String {
             var text = "\""
             // swift-linter:disable:next string utf8 scanning

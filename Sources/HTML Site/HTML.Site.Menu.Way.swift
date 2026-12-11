@@ -2,8 +2,6 @@
     public import HTML_CSS
 
     extension HTML.Site.Menu {
-        /// The bottom of the menu: the way in for a guest, or the way out for a signed-in person. `hook`
-        /// names an attribute the site's own script looks for on the way in.
         public struct Way: Sendable, Hashable {
             public var person: HTML.Site.Person
             public var hook: String?

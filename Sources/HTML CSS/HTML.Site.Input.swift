@@ -3,8 +3,6 @@
     public import HTML
 
     extension HTML.Site {
-        /// A field of a form with its label, a hint under the label and, after a failed try, what was wrong. The
-        /// hint and the problem are tied to the field, so a screen reader reads them with it.
         public struct Input: Sendable, Hashable {
             public var label: String
             public var name: String
@@ -41,42 +39,28 @@
     }
 
     extension HTML.Site.Input {
-        /// What the field takes, which decides its keyboard, what the browser may fill in and how it is drawn.
         public enum Kind: Sendable, Hashable {
-            /// A line of text.
             case text
-            /// A person's name, at most sixty characters.
             case name
-            /// An email address that also names the account a passkey signs in to.
             case email
-            /// A code of digits sent to the reader.
             case code
-            /// A code to keep, written in a typewriter face.
             case recovery
-            /// A day of the calendar.
             case day
-            /// The name of an account at another service, which the browser does not fill in.
             case handle
-            /// A secret for another service, such as its password: hidden as it is typed, and not filled in or kept
-            /// by the browser.
             case secret
-            /// Text of more than one line, at most `limit` characters.
             case paragraph(limit: Int)
         }
 
-        /// Whether the form can be sent with the field empty.
         public enum Requirement: Sendable, Hashable {
             case required
             case optional
         }
 
-        /// Whether the field takes the keyboard when the page opens. A field with a problem always does.
         public enum Focus: Sendable, Hashable {
             case taken
             case waiting
         }
 
-        /// What was wrong with what was given, and the word a screen reader says before it.
         public struct Problem: Sendable, Hashable {
             public var text: String
             public var prefix: String
@@ -117,6 +101,7 @@
                         .attribute("aria-describedby", described)
                         .attribute("aria-invalid", problem == nil ? nil : "true")
                         .attribute("autofocus", focus == .taken || problem != nil ? "autofocus" : nil)
+
                 default:
                     HTML.Tag.Element(for: HTML.Input.Element.self) { HTML.Empty() }
                         .class(look)

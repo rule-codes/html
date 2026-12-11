@@ -2,8 +2,6 @@
     public import CSS
 
     extension HTML.Site {
-        /// The rules of style every page of a site shares. They read the theme's custom properties
-        /// and name no color, so one sheet draws every site in its own palette.
         public enum Sheet {}
     }
 
@@ -13,7 +11,6 @@
         typealias Class = HTML.Site.Class
         typealias Variable = HTML.Theme.Variable
 
-        /// The width in pixels below which a table's rows become blocks.
         public static let narrow = 640.0
 
         static let sans: W3C.CSS.FontFamily = .families([
@@ -23,8 +20,6 @@
             .generic(.uiMonospace), .specific("SFMono-Regular"), .specific("Menlo"), .specific("Consolas"), .generic(.monospace),
         ])
 
-        /// The theme's custom properties, the page's rules and the parts' rules, then `more`, as the text of
-        /// one sheet. A site whose pages stand in a frame takes `HTML.Site.Frame.Sheet.text(_:adding:)`.
         public static func text(_ theme: HTML.Theme, adding more: [W3C.CSS.Stylesheet] = []) -> String {
             ([W3C.CSS.Stylesheet(theme), base, parts, forms, listing] + more)
                 .map(W3C.CSS.Stylesheet.Formatter().callAsFunction)
@@ -33,7 +28,6 @@
     }
 
     extension HTML.Site.Sheet {
-        /// The page, its text and its headings.
         public static let base = W3C.CSS.Stylesheet {
             Rule(Selector.universal) { $0.boxSizing(.borderBox) }
             Rule(Selector.type("html")) { $0.webkit(W3C.CSS.TextSizeAdjust.percentage(100)) }
@@ -95,7 +89,6 @@
     }
 
     extension HTML.Site.Sheet {
-        /// What a page is built from: a lead, a button, cards, a note, a table and a block of code.
         public static let parts = W3C.CSS.Stylesheet {
             Rule(Selector.class(Class.lead)) {
                 $0.fontSize(.rem(1.25))

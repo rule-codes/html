@@ -3,20 +3,13 @@
     public import WHATWG_HTML
 
     extension HTML.Site.Finder {
-        /// The finder's script. Its text never changes, so a content security policy allows it by its hash.
         public enum Script {}
     }
 
     extension HTML.Site.Finder.Script {
-        /// How the options of one group are chosen for what is typed: those whose words hold it, at most `most`. A
-        /// name that is what is typed comes first, then a name that begins with it, then a name that holds it, then a
-        /// match in the words only; within each, the list's own order holds.
-        public static let ranked = #"(rows, t, most) => { const tier = (r) => { const n = r.name.toLowerCase(); return n === t ? 0 : n.startsWith(t) ? 1 : n.includes(t) ? 2 : 3; }; return rows.filter((r) => r.k.includes(t)).map((r, i) => ({ r, i, s: tier(r) })).sort((a, b) => a.s - b.s || a.i - b.i).slice(0, most).map((x) => x.r); }"#
+        public static let ranked =
+            #"(rows, t, most) => { const tier = (r) => { const n = r.name.toLowerCase(); return n === t ? 0 : n.startsWith(t) ? 1 : n.includes(t) ? 2 : 3; }; return rows.filter((r) => r.k.includes(t)).map((r, i) => ({ r, i, s: tier(r) })).sort((a, b) => a.s - b.s || a.i - b.i).slice(0, most).map((x) => x.r); }"#
 
-        /// Opens the finder from every `data-site-finder` control and from Command or Control and K, fetches its
-        /// list the first time (or as soon as a pointer nears a control), and shows the options whose words hold
-        /// what is typed: in each group at most its `data-most`, in the order `ranked` gives.
-        /// The arrows move the choice, Return opens it, and Escape or a click outside closes the finder.
         public static let source: WHATWG.HTML.Script.Text = #"""
             (() => {
               const d = document;

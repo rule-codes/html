@@ -4,32 +4,17 @@
     public import Theme
 
     extension HTML.Theme {
-        /// The colors every page of a site is drawn with, each with its light and its dark value.
-        ///
-        /// The stylesheet of a theme declares each as the custom property `HTML.Theme.Variable`
-        /// names, so a style reads `.variable(HTML.Theme.Variable.ink)` and never a color.
         public struct Palette: Sendable, Hashable {
-            /// The page behind everything.
             public var page: CSS.Color
-            /// A surface on the page: a card, a field, a sidebar.
             public var surface: CSS.Color
-            /// A surface set deeper than `surface`: a pressed or selected one.
             public var deep: CSS.Color
-            /// A surface raised above the page: a menu, a dialog.
             public var raised: CSS.Color
-            /// Text and lines drawn at full strength, and a filled button.
             public var ink: CSS.Color
-            /// Text that says less: a hint, a caption.
             public var soft: CSS.Color
-            /// Text that says least: a placeholder, a disabled control.
             public var faint: CSS.Color
-            /// A rule or a border.
             public var line: CSS.Color
-            /// Text and glyphs on `ink`.
             public var onInk: CSS.Color
-            /// The one color the site is known by.
             public var accent: CSS.Color
-            /// The ring around what has the keyboard's focus.
             public var focus: CSS.Color
             public var ok: CSS.Color
             public var warn: CSS.Color
@@ -70,7 +55,6 @@
     }
 
     extension HTML.Theme.Palette {
-        /// One declaration per color, in the order the palette lists them.
         public static func declarations(
             _ palette: Self,
             in theme: Theme::Theme

@@ -3,9 +3,6 @@
     public import HTML
 
     extension HTML.Site {
-        /// A row of links between the pages of one section, each drawn as a chip. The link whose
-        /// address is `current` is marked as the page the reader is on. `label` names the row for a screen reader
-        /// where a page has more than one.
         public struct Chips: Sendable, Hashable {
             public let links: [HTML.Site.Link]
             public let current: String?

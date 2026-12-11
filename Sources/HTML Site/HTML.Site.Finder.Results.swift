@@ -2,7 +2,6 @@
     public import HTML_CSS
 
     extension HTML.Site.Finder {
-        /// What the list shows once something is typed: its groups, and what it says when none holds a match.
         public struct Results<Groups: HTML.View> {
             public let none: String
             public let groups: Groups

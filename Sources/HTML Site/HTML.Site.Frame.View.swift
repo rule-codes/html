@@ -2,9 +2,6 @@
     public import HTML_CSS
 
     extension HTML.Site.Frame {
-        /// A page's body inside the frame: the sidebar, then the navigation bar, the content in a column of
-        /// the given width and the footer, and after them the finder. The sidebar's row whose address is `current` is marked as the
-        /// place the reader is in.
         public struct View<Content: HTML.View> {
             public let frame: HTML.Site.Frame
             public let width: HTML.Site.Width
@@ -28,7 +25,6 @@
     extension HTML.Site.Frame.View: Sendable where Content: Sendable {}
 
     extension HTML.Site.Frame.View {
-        /// The element that holds the sidebar and the page.
         public static var id: String { "site-shell" }
     }
 

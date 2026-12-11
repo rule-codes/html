@@ -3,7 +3,6 @@
     import HTML_SVG
 
     extension HTML.Site.Bar {
-        /// The navigation bar as a page shows it: only a narrow screen shows it.
         public struct View: Sendable {
             public let bar: HTML.Site.Bar
 

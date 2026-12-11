@@ -2,8 +2,6 @@
     public import CSS
 
     extension HTML {
-        /// What the head of every page of one site holds: its theme, its icons, its manifest and its
-        /// style sheet. A page of the site is an `HTML.Site.Document`.
         public struct Site: Sendable, Hashable {
             public var theme: HTML.Theme
             public var style: Style

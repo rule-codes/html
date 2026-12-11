@@ -2,7 +2,6 @@
     public import CSS
 
     extension HTML.Theme {
-        /// The custom properties a theme's stylesheet declares for its palette, each typed as a color.
         public enum Variable {}
     }
 

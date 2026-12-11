@@ -3,8 +3,6 @@
     import HTML_SVG
 
     extension HTML.Site.Bar {
-        /// The navigation bar's own element: the button that opens the sidebar, then the page's title and
-        /// what the site sets at its end.
         public struct Strip<Title: HTML.View, Trailing: HTML.View> {
             public let open: String
             public let title: Title

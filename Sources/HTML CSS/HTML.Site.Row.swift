@@ -3,9 +3,6 @@
     public import HTML
 
     extension HTML.Site {
-        /// One row of a listing: its title with what is known about it on a line beside it, then whatever the row holds.
-        /// `opening` says whether the rest shows at once, or opens from the title; rows of one `group` open one
-        /// at a time.
         public struct Row<Content: HTML.View> {
             public let title: String
             public let facts: [String]
@@ -30,7 +27,6 @@
     }
 
     extension HTML.Site.Row {
-        /// Whether a row's content shows at once, or opens from its title, one row of the group at a time.
         public enum Opening: Sendable, Hashable {
             case shown
             case folded(group: String)
@@ -49,6 +45,7 @@
                 }
                 .class(HTML.Site.Class.item)
                 .attribute("id", id)
+
             case .folded(let group):
                 HTML.li {
                     HTML.details {

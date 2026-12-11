@@ -3,7 +3,6 @@
     public import HTML_CSS
 
     extension HTML.Site.Frame {
-        /// The rules of style of the frame. They read the theme's custom properties and name no color.
         public enum Sheet {}
     }
 
@@ -13,16 +12,12 @@
         typealias Class = HTML.Site.Class
         typealias Variable = HTML.Theme.Variable
 
-        /// The width of the open sidebar and of the rail, in pixels; the width of a column for reading and
-        /// of a column for tables, in rem; and the widest screen, in pixels, on which the sidebar is a drawer.
         public static let side = 260.0
         public static let rail = 52.0
         public static let text = 46.0
         public static let wide = 72.0
         public static let narrow = 760.0
 
-        /// The theme's custom properties, the page's rules, the parts' rules and the frame's with its finder and its settings page, then `more`,
-        /// as the text of one sheet.
         public static func text(_ theme: HTML.Theme, adding more: [W3C.CSS.Stylesheet] = []) -> String {
             HTML.Site.Sheet.text(theme, adding: [shell, railed, drawn, finder, settings] + more)
         }
@@ -53,8 +48,6 @@
     }
 
     extension HTML.Site.Frame.Sheet {
-        /// The shell, the sidebar with its head, its rows, its foot and its menu, the page beside it and
-        /// the footer. A shadow is black at some opacity in both schemes; every other color is the theme's.
         public static let shell = W3C.CSS.Stylesheet {
             Rule(root) {
                 $0.set(HTML.Site.Frame.Variable.pop, shadow(0.1, 0.22))
@@ -488,9 +481,6 @@
     }
 
     extension HTML.Site.Frame.Sheet {
-        /// On a wide screen, the sidebar the reader collapsed: a rail that shows each row's glyph and names
-        /// the row beside it under the cursor or the keyboard's focus. While it opens again, the sidebar
-        /// stands at its open width and is uncovered.
         public static let railed = W3C.CSS.Stylesheet {
             Rule.media(W3C.CSS.Media.minWidth(.px(narrow + 1))) {
                 Rule(Selector.class(Class.shell).child(Selector.class(Class.side))) {
@@ -592,7 +582,6 @@
     }
 
     extension HTML.Site.Frame.Sheet {
-        /// On a narrow screen: the navigation bar above the page, and the sidebar as a drawer over it.
         public static let drawn = W3C.CSS.Stylesheet {
             Rule.media(W3C.CSS.Media.maxWidth(.px(narrow))) {
                 Rule(Selector.class(Class.shell)) {

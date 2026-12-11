@@ -3,7 +3,6 @@
     import HTML_SVG
 
     extension HTML.Site.Finder {
-        /// The finder as a page holds it: the dialog, closed, and its script.
         public struct View: Sendable {
             public let finder: HTML.Site.Finder
 

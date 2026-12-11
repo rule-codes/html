@@ -2,7 +2,6 @@
     public import HTML_CSS
 
     extension HTML.Site.Menu {
-        /// One entry a site puts in the menu between the person's address and the way in or out.
         public enum Entry: Sendable, Hashable {
             case item(Item)
             case divider

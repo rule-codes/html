@@ -167,7 +167,7 @@
                 HTML.Site.Sheet.base, HTML.Site.Sheet.parts, HTML.Site.Frame.Sheet.shell, HTML.Site.Frame.Sheet.railed, HTML.Site.Frame.Sheet.drawn,
                 HTML.Site.Frame.Sheet.finder, HTML.Site.Frame.Sheet.settings,
             ]
-                .map(\.description).joined()
+            .map(\.description).joined()
             #expect(!rules.contains("#"))
             #expect(!rules.replacing("rgba(0, 0, 0,", with: "").contains("rgb"))
         }
@@ -243,10 +243,12 @@
         @Test
         func `The finder's script finds the list, the options and its controls by the kit's own names`() {
             let script = HTML.Site.Finder.Script.source.rawValue
-            for name in [HTML.Site.Finder.id, "[" + HTML.Site.Finder.hook + "]"] + [
-                HTML.Site.Class.fbody, HTML.Site.Class.fstart, HTML.Site.Class.fresults, HTML.Site.Class.fnone,
-                HTML.Site.Class.fgroup, HTML.Site.Class.fopt, HTML.Site.Class.fclose,
-            ].map({ "." + $0.rawValue }) {
+            for name in [HTML.Site.Finder.id, "[" + HTML.Site.Finder.hook + "]"]
+                + [
+                    HTML.Site.Class.fbody, HTML.Site.Class.fstart, HTML.Site.Class.fresults, HTML.Site.Class.fnone,
+                    HTML.Site.Class.fgroup, HTML.Site.Class.fopt, HTML.Site.Class.fclose,
+                ].map({ "." + $0.rawValue })
+            {
                 #expect(script.contains("\"" + name + "\""), "\(name)")
             }
         }

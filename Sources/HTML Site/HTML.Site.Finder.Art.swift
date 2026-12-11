@@ -2,7 +2,6 @@
     public import HTML_CSS
 
     extension HTML.Site.Finder {
-        /// A line drawing on a tile, the picture of an option or a pill.
         public struct Art: Sendable, Hashable {
             public let glyph: HTML.Drawing?
 

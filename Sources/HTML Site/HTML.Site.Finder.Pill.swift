@@ -2,7 +2,6 @@
     public import HTML_CSS
 
     extension HTML.Site.Finder {
-        /// One link of the start, as a pill, with a picture before its words.
         public struct Pill<Art: HTML.View> {
             public let link: HTML.Site.Link
             public let art: Art

@@ -3,7 +3,6 @@
     public import HTML
 
     extension HTML.Site {
-        /// A typed HTML form with an explicit HTTP method, action target, optional hidden fields, and body.
         public struct Form<Content: HTML.View>: HTML.View {
             public enum Method: String, Sendable, Hashable {
                 case get
@@ -39,7 +38,6 @@
             }
         }
 
-        /// A typed submit button for an `HTML.Site.Form`.
         public struct Submit: HTML.View, Sendable, Hashable {
             public var label: String
             public var name: String?

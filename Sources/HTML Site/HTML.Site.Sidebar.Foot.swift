@@ -2,8 +2,6 @@
     public import HTML_CSS
 
     extension HTML.Site.Sidebar {
-        /// The foot of the sidebar: the person the page is drawn for, as a button that opens that person's
-        /// menu, what stands beside it, and the menu.
         public struct Foot<Avatar: HTML.View, Aside: HTML.View, Menu: HTML.View> {
             public let name: String
             public let note: String?

@@ -9,12 +9,6 @@
     import WHATWG_URL_Form_Encoding
     import WHATWG_HTML
 
-    /// An SVG drawing placed inside an HTML page.
-    ///
-    /// A value, not a view the renderer caches: the drawing is rendered once, when the value is
-    /// made, and the value keeps the bytes. A drawing kept in a constant then costs nothing more
-    /// each time a page shows it, and two values are equal when they put the same bytes in a page.
-    /// The page's rendering configuration does not reach the drawing: SVG text has one form.
     extension HTML {
         public struct Drawing: HTML.View, Sendable, Hashable {
             private let bytes: [Byte]

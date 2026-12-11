@@ -2,7 +2,6 @@
     public import HTML_CSS
 
     extension HTML.Site.Finder {
-        /// One group of the results: its heading, and its options, of which it shows at most `most` at once.
         public struct Group<Options: HTML.View> {
             public let title: String
             public let most: Int

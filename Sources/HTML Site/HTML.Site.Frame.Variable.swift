@@ -3,8 +3,6 @@
     public import HTML_CSS
 
     extension HTML.Site.Frame {
-        /// The frame's own custom properties, which a site's sheet may read: the sidebar's width, the
-        /// shadow under what floats, and how what moves eases.
         public enum Variable {}
     }
 

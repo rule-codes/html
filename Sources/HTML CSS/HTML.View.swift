@@ -4,10 +4,6 @@
     import HTML_Render
 
     extension HTML.View {
-        /// Sets the style attribute from typed CSS declarations, written with the `.css` chain.
-        ///
-        /// Use it for a value known only when the page is made, such as a size or a colour from data;
-        /// a fixed look belongs in a stylesheet rule.
         @discardableResult
         public func style<Declarations: __CSSDeclared>(
             _ declarations: (HTML.CSS<HTML.Empty>) -> Declarations

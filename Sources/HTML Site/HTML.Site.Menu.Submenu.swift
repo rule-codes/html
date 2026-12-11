@@ -2,7 +2,6 @@
     public import HTML_CSS
 
     extension HTML.Site.Menu {
-        /// An entry that folds open a second menu beside the first, with its links.
         public struct Submenu: Sendable, Hashable {
             public var label: String
             public var glyph: HTML.Drawing

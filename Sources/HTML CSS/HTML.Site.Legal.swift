@@ -3,8 +3,6 @@
     public import HTML
 
     extension HTML.Site {
-        /// A policy, such as the terms of use or the privacy statement: a line above its title, its title, a note
-        /// while it is a draft, a line that says which version it is with a way to the other policy, and its entries.
         public struct Legal: Sendable, Hashable {
             public var kicker: String?
             public var title: String

@@ -3,8 +3,6 @@
     public import HTML
 
     extension HTML.Site {
-        /// A block of code, shown as written: its lines keep their breaks and their spaces, and a
-        /// line that is too wide scrolls inside the block.
         public struct Code: Sendable, Hashable {
             public let text: String
             public let copy: String?

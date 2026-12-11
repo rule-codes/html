@@ -3,8 +3,6 @@
     import HTML_SVG
 
     extension HTML.Site.Sidebar.Row {
-        /// The row as the sidebar shows it. It is marked as the place the reader is in when its address is
-        /// `current`, or when the row says so itself.
         public struct View: Sendable {
             public let row: HTML.Site.Sidebar.Row
             public let current: Bool

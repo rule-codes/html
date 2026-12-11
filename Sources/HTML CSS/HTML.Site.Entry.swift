@@ -3,7 +3,6 @@
     public import HTML
 
     extension HTML.Site {
-        /// One entry of a text in entries, such as a policy: its heading and its paragraph.
         public struct Entry: Sendable, Hashable {
             public var title: String
             public var text: String
@@ -18,7 +17,6 @@
     }
 
     extension HTML.Site.Entry {
-        /// The rank of an entry's heading: the second under a page's title, the third under a section of it.
         public enum Level: Sendable, Hashable {
             case second
             case third

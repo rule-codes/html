@@ -3,10 +3,6 @@
     import HTML
 
     extension HTML.Theme {
-        /// What a theme writes in a page's head: that the page has a light and a dark scheme, the
-        /// browser's color behind it in each, the `js` class, and the reader's stored choice.
-        ///
-        /// Put it before the style sheets, so the stored choice holds from the first paint.
         public struct Head: Sendable {
             public let theme: HTML.Theme
 

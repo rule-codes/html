@@ -3,20 +3,14 @@
     public import WHATWG_HTML
 
     extension HTML.Site.Frame {
-        /// The frame's two scripts. Their text never changes, so a content security policy allows each by its hash.
         public enum Script {}
     }
 
     extension HTML.Site.Frame.Script {
-        /// Before the sidebar is drawn: a choice to collapse it, stored in `localStorage` as `site-rail`, as the
-        /// root's `site-sideless` class.
         public static let restoring: WHATWG.HTML.Script.Text = #"""
             try{if(localStorage.getItem("site-rail"))document.documentElement.classList.add("site-sideless")}catch(e){}
             """#
 
-        /// After the page is drawn: a `data-site-side` button collapses and opens the sidebar on a wide screen
-        /// and keeps that choice, and opens and closes the drawer on a narrow one; `data-site-shut` and Escape
-        /// close the drawer; Shift, Command or Control, and S do what the button does.
         public static let source: WHATWG.HTML.Script.Text = #"""
             (()=>{const d=document,r=d.documentElement,s=d.getElementById("site-shell"),side=d.getElementById("site-side");
             if(!s||!side)return;

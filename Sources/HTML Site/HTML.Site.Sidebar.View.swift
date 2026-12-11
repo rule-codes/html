@@ -3,8 +3,6 @@
     import HTML_SVG
 
     extension HTML.Site.Sidebar {
-        /// The sidebar as a page shows it. The row whose address is `current` is marked as the place the reader is in.
-        /// Where the page holds a finder, the search opens it, and says that ⌘K does too.
         public struct View: Sendable {
             public let sidebar: HTML.Site.Sidebar
             public let current: String?
@@ -19,9 +17,7 @@
     }
 
     extension HTML.Site.Sidebar.View {
-        /// The element the navigation bar's button and the sidebar's own button control.
         public static let id = "site-side"
-        /// The person's menu, which the button at the sidebar's foot opens.
         public static let menu = "site-menu"
     }
 

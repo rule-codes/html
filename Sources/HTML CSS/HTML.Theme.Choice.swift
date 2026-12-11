@@ -4,9 +4,6 @@
     public import Theme
 
     extension HTML.Theme {
-        /// A button that sets the page's scheme: `light`, `dark`, or the system's when `scheme` is nil.
-        ///
-        /// It works where the page holds `HTML.Theme.Switching` for a theme with a key.
         public struct Choice<Glyph: HTML.View & Sendable>: Sendable {
             public let scheme: Theme::Theme?
             public let label: String

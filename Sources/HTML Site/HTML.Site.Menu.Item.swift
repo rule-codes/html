@@ -2,8 +2,6 @@
     public import HTML_CSS
 
     extension HTML.Site.Menu {
-        /// One link of the menu, with its drawing before its words. `hook` names an attribute the site's own
-        /// script looks for.
         public struct Item: Sendable, Hashable {
             public var link: HTML.Site.Link
             public var glyph: HTML.Drawing?
