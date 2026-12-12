@@ -26,12 +26,12 @@
         }
 
         public static let person = line(size: 16) {
-            SVG.path(d: "M8 8a4 4 0 1 0 8 0a4 4 0 1 0-8 0")
+            SVG.circle(cx: 12, cy: 8, r: 4)
             SVG.path(d: "M4 21c0-4 3.6-7 8-7s8 3 8 7")
         }
 
         public static let glass = line(size: 20) {
-            SVG.path(d: "M4 11a7 7 0 1 0 14 0a7 7 0 1 0-14 0")
+            SVG.circle(cx: 11, cy: 11, r: 7)
             SVG.path(d: "M21 21l-4.3-4.3")
         }
 
@@ -41,7 +41,7 @@
         }
 
         public static let sun = line(size: 14) {
-            SVG.path(d: "M8 12a4 4 0 1 0 8 0a4 4 0 1 0-8 0")
+            SVG.circle(cx: 12, cy: 12, r: 4)
             SVG.path(d: "M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4")
         }
 
@@ -55,7 +55,7 @@
         }
 
         public static let help = line(size: 18) {
-            SVG.path(d: "M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0")
+            SVG.circle(cx: 12, cy: 12, r: 9)
             SVG.path(d: "M9.500 9.500a2.500 2.500 0 1 1 3.700 2.200c-.800.450-1.200 1-1.200 1.800M12 17h.010")
         }
 
@@ -65,8 +65,8 @@
 
         public static let sliders = line(size: 18) {
             SVG.path(d: "M4 7h8M16 7h4M4 17h4M12 17h8")
-            SVG.path(d: "M12 7a2 2 0 1 0 4 0a2 2 0 1 0-4 0")
-            SVG.path(d: "M8 17a2 2 0 1 0 4 0a2 2 0 1 0-4 0")
+            SVG.circle(cx: 14, cy: 7, r: 2)
+            SVG.circle(cx: 10, cy: 17, r: 2)
         }
 
         public static let close = line {

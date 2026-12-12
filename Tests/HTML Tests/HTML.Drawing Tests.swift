@@ -23,7 +23,6 @@
     extension `HTML.Drawing Tests`.Test.Unit {
         @Test
         func `HTML.Drawing renders correctly in HTML`() throws {
-            let circle = try SVG.circle(cx: .quantized(50), cy: .quantized(50), r: .quantized(40))
             let html = HTML.div {
                 HTML.h1 { "SVG Test" }
 
@@ -32,7 +31,7 @@
                         width: 100,
                         height: 100
                     ) {
-                        circle
+                        SVG.circle(cx: 50, cy: 50, r: 40)
                             .fill(.named("red"))
                             .stroke(.named("black"))
                             .strokeWidth(3)
@@ -91,9 +90,8 @@
 
         @Test
         func `img with SVG content as data URI`() throws {
-            let circle = try SVG.circle(cx: .quantized(10), cy: .quantized(10), r: .quantized(8))
             let svgContent = svg(width: 20, height: 20) {
-                circle
+                SVG.circle(cx: 10, cy: 10, r: 8)
                     .fill(.named("orange"))
             }
 
@@ -112,9 +110,8 @@
 
         @Test
         func `img with SVG content as base64`() throws {
-            let circle = try SVG.circle(cx: .quantized(10), cy: .quantized(10), r: .quantized(8))
             let svgContent = svg(width: 20, height: 20) {
-                circle
+                SVG.circle(cx: 10, cy: 10, r: 8)
                     .fill(.named("purple"))
             }
 
@@ -196,7 +193,6 @@
     extension `HTML.Drawing Tests`.Test.Integration {
         @Test
         func `HTML.Drawing within styled HTML document renders complete output`() throws {
-            let circle = try SVG.circle(cx: .quantized(100), cy: .quantized(100), r: .quantized(80))
             let document = HTML.Document {
                 HTML.div {
                     HTML.h1 { "SVG Integration" }
@@ -206,7 +202,7 @@
 
                     HTML.Drawing {
                         svg(width: 200, height: 200) {
-                            circle
+                            SVG.circle(cx: 100, cy: 100, r: 80)
                                 .fill(.named("blue"))
                                 .stroke(.named("navy"))
                                 .strokeWidth(2)
@@ -249,13 +245,11 @@
 
         @Test
         func `multiple SVG elements coexist in a single document`() throws {
-            let circle = try SVG.circle(cx: .quantized(25), cy: .quantized(25), r: .quantized(20))
-            let second = try SVG.circle(cx: .quantized(15), cy: .quantized(15), r: .quantized(10))
             let document = HTML.Document {
                 HTML.div {
                     HTML.Drawing {
                         svg(width: 50, height: 50) {
-                            circle
+                            SVG.circle(cx: 25, cy: 25, r: 20)
                                 .fill(.named("red"))
                         }
                     }
@@ -269,7 +263,7 @@
 
                     HTML.img(
                         svg: svg(width: 30, height: 30) {
-                            second
+                            SVG.circle(cx: 15, cy: 15, r: 10)
                                 .fill(.named("blue"))
                         },
                         alt: "Blue dot",
@@ -291,10 +285,9 @@
     extension `HTML.Drawing Tests`.Test.Unit {
         @Test
         func `a drawing kept in a constant renders the same each time it is shown`() throws {
-            let circle = try SVG.circle(cx: .quantized(8), cy: .quantized(8), r: .quantized(7))
             let drawing = HTML.Drawing {
                 svg(width: 16, height: 16) {
-                    circle.fill(.none).stroke(.currentColor)
+                    SVG.circle(cx: 8, cy: 8, r: 7).fill(.none).stroke(.currentColor)
                 }
             }
             let once = try String(HTML.div { drawing })
@@ -305,10 +298,9 @@
 
         @Test
         func `an SVG element takes its style from typed CSS declarations`() throws {
-            let circle = try SVG.circle(cx: .quantized(8), cy: .quantized(8), r: .quantized(7))
             let page = try String(
                 HTML.Drawing {
-                    circle
+                    SVG.circle(cx: 8, cy: 8, r: 7)
                         .style { $0.fill(.color(.variable("bg"))).opacity(0.5) }
                 }
             )
@@ -324,13 +316,10 @@
         }
 
         @Test
-        func `two drawings are equal when they render the same`() throws {
-            let circle = try SVG.circle(cx: 10, cy: 10, r: 8)
-            let second = try SVG.circle(cx: 10, cy: 10, r: 8)
-            let third = try SVG.circle(cx: 10, cy: 10, r: 4)
-            let one = HTML.Drawing { svg(width: 20, height: 20) { circle } }
-            let same = HTML.Drawing { svg(width: 20, height: 20) { second } }
-            let other = HTML.Drawing { svg(width: 20, height: 20) { third } }
+        func `two drawings are equal when they render the same`() {
+            let one = HTML.Drawing { svg(width: 20, height: 20) { SVG.circle(cx: 10, cy: 10, r: 8) } }
+            let same = HTML.Drawing { svg(width: 20, height: 20) { SVG.circle(cx: 10, cy: 10, r: 8) } }
+            let other = HTML.Drawing { svg(width: 20, height: 20) { SVG.circle(cx: 10, cy: 10, r: 4) } }
             #expect(one == same)
             #expect(one != other)
         }
