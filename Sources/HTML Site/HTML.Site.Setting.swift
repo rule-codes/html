@@ -16,7 +16,7 @@
     extension HTML.Site.Setting {
         public init(mark: HTML.Site.Link, labels: HTML.Site.Sidebar.Labels) {
             self.init(
-                site: HTML.Site(theme: .plain, style: .inline(HTML.Site.Frame.Sheet.text(.plain))),
+                site: HTML.Site(theme: .plain, style: .inline(HTML.Site.Frame.Sheet.plain)),
                 frame: HTML.Site.Frame(sidebar: HTML.Site.Sidebar(mark: mark, labels: labels))
             )
         }

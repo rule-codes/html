@@ -22,6 +22,8 @@
             HTML.Site.Sheet.text(theme, adding: [shell, railed, drawn, finder, settings] + more)
         }
 
+        static let plain = text(.plain)
+
         static let root = Selector.pseudo(.root)
         static let scripted = Selector.class("js")
         static func collapsed(_ selector: Selector) -> Selector {

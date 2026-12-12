@@ -3,6 +3,7 @@
     import HTML
     import IETF_RFC_5646
     import Testing
+    import Translating
 
     extension Allocations {
         @Test
@@ -78,6 +79,12 @@
                 interpolation.appendInterpolation(html: view)
                 Benchmark.consume(String(stringInterpolation: interpolation))
             }
+        }
+
+        @Test
+        func `A text of a translated string`() {
+            let text: Translating.Text = "Hello"
+            Self.record("HTML.Text.init(_:)", expected: 0) { Benchmark.consume(HTML.Text(text)) }
         }
     }
 #endif
