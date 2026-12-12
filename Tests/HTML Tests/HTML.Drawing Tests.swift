@@ -220,7 +220,7 @@
                 .margin(.auto)
             } head: {
                 HTML.title { "SVG Integration Test" }
-                HTML.meta(charset: .utf8)
+                WHATWG.HTML.Meta.Element(charset: .utf8)
             }
 
             let rendered = try String(document)
@@ -247,21 +247,21 @@
         func `multiple SVG elements coexist in a single document`() throws {
             let document = HTML.Document {
                 HTML.div {
-                    HTML.Drawing {
+                    WHATWG.HTML.Drawing {
                         svg(width: 50, height: 50) {
                             SVG.circle(cx: 25, cy: 25, r: 20)
                                 .fill(.named("red"))
                         }
                     }
 
-                    HTML.Drawing {
+                    WHATWG.HTML.Drawing {
                         svg(width: 50, height: 50) {
                             SVG.rect(x: .quantized(5), y: .quantized(5), width: .quantized(40), height: .quantized(40))
                                 .fill(.named("green"))
                         }
                     }
 
-                    HTML.img(
+                    WHATWG.HTML.Image.Element(
                         svg: svg(width: 30, height: 30) {
                             SVG.circle(cx: 15, cy: 15, r: 10)
                                 .fill(.named("blue"))
