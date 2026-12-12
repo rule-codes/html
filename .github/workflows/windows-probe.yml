@@ -25,10 +25,16 @@ jobs:
           git clone -q --depth 1 https://github.com/rule-codes/${{ matrix.repo }} C:/r
           cd C:/r
           git log --oneline -1
-          swift package resolve --scratch-path C:/b
+          for i in 1 2 3; do swift package resolve --scratch-path C:/b && break; echo "resolve failed ($i)"; done
+          set +o pipefail
           status=0
-          swift build --build-tests --enable-all-traits --build-system native --scratch-path C:/b -j 1 -v > C:/log.txt 2>&1 || status=$?
+          swift build --build-tests --enable-all-traits --build-system native --scratch-path C:/b -j 1 > C:/log.txt 2>&1 || status=$?
           echo "status $status"
-          grep -n -i -B3 -A80 "exception\|Stack dump\|Program arguments\|Please submit\|While \|Assertion\|Fatal error\|error:" C:/log.txt | grep -v "^[0-9]*[-:]\s*$" | cut -c1-3000 | head -400
-          echo "---- last compile commands"
-          tail -c 20000 C:/log.txt
+          echo "---- context of each error"
+          grep -n -B40 -A120 "exception\|error:\|Stack dump\|Program arguments" C:/log.txt | cut -c1-2000 | head -600 || true
+          echo "---- last lines"
+          tail -n 200 C:/log.txt | cut -c1-2000 || true
+          echo "---- verbose rebuild of the failing step"
+          swift build --build-tests --enable-all-traits --build-system native --scratch-path C:/b -j 1 -v > C:/log2.txt 2>&1 || true
+          grep -n -B2 -A2 "exception" C:/log2.txt | grep -v "^[0-9]*[-:]warning: '" | cut -c1-12000 | head -40 || true
+          grep -n "swift-frontend.exe -frontend -c" C:/log2.txt | grep -v "Package.swift" | tail -n 3 | cut -c1-12000 || true
