@@ -1,0 +1,34 @@
+name: windows-probe
+on:
+  push:
+    branches: [probe/windows-exception-29]
+permissions:
+  contents: read
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        repo: [html, rule]
+    runs-on: windows-2025
+    timeout-minutes: 120
+    steps:
+      - run: git config --global core.longpaths true
+      - uses: SwiftyLab/setup-swift@38f54a76b70d989321de9dc7c840618c08cf56e9 # v1.14.0
+        with:
+          swift-version: "6.4.3"
+          cache-snapshot: false
+      - name: Build
+        shell: bash
+        run: |
+          swift --version
+          git clone -q --depth 1 https://github.com/rule-codes/${{ matrix.repo }} C:/r
+          cd C:/r
+          git log --oneline -1
+          swift package resolve --scratch-path C:/b
+          status=0
+          swift build --build-tests --enable-all-traits --build-system native --scratch-path C:/b -j 1 -v > C:/log.txt 2>&1 || status=$?
+          echo "status $status"
+          grep -n -i -B3 -A80 "exception\|Stack dump\|Program arguments\|Please submit\|While \|Assertion\|Fatal error\|error:" C:/log.txt | grep -v "^[0-9]*[-:]\s*$" | cut -c1-3000 | head -400
+          echo "---- last compile commands"
+          tail -c 20000 C:/log.txt
