@@ -1,0 +1,23 @@
+name: windows-probe
+on:
+  push:
+    branches: [probe/windows-exception-29]
+permissions:
+  contents: read
+jobs:
+  repro:
+    runs-on: windows-2025
+    timeout-minutes: 30
+    steps:
+      - uses: SwiftyLab/setup-swift@38f54a76b70d989321de9dc7c840618c08cf56e9 # v1.14.0
+        with:
+          swift-version: "6.4.3"
+          cache-snapshot: false
+      - name: Reproductions
+        shell: bash
+        run: |
+          swift --version
+          mkdir -p C:/t
+          git clone -q --depth 1 -b probe/windows-exception-29 https://github.com/rule-codes/html C:/p
+          cd C:/p/repro
+          TMPDIR=C:/t ./run.sh
