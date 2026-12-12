@@ -14,3 +14,10 @@ c h3 hMain.swift -I "$o" -parse-as-library -module-name Main
 c h3-control hMain-control.swift -I "$o" -parse-as-library -module-name Main
 swiftc -emit-module -module-name RV rA.swift -emit-module-path "$o/RV.swiftmodule" -parse-as-library 2>&1 | tail -3
 c r3 rMain.swift -I "$o" -parse-as-library -module-name Main
+swiftc -emit-module -module-name M0 m0.swift -emit-module-path "$o/M0.swiftmodule" -parse-as-library 2>&1 | tail -3
+swiftc -emit-module -module-name M1 m1.swift -emit-module-path "$o/M1.swiftmodule" -parse-as-library 2>&1 | tail -3
+swiftc -emit-module -module-name M2 m2.swift -I "$o" -emit-module-path "$o/M2.swiftmodule" -parse-as-library 2>&1 | tail -3
+swiftc -emit-module -module-name M3 m3.swift -I "$o" -emit-module-path "$o/M3.swiftmodule" -parse-as-library 2>&1 | tail -3
+c h4 h4.swift -I "$o" -parse-as-library -module-name Main
+c h4-control h4-control.swift -I "$o" -parse-as-library -module-name Main
+c h5 h5.swift -I "$o" -parse-as-library -module-name Main
