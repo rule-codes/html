@@ -4,5 +4,5 @@ import M2
 import M3
 func test() {
     let d = Document(Tag<Int>(), Tuple<Tag<String>, Meta.Element>(Tag<String>(), Meta.Element()))
-    _ = d
+    print(d)
 }
