@@ -41,8 +41,8 @@ let package = Package(
             description: "HTML Robots: Google's robots meta element from a Google.Robots.Meta.Tag"
         ),
         .trait(
-            name: "OgpMeOpenGraph",
-            description: "HTML Open Graph: the Open Graph meta elements of an Ogp.OpenGraph.Object"
+            name: "OpenGraph",
+            description: "HTML Open Graph: the Open Graph meta elements of an OpenGraph.Object"
         ),
         .trait(
             name: "WhatwgUrl",
@@ -104,7 +104,7 @@ let package = Package(
             branch: "main"
         ),
         .package(
-            url: "https://github.com/rule-codes/ogp-me-open-graph",
+            url: "https://github.com/rule-codes/open-graph",
             branch: "main"
         ),
         .package(url: "https://github.com/rule-codes/ietf-rfc-5646", branch: "main"),
@@ -187,7 +187,7 @@ let package = Package(
                 .target(name: "HTML"),
                 .product(name: "HTML Render", package: "html-render"),
                 .product(name: "WHATWG HTML", package: "whatwg-html"),
-                .product(name: "Ogp Open Graph", package: "ogp-me-open-graph"),
+                .product(name: "Open Graph", package: "open-graph"),
             ]
         ),
         .target(
@@ -255,7 +255,7 @@ let package = Package(
                 .product(name: "HTML Render Test Support", package: "html-render"),
                 .product(name: "SVG", package: "svg"),
                 .product(name: "W3C SVG", package: "w3c-svg"),
-                .product(name: "Ogp Open Graph", package: "ogp-me-open-graph"),
+                .product(name: "Open Graph", package: "open-graph"),
                 .product(name: "Google Robots Meta Tag", package: "google-robots-meta-tag"),
                 .product(name: "Domain", package: "domain"),
                 .product(name: "Theme", package: "theme"),

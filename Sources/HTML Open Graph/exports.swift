@@ -1,3 +1,3 @@
-#if OgpMeOpenGraph
-    @_exported public import Ogp_Open_Graph
+#if OpenGraph
+    @_exported public import Open_Graph
 #endif

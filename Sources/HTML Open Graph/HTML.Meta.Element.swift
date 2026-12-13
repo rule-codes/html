@@ -1,15 +1,15 @@
-#if OgpMeOpenGraph
+#if OpenGraph
     public import HTML_Render
     public import HTML
-    public import Ogp_Open_Graph
+    public import Open_Graph
 
     extension HTML.Meta.Element {
-        public static func ogp(_ pair: Ogp.OpenGraph.Pair) -> Self {
+        public static func ogp(_ pair: OpenGraph.Pair) -> Self {
             Self(property: .init(value: pair.property), content: .init(value: pair.content))
         }
 
         @HTML.Builder
-        public static func ogp(_ object: Ogp.OpenGraph.Object) -> some HTML.View {
+        public static func ogp(_ object: OpenGraph.Object) -> some HTML.View {
             for pair in object.pairs {
                 Self.ogp(pair)
             }
