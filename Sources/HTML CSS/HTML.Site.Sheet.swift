@@ -206,35 +206,106 @@
             Rule(Selector.class(Class.number)) {
                 $0.whiteSpace(.nowrap).fontVariantNumeric(.options([.tabularNums]))
             }
-            Rule(Selector.class(Class.code)) {
-                $0.clear(.both)
-                    .background(.variable(Variable.surface))
-                    .borderRadius(.init(radius: .px(16)))
-                    .padding(.verticalHorizontal(.rem(1), .rem(1.25)))
+            Rule(Selector.class(Class.snippet)) {
+                $0.position(.relative)
+                    .clear(.both)
                     .margin(.topHorizontalBottom(.px(0), .px(0), .rem(1)))
+            }
+            Rule(Selector.class(Class.code)) {
+                $0.background(.variable(Variable.surface))
+                    .borderRadius(.init(radius: .px(16)))
+                    .padding(.sides(.rem(1), .rem(3), .rem(1), .rem(1.25)))
+                    .margin(.px(0))
                     .overflowX(.auto)
                     .overflowWrap(.normal)
                     .fontSize(.px(14))
                     .lineHeight(.multiple(1.5))
             }
+            Rule(Selector.class(Class.Syntax.string)) { $0.color(.variable(Variable.Syntax.string)) }
+            Rule(Selector.class(Class.Syntax.number)) { $0.color(.variable(Variable.Syntax.number)) }
+            Rule(Selector.class(Class.Syntax.comment)) { $0.color(.variable(Variable.Syntax.comment)) }
+            Rule(Selector.class(Class.Syntax.declaration)) { $0.color(.variable(Variable.Syntax.declaration)) }
+            Rule(Selector.class(Class.Syntax.type)) { $0.color(.variable(Variable.Syntax.type)) }
+            Rule(Selector.class(Class.Syntax.member)) { $0.color(.variable(Variable.Syntax.member)) }
+            Rule(Selector.class(Class.Syntax.keyword)) { $0.color(.variable(Variable.Syntax.keyword)).fontWeight(.number(600)) }
             Rule(Selector.class(Class.copy)) {
-                $0.float(.right)
-                    .font(.global(.inherit))
-                    .fontFamily(sans)
-                    .fontSize(.px(12))
-                    .lineHeight(.px(18))
-                    .fontWeight(.number(500))
+                $0.position(.absolute)
+                    .top(.px(8))
+                    .right(.px(8))
+                    .display(.inlineFlex)
+                    .alignItems(.center)
+                    .justifyContent(.center)
+                    .width(.px(32))
+                    .height(.px(32))
+                    .padding(.px(0))
                     .color(.variable(Variable.soft))
-                    .background(.variable(Variable.page))
-                    .border(.init(width: .px(1), style: .solid, color: .variable(Variable.line)))
-                    .borderRadius(.init(radius: .px(999)))
-                    .padding(.verticalHorizontal(.px(2), .px(10)))
-                    .margin(.sides(.px(0), .px(0), .rem(0.4), .px(0)))
+                    .background(.none)
+                    .border(.init(width: .px(0), style: W3C.CSS.LineStyle.none, color: .variable(Variable.line)))
+                    .borderRadius(.init(radius: .px(8)))
                     .cursor(.pointer)
             }
             Rule(Selector.class(Class.copy).pseudo(.hover)) {
                 $0.color(.variable(Variable.ink))
                     .background(.variable(Variable.deep))
+            }
+            Rule(Selector.class(Class.sheets)) {
+                $0.position(.relative)
+                    .display(.block)
+                    .width(.px(11))
+                    .height(.px(11))
+                    .marginTop(.px(4))
+                    .marginLeft(.px(4))
+                    .border(.init(width: .px(1.5), style: .solid, color: .currentColor))
+                    .borderRadius(.init(radius: .px(3)))
+            }
+            Rule(Selector.class(Class.sheets).pseudo(Selector.Pseudo.Element.before)) {
+                $0.content(.text(""))
+                    .position(.absolute)
+                    .top(.px(-5.5))
+                    .left(.px(-5.5))
+                    .width(.px(11))
+                    .height(.px(11))
+                    .borderTop(.init(width: .px(1.5), style: .solid, color: .currentColor))
+                    .borderLeft(.init(width: .px(1.5), style: .solid, color: .currentColor))
+                    .borderTopLeftRadius(.init(radius: .px(3)))
+            }
+            Rule(Selector.class(Class.copy).attribute("data-done").descendant(Selector.class(Class.sheets))) {
+                $0.width(.px(6))
+                    .height(.px(11))
+                    .marginTop(.px(0))
+                    .marginLeft(.px(0))
+                    .border(.init(width: .px(0), style: .solid, color: .currentColor))
+                    .borderRight(.init(width: .px(1.5), style: .solid, color: .currentColor))
+                    .borderBottom(.init(width: .px(1.5), style: .solid, color: .currentColor))
+                    .borderRadius(.init(radius: .px(0)))
+                    .transform(.rotate(.deg(45)))
+            }
+            Rule(Selector.class(Class.copy).attribute("data-done").descendant(Selector.class(Class.sheets).pseudo(Selector.Pseudo.Element.before))) {
+                $0.display(.none)
+            }
+            Rule(Selector.class(Class.label)) {
+                $0.position(.absolute)
+                    .top(.calc(.sum(.percentage(100), .px(6))))
+                    .right(.px(0))
+                    .padding(.verticalHorizontal(.px(4), .px(8)))
+                    .borderRadius(.init(radius: .px(6)))
+                    .background(.variable(Variable.ink))
+                    .color(.variable(Variable.page))
+                    .fontFamily(sans)
+                    .fontSize(.px(12))
+                    .lineHeight(.px(16))
+                    .fontWeight(.number(500))
+                    .whiteSpace(.nowrap)
+                    .opacity(0)
+                    .pointerEvents(.none)
+                    .zIndex(.integer(2))
+            }
+            Rule(
+                Selector.class(Class.copy).pseudo(.hover).descendant(Selector.class(Class.label)),
+                Selector.class(Class.copy).pseudo(.focusVisible).descendant(Selector.class(Class.label)),
+                Selector.class(Class.copy).attribute("data-done").descendant(Selector.class(Class.label))
+            ) {
+                $0.opacity(1)
             }
             Rule.media(W3C.CSS.Media.maxWidth(.px(narrow))) {
                 Rule(Selector.class(Class.table)) { $0.display(.block).overflowX(.auto) }

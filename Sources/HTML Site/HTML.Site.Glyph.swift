@@ -59,6 +59,14 @@
             SVG.path(d: "M9.500 9.500a2.500 2.500 0 1 1 3.700 2.200c-.800.450-1.200 1-1.200 1.800M12 17h.010")
         }
 
+        public static let previous = line(size: 18) {
+            SVG.path(d: "M15 6l-6 6 6 6")
+        }
+
+        public static let next = line(size: 18) {
+            SVG.path(d: "M9 6l6 6-6 6")
+        }
+
         public static let chevron = line(size: 14) {
             SVG.path(d: "M9 6l6 6-6 6")
         }

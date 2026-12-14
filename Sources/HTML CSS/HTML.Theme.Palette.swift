@@ -19,6 +19,7 @@
             public var ok: CSS.Color
             public var warn: CSS.Color
             public var danger: CSS.Color
+            public var syntax: Syntax
 
             public init(
                 page: CSS.Color,
@@ -34,7 +35,8 @@
                 focus: CSS.Color,
                 ok: CSS.Color,
                 warn: CSS.Color,
-                danger: CSS.Color
+                danger: CSS.Color,
+                syntax: Syntax = .xcode
             ) {
                 self.page = page
                 self.surface = surface
@@ -50,6 +52,7 @@
                 self.ok = ok
                 self.warn = warn
                 self.danger = danger
+                self.syntax = syntax
             }
         }
     }
@@ -75,6 +78,13 @@
                 (Variable.ok, palette.ok),
                 (Variable.warn, palette.warn),
                 (Variable.danger, palette.danger),
+                (Variable.Syntax.keyword, palette.syntax.keyword),
+                (Variable.Syntax.string, palette.syntax.string),
+                (Variable.Syntax.number, palette.syntax.number),
+                (Variable.Syntax.comment, palette.syntax.comment),
+                (Variable.Syntax.declaration, palette.syntax.declaration),
+                (Variable.Syntax.type, palette.syntax.type),
+                (Variable.Syntax.member, palette.syntax.member),
             ]
             return colors.map { variable, color in
                 variable(theme == .light ? color.light : color.dark)

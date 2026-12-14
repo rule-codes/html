@@ -111,6 +111,7 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/ietf-rfc-5646", branch: "main"),
         .package(url: "https://github.com/rule-codes/theme", branch: "main"),
         .package(url: "https://github.com/rule-codes/domain", branch: "main"),
+        .package(url: "https://github.com/rule-codes/highlighting", branch: "main"),
     ],
     targets: [
         .target(
@@ -143,6 +144,7 @@ let package = Package(
                 .product(name: "IETF RFC 5646", package: "ietf-rfc-5646"),
                 .product(name: "Domain", package: "domain"),
                 .product(name: "Cardinal", package: "cardinal"),
+                .product(name: "Highlighting", package: "highlighting"),
             ]
         ),
         .target(
@@ -158,6 +160,7 @@ let package = Package(
                 .product(name: "WHATWG HTML", package: "whatwg-html"),
                 .product(name: "Theme", package: "theme"),
                 .product(name: "Cardinal", package: "cardinal"),
+                .product(name: "Highlighting", package: "highlighting"),
             ]
         ),
         .target(
@@ -253,6 +256,7 @@ let package = Package(
                 .target(name: "HTML CSS"),
                 .target(name: "HTML SVG"),
                 .target(name: "HTML Site"),
+                .product(name: "Highlighting", package: "highlighting"),
                 .target(name: "HTML Robots"),
                 .target(name: "HTML Open Graph"),
                 .product(name: "HTML Render Test Support", package: "html-render"),

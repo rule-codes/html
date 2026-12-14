@@ -19,7 +19,7 @@
         public static let narrow = 760.0
 
         public static func text(_ theme: HTML.Theme, adding more: [W3C.CSS.Stylesheet] = []) -> String {
-            HTML.Site.Sheet.text(theme, adding: [shell, railed, drawn, finder, settings] + more)
+            HTML.Site.Sheet.text(theme, adding: [shell, railed, drawn, finder, settings, scrolled] + more)
         }
 
         static let plain = text(.plain)
@@ -876,6 +876,116 @@
                     .fontWeight(.number(500))
             }
             Rule(Selector.class(Class.setgo).pseudo(.hover)) { $0.background(.variable(Variable.deep)) }
+        }
+    }
+
+    extension HTML.Site.Frame.Sheet {
+        static let ready = Selector.class(Class.scroller).attribute("data-ready")
+
+        public static let scrolled = W3C.CSS.Stylesheet {
+            Rule(Selector.class(Class.scroller)) {
+                $0.display(.grid)
+                    .margin(.topHorizontalBottom(.px(0), .px(0), .rem(1)))
+            }
+            Rule(Selector.class(Class.scroller).descendant(Selector.class(Class.track))) {
+                $0.listStyle(.none)
+                    .margin(.px(0))
+                    .padding(.topHorizontalBottom(.px(0), .px(0), .px(4)))
+                    .display(.grid)
+                    .gridAutoFlow(.column)
+                    .gridAutoColumns(.calc(.minimum([.px(560), .percentage(88)])))
+                    .gap(.px(16))
+                    .overflowX(.auto)
+                    .overscrollBehaviorX(.contain)
+                    .scrollSnapType(.xMandatory)
+                    .scrollbarWidth(.none)
+            }
+            Rule(Selector.class(Class.scroller).descendant(Selector.class(Class.track).pseudo(Selector.Pseudo.Element.webkitScrollbar))) {
+                $0.display(.none)
+            }
+            Rule(Selector.class(Class.scroller).descendant(Selector.class(Class.track)).child(Selector.type("li"))) {
+                $0.scrollSnapAlign(.start)
+                    .minWidth(.px(0))
+            }
+            Rule(Selector.class(Class.arrows)) {
+                $0.display(.none)
+                    .justifySelf(.end)
+                    .gap(.px(8))
+                    .marginBottom(.px(12))
+            }
+            Rule(ready.descendant(Selector.class(Class.arrows))) { $0.display(.flex) }
+            Rule(Selector.class(Class.scroller).class(Class.still).descendant(Selector.class(Class.arrows))) { $0.display(.none) }
+            Rule(Selector.class(Class.round)) {
+                $0.display(.grid)
+                    .placeItems(.center)
+                    .width(.px(36))
+                    .height(.px(36))
+                    .padding(.px(0))
+                    .border(.init(width: .px(0), style: W3C.CSS.LineStyle.none, color: .currentColor))
+                    .borderRadius(.init(radius: .percentage(50)))
+                    .background(.variable(Variable.surface))
+                    .color(.variable(Variable.ink))
+                    .cursor(.pointer)
+                    .transition(eased("background-color", .s(0.15)))
+            }
+            Rule(Selector.class(Class.round).pseudo(.hover)) { $0.background(.variable(Variable.deep)) }
+            Rule(Selector.class(Class.round).pseudo(.disabled)) {
+                $0.opacity(0.4)
+                    .cursor(.`default`)
+                    .background(.variable(Variable.surface))
+            }
+            Rule(Selector.class(Class.dots)) {
+                $0.display(.none)
+                    .justifyContent(.center)
+                    .gap(.px(8))
+                    .marginTop(.px(16))
+            }
+            Rule(ready.descendant(Selector.class(Class.dots))) { $0.display(.flex) }
+            Rule(Selector.class(Class.dots).descendant(Selector.type("span"))) {
+                $0.width(.px(8))
+                    .height(.px(8))
+                    .borderRadius(.init(radius: .px(999)))
+                    .background(.variable(Variable.deep))
+                    .cursor(.pointer)
+                    .transition(
+                        .list(
+                            W3C.CSS.Transition(property: .custom("width"), duration: .s(0.45), timingFunction: .init(.cubicBezier(0.32, 0.72, 0, 1))),
+                            W3C.CSS.Transition(property: .custom("background-color"), duration: .s(0.45), timingFunction: .init(.cubicBezier(0.32, 0.72, 0, 1)))
+                        )
+                    )
+            }
+            Rule(Selector.class(Class.dots).descendant(Selector.type("span").class(Class.on))) {
+                $0.width(.px(24))
+                    .background(.variable(Variable.soft))
+            }
+            Rule(Selector.class(Class.slide)) {
+                $0.position(.relative)
+                    .flex(.custom(grow: 0, shrink: 0, basis: .percentage(88)))
+                    .maxWidth(.rem(36))
+                    .minWidth(.px(0))
+                    .margin(.px(0))
+                    .scrollSnapAlign(.start)
+            }
+            Rule(Selector.class(Class.slide).descendant(Selector.type("figcaption"))) {
+                $0.display(.flex)
+                    .alignItems(.center)
+                    .minHeight(.px(32))
+                    .paddingRight(.px(40))
+                    .fontSize(.px(13))
+                    .fontWeight(.number(500))
+                    .margin(.topHorizontalBottom(.px(0), .px(0), .px(6)))
+            }
+            Rule(Selector.class(Class.slide).descendant(Selector.class(Class.snippet))) {
+                $0.position(.static)
+                    .margin(.px(0))
+            }
+            Rule(Selector.class(Class.slide).descendant(Selector.class(Class.copy))) {
+                $0.top(.px(0))
+                    .right(.px(0))
+            }
+            Rule(Selector.class(Class.slide).descendant(Selector.class(Class.code))) {
+                $0.padding(.sides(.rem(1), .rem(1.25), .rem(1), .rem(1.25)))
+            }
         }
     }
 #endif

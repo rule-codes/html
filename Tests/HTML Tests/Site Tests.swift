@@ -2,6 +2,7 @@
     import HTML
     import HTML_CSS
     import HTML_Site
+    import Highlighting
     import Testing
 
     enum `Site Tests` {}
@@ -122,7 +123,45 @@
         @Test
         func `A block of code keeps its text and escapes it`() throws {
             let code = try String(HTML.Site.Code("let a = b < c"))
-            #expect(code == #"<pre class="site-code"><code>let a = b &lt; c</code></pre>"#)
+            #expect(code == #"<div class="site-snippet"><pre class="site-code"><code>let a = b &lt; c</code></pre></div>"#)
+        }
+
+        @Test
+        func `A highlighted block of code draws each word in a span named by its role, and plain words as text`() throws {
+            let code = try String(
+                HTML.Site.Code(
+                    "let a = 1\nb",
+                    lines: [
+                        [.init(text: "let", role: .keyword), .init(text: " a = ", role: .plain), .init(text: "1", role: .number)],
+                        [.init(text: "b", role: .systemMember)],
+                    ]
+                )
+            )
+            #expect(code.contains(#"<code><span class="site-syntax-keyword">let</span> a = <span class="site-syntax-number">1</span>"#))
+            #expect(code.contains("\n" + #"<span class="site-syntax-member">b</span></code>"#))
+        }
+
+        @Test
+        func `A block of code with copy has an icon button named by its tooltip`() throws {
+            let code = try String(HTML.Site.Code("swift build", copy: "Copy", copied: "Copied"))
+            #expect(code.contains(#"aria-label="Copy""#))
+            #expect(code.contains(#"data-copy="swift build""#))
+            #expect(code.contains(#"data-copied="Copied""#))
+            #expect(code.contains(#"<span class="site-sheets"></span>"#))
+            #expect(code.contains(#"aria-hidden="true""#))
+        }
+
+        @Test
+        func `Slides show each block of code under a title that links to its source`() throws {
+            let slides = try String(
+                HTML.Site.Slides([.init("A query", to: "https://example.com/sql", code: "let a = 1")], copy: "Copy", previous: "Back", next: "On")
+            )
+            #expect(slides.contains("data-scroller"))
+            #expect(slides.contains(#"class="site-scroller""#))
+            #expect(slides.contains(#"aria-label="Back""#))
+            #expect(slides.contains(#"data-scroll="1""#))
+            #expect(slides.contains(#"<figcaption><a href="https://example.com/sql">A query</a></figcaption>"#))
+            #expect(slides.contains("let a = 1"))
         }
 
         @Test
