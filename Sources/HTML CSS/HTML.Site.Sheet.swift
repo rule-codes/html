@@ -238,6 +238,7 @@
             }
             Rule.media(W3C.CSS.Media.maxWidth(.px(narrow))) {
                 Rule(Selector.class(Class.table)) { $0.display(.block).overflowX(.auto) }
+                Rule(Selector.class(Class.table).descendant(Selector.type("td"))) { $0.overflowWrap(.normal) }
             }
         }
     }
