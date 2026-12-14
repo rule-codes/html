@@ -152,6 +152,16 @@
         }
 
         @Test
+        func `A titled grid scroller puts its heading beside the arrows`() throws {
+            let scroller = try String(HTML.Site.Scroller([HTML.span { "One" }], title: "Featured", layout: .grid, previous: "Back", next: "On"))
+            #expect(scroller.contains(#"class="site-scroller site-grid""#))
+            #expect(scroller.contains(#"<div class="site-headed"><h2>Featured</h2><span class="site-arrows">"#))
+            let plain = try String(HTML.Site.Scroller([HTML.span { "One" }], previous: "Back", next: "On"))
+            #expect(plain.contains(#"class="site-scroller""#))
+            #expect(!plain.contains("site-headed"))
+        }
+
+        @Test
         func `Slides show each block of code under a title that links to its source`() throws {
             let slides = try String(
                 HTML.Site.Slides([.init("A query", to: "https://example.com/sql", code: "let a = 1")], copy: "Copy", previous: "Back", next: "On")

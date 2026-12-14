@@ -881,6 +881,9 @@
 
     extension HTML.Site.Frame.Sheet {
         static let ready = Selector.class(Class.scroller).attribute("data-ready")
+        static let grid = Selector.class(Class.scroller).class(Class.grid)
+        static let gridTrack = grid.descendant(Selector.class(Class.track))
+        static let gridRows = grid.descendant(Selector.class(Class.track).pseudo(.has([.child(Selector.type("li").pseudo(.nthChild(5)))])))
 
         public static let scrolled = W3C.CSS.Stylesheet {
             Rule(Selector.class(Class.scroller)) {
@@ -889,11 +892,12 @@
             }
             Rule(Selector.class(Class.scroller).descendant(Selector.class(Class.track))) {
                 $0.listStyle(.none)
-                    .margin(.px(0))
-                    .padding(.topHorizontalBottom(.px(0), .px(0), .px(4)))
+                    .margin(.verticalHorizontal(.px(0), .calculation(.product(.number(-1), .variable(HTML.Site.Frame.Variable.bleed, fallback: .length(.px(0)))))))
+                    .padding(.topHorizontalBottom(.px(0), .variable(HTML.Site.Frame.Variable.bleed, fallback: .px(0)), .px(4)))
+                    .scrollPaddingInline(.length(.variable(HTML.Site.Frame.Variable.bleed, fallback: .px(0))))
                     .display(.grid)
                     .gridAutoFlow(.column)
-                    .gridAutoColumns(.calc(.minimum([.px(560), .percentage(88)])))
+                    .gridAutoColumns(.calc(.variable(HTML.Site.Frame.Variable.column, fallback: .minimum([.px(560), .percentage(88)]))))
                     .gap(.px(16))
                     .overflowX(.auto)
                     .overscrollBehaviorX(.contain)
@@ -957,6 +961,40 @@
             Rule(Selector.class(Class.dots).descendant(Selector.type("span").class(Class.on))) {
                 $0.width(.px(24))
                     .background(.variable(Variable.soft))
+            }
+            Rule(Selector.class(Class.headed)) {
+                $0.display(.flex)
+                    .alignItems(.center)
+                    .justifyContent(.spaceBetween)
+                    .gap(.px(12))
+                    .marginBottom(.px(16))
+            }
+            Rule(Selector.class(Class.headed).child(Selector.type("h2"))) { $0.margin(.px(0)) }
+            Rule(Selector.class(Class.headed).descendant(Selector.class(Class.arrows))) { $0.marginBottom(.px(0)) }
+            Rule(grid.descendant(Selector.class(Class.headed))) { $0.marginBottom(.px(24)) }
+            Rule(grid.descendant(Selector.class(Class.dots))) { $0.marginTop(.px(24)) }
+            Rule(gridTrack) { $0.gridAutoColumns(.calc(.variable(HTML.Site.Frame.Variable.column, fallback: .percentage(82)))) }
+            Rule(gridTrack.child(Selector.type("li"))) { $0.display(.grid) }
+            Rule.media(W3C.CSS.Media.minWidth(.px(721))) {
+                Rule(gridTrack) { $0.gridAutoColumns(.calc(.quotient(.difference(.percentage(100), .px(16)), .number(2)))) }
+                Rule(gridRows) { $0.gridTemplateRows(.repeat(2, [.auto])).rowGap(.px(32)) }
+                Rule(gridRows.child(Selector.type("li"))) { $0.scrollSnapAlign(.none) }
+                Rule(gridRows.child(Selector.type("li").pseudo(.nthChild(.init(step: 4, offset: 1))))) { $0.scrollSnapAlign(.start) }
+            }
+            Rule.media(W3C.CSS.Media.minWidth(.px(1024))) {
+                Rule(gridTrack, gridRows) {
+                    $0.margin(.px(0))
+                        .padding(.px(0))
+                        .overflow(.visible)
+                        .gridAutoFlow(.row)
+                        .gridTemplateColumns(.repeat(3, [.minMax(.px(0), .fr(1))]))
+                        .gridTemplateRows(.none)
+                        .gap(.double(.px(32), .px(16)))
+                }
+                Rule(
+                    grid.attribute("data-ready").descendant(Selector.class(Class.arrows)),
+                    grid.attribute("data-ready").descendant(Selector.class(Class.dots))
+                ) { $0.display(.none) }
             }
             Rule(Selector.class(Class.slide)) {
                 $0.position(.relative)

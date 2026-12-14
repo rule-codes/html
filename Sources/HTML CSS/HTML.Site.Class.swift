@@ -20,6 +20,8 @@
         public static let dots: HTML.Class.Name = "site-dots"
         public static let still: HTML.Class.Name = "site-still"
         public static let slide: HTML.Class.Name = "site-slide"
+        public static let headed: HTML.Class.Name = "site-headed"
+        public static let grid: HTML.Class.Name = "site-grid"
         public static let lead: HTML.Class.Name = "site-lead"
         public static let soft: HTML.Class.Name = "site-soft"
         public static let action: HTML.Class.Name = "site-action"
