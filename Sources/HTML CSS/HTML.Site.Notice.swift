@@ -14,13 +14,6 @@
         }
     }
 
-    extension HTML.Site.Notice {
-        public enum Kind: Sendable, Hashable {
-            case done
-            case problem
-        }
-    }
-
     extension HTML.Site.Notice: HTML.View {
         public var body: some HTML.View {
             switch kind {

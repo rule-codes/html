@@ -26,13 +26,6 @@
         }
     }
 
-    extension HTML.Site.Row {
-        public enum Opening: Sendable, Hashable {
-            case shown
-            case folded(group: String)
-        }
-    }
-
     extension HTML.Site.Row: Sendable where Content: Sendable {}
 
     extension HTML.Site.Row: HTML.View {

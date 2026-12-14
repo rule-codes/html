@@ -10,7 +10,7 @@
     extension Allocations {
         static let byHandColor = CSS.Color(light: .hex("ffffff"), dark: .hex("000000"))
         static let byHandSite = HTML.Site(theme: .plain, style: .inline("body{margin:0}"))
-        static let byHandEnglish = try! IETF.RFC.`5646`.Tag("en")
+        static let byHandEnglish = IETF.RFC.`5646`.Tag.en
 
         @Test
         func `The midpoint of two colours`() {
@@ -177,7 +177,7 @@
                 Benchmark.consume(HTML.Site.Sheet.mixed(.hex("ffffff"), 40, .hex("000000")))
             }
             Self.record("HTML.Site.Sheet.face(_:_:_:line:)", expected: 0) {
-                Benchmark.consume(HTML.Site.Sheet.face(600, .px(16), "sans"))
+                Benchmark.consume(HTML.Site.Sheet.face(.number(600), .px(16), "sans"))
             }
         }
 

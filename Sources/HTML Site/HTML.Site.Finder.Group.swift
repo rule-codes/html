@@ -1,14 +1,15 @@
 #if Site
+    public import Cardinal
     public import HTML_CSS
 
     extension HTML.Site.Finder {
         public struct Group<Options: HTML.View> {
             public let title: String
-            public let most: Int
+            public let most: Cardinal
             public let glyph: HTML.Drawing?
             public let options: Options
 
-            public init(_ title: String, most: Int = 4, glyph: HTML.Drawing? = nil, @HTML.Builder options: () -> Options) {
+            public init(_ title: String, most: Cardinal = 4, glyph: HTML.Drawing? = nil, @HTML.Builder options: () -> Options) {
                 self.title = title
                 self.most = most
                 self.glyph = glyph

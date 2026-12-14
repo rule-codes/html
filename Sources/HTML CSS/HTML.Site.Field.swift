@@ -16,7 +16,7 @@
 
     extension HTML.Site.Field: HTML.View {
         public var body: some HTML.View {
-            HTML.Tag.Element<Never>(tag: "input")
+            HTML.Tag.Element(for: HTML.Input.Element.self) { HTML.Empty() }
                 .attribute("type", "hidden")
                 .attribute("name", name)
                 .attribute("value", value)

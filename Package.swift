@@ -94,6 +94,7 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/sequence", branch: "main"),
         .package(url: "https://github.com/rule-codes/optic", branch: "main"),
         .package(url: "https://github.com/rule-codes/ordinal", branch: "main"),
+        .package(url: "https://github.com/rule-codes/cardinal", branch: "main"),
         .package(url: "https://github.com/rule-codes/executor", branch: "main"),
         .package(url: "https://github.com/rule-codes/svg-render", branch: "main"),
         .package(url: "https://github.com/rule-codes/whatwg-html", branch: "main"),
@@ -141,6 +142,7 @@ let package = Package(
                 .product(name: "Theme", package: "theme"),
                 .product(name: "IETF RFC 5646", package: "ietf-rfc-5646"),
                 .product(name: "Domain", package: "domain"),
+                .product(name: "Cardinal", package: "cardinal"),
             ]
         ),
         .target(
@@ -155,6 +157,7 @@ let package = Package(
                 .product(name: "W3C SVG", package: "w3c-svg"),
                 .product(name: "WHATWG HTML", package: "whatwg-html"),
                 .product(name: "Theme", package: "theme"),
+                .product(name: "Cardinal", package: "cardinal"),
             ]
         ),
         .target(

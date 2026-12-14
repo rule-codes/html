@@ -3,12 +3,7 @@
     public import HTML
 
     extension HTML.Site {
-        public struct Form<Content: HTML.View>: HTML.View {
-            public enum Method: String, Sendable, Hashable {
-                case get
-                case post
-            }
-
+        public struct Form<Content: HTML.View> {
             public var action: String
             public var method: Method
             public var fields: [HTML.Site.Field]
@@ -25,36 +20,19 @@
                 self.fields = fields
                 self.content = content()
             }
-
-            public var body: some HTML.View {
-                HTML.Tag.Element(tag: "form") {
-                    for field in fields {
-                        field
-                    }
-                    content
-                }
-                .attribute("action", action)
-                .attribute("method", method.rawValue)
-            }
         }
+    }
 
-        public struct Submit: HTML.View, Sendable, Hashable {
-            public var label: String
-            public var name: String?
-            public var value: String?
-
-            public init(_ label: String, name: String? = nil, value: String? = nil) {
-                self.label = label
-                self.name = name
-                self.value = value
+    extension HTML.Site.Form: HTML.View {
+        public var body: some HTML.View {
+            HTML.form {
+                for field in fields {
+                    field
+                }
+                content
             }
-
-            public var body: some HTML.View {
-                HTML.Tag.Element(for: HTML.Button.Element.self) { label }
-                    .attribute("type", "submit")
-                    .attribute("name", name)
-                    .attribute("value", value)
-            }
+            .attribute("action", action)
+            .attribute("method", method.rawValue)
         }
     }
 #endif

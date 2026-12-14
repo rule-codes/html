@@ -17,20 +17,6 @@
         }
     }
 
-    extension HTML.Site.Languages {
-        public struct Way: Sendable, Hashable {
-            public var label: String
-            public var address: String
-            public var language: IETF.RFC.`5646`.Tag
-
-            public init(_ label: String, to address: String, in language: IETF.RFC.`5646`.Tag) {
-                self.label = label
-                self.address = address
-                self.language = language
-            }
-        }
-    }
-
     extension HTML.Site.Languages: HTML.View {
         public var body: some HTML.View {
             HTML.span {

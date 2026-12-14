@@ -7,6 +7,8 @@
             public var kicker: String?
             public var title: String
             public var note: String?
+            // swift-linter:disable:next raw concept
+            // REASON: the version line as the reader sees it, words and a date in the page's language; no version number is parsed or compared.
             public var version: String
             public var other: HTML.Site.Link?
             public var entries: [HTML.Site.Entry]
@@ -15,6 +17,8 @@
                 _ title: String,
                 kicker: String? = nil,
                 note: String? = nil,
+                // swift-linter:disable:next raw concept
+                // REASON: the version line as the reader sees it, words and a date in the page's language; no version number is parsed or compared.
                 version: String,
                 other: HTML.Site.Link? = nil,
                 entries: [HTML.Site.Entry]

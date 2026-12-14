@@ -16,16 +16,9 @@
         }
     }
 
-    extension HTML.Site.Entry {
-        public enum Level: Sendable, Hashable {
-            case second
-            case third
-        }
-    }
-
     extension HTML.Site.Entry: HTML.View {
         public var body: some HTML.View {
-            HTML.Tag.Element(tag: "section") {
+            HTML.section {
                 switch level {
                 case .second: HTML.h2 { title }
                 case .third: HTML.h3 { title }

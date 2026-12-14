@@ -20,9 +20,9 @@
                 HTML.Site.Menu.Item(entrance, glyph: HTML.Site.Glyph.person, hook: hook)
 
             case .member(let member):
-                HTML.Tag.Element(tag: "form") {
+                HTML.form {
                     member.exit.fields
-                    HTML.Tag.Element(tag: "button") {
+                    HTML.button {
                         HTML.Site.Glyph.leave
                         member.exit.label
                     }

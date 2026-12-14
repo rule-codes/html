@@ -38,40 +38,6 @@
         }
     }
 
-    extension HTML.Site.Input {
-        public enum Kind: Sendable, Hashable {
-            case text
-            case name
-            case email
-            case code
-            case recovery
-            case day
-            case handle
-            case secret
-            case paragraph(limit: Int)
-        }
-
-        public enum Requirement: Sendable, Hashable {
-            case required
-            case optional
-        }
-
-        public enum Focus: Sendable, Hashable {
-            case taken
-            case waiting
-        }
-
-        public struct Problem: Sendable, Hashable {
-            public var text: String
-            public var prefix: String
-
-            public init(_ text: String, prefix: String) {
-                self.text = text
-                self.prefix = prefix
-            }
-        }
-    }
-
     extension HTML.Site.Input: HTML.View {
         public var body: some HTML.View {
             HTML.div {

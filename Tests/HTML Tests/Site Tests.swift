@@ -313,7 +313,7 @@
                 )
                 #expect(context.evaluateScript("names('huur', 6)")?.toString() == "Huurcommissie|Woonbond huurders|Advocaten Noord|Juridisch Loket")
                 #expect(context.evaluateScript("names('huur', 3)")?.toString() == "Huurcommissie|Woonbond huurders|Advocaten Noord")
-                #expect(context.evaluateScript("names('zzz', 6)")?.toString() == "")
+                #expect(context.evaluateScript("names('zzz', 6)")?.toString().isEmpty == true)
                 #expect(context.evaluateScript("names('sql', 6, packages)")?.toString() == "sql|sqlite|postgresql")
             }
         }

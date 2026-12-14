@@ -64,7 +64,7 @@
 
         @Test
         func `A hreflang of a language tag`() {
-            guard let tag = try? IETF.RFC.`5646`.Tag("nl") else { return }
+            let tag = IETF.RFC.`5646`.Tag.nl
             Self.record("HTML.Hreflang.Attribute.init(language:)", expected: 0) {
                 Benchmark.consume(HTML.Hreflang.Attribute(language: tag))
             }
@@ -75,9 +75,7 @@
             let view = HTML.p { "Text" }
             // CEILING: the rendered bytes, their text, and the escaped template literal of ECMA 262.
             Self.record("String.StringInterpolation.appendInterpolation(html:)", expected: 11) {
-                var interpolation = String.StringInterpolation(literalCapacity: 0, interpolationCount: 1)
-                interpolation.appendInterpolation(html: view)
-                Benchmark.consume(String(stringInterpolation: interpolation))
+                Benchmark.consume("\(html: view)")
             }
         }
 
