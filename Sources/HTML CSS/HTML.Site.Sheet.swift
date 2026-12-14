@@ -207,7 +207,7 @@
                 $0.whiteSpace(.nowrap).fontVariantNumeric(.options([.tabularNums]))
             }
             Rule(Selector.class(Class.code)) {
-                $0.position(.relative)
+                $0.clear(.both)
                     .background(.variable(Variable.surface))
                     .borderRadius(.init(radius: .px(16)))
                     .padding(.verticalHorizontal(.rem(1), .rem(1.25)))
@@ -229,7 +229,7 @@
                     .border(.init(width: .px(1), style: .solid, color: .variable(Variable.line)))
                     .borderRadius(.init(radius: .px(999)))
                     .padding(.verticalHorizontal(.px(2), .px(10)))
-                    .margin(.sides(.px(0), .px(0), .px(0), .rem(0.75)))
+                    .margin(.sides(.px(0), .px(0), .rem(0.4), .px(0)))
                     .cursor(.pointer)
             }
             Rule(Selector.class(Class.copy).pseudo(.hover)) {
@@ -237,34 +237,7 @@
                     .background(.variable(Variable.deep))
             }
             Rule.media(W3C.CSS.Media.maxWidth(.px(narrow))) {
-                Rule(Selector.class(Class.table).descendant(Selector.type("thead"))) { $0.display(.none) }
-                Rule(Selector.class(Class.table).descendant(Selector.type("tr"))) {
-                    $0.display(.block)
-                        .paddingBlock(.uniform(.rem(0.75)))
-                        .borderBottom(.init(width: .px(1), style: .solid, color: .variable(Variable.line)))
-                }
-                Rule(Selector.class(Class.table).descendant(Selector.type("td"))) {
-                    $0.display(.flex)
-                        .flexWrap(.wrap)
-                        .justifyContent(.spaceBetween)
-                        .gap(.rem(1))
-                        .padding(.verticalHorizontal(.rem(0.1), .px(0)))
-                        .border(.init(width: .px(0)))
-                }
-                Rule(Selector.class(Class.table).descendant(Selector.type("td").pseudo(.empty))) { $0.display(.none) }
-                Rule(Selector.class(Class.table).descendant(Selector.type("td").pseudo(.firstChild))) {
-                    $0.display(.block)
-                        .fontWeight(.number(500))
-                        .paddingBottom(.rem(0.25))
-                }
-                Rule(Selector.class(Class.table).descendant(Selector.type("td").pseudo(Selector.Pseudo.Element.before))) {
-                    $0.content(.attr(name: "data-head"))
-                        .fontSize(.px(14))
-                        .color(.variable(Variable.soft))
-                }
-                Rule(Selector.class(Class.table).descendant(Selector.type("td").pseudo(.firstChild).pseudo(Selector.Pseudo.Element.before))) {
-                    $0.display(.none)
-                }
+                Rule(Selector.class(Class.table)) { $0.display(.block).overflowX(.auto) }
             }
         }
     }

@@ -157,7 +157,7 @@
             #expect(text.contains("max-width:46rem"))
             #expect(text.contains(".site-wide"))
             #expect(text.contains("max-width:72rem"))
-            #expect(text.contains("content:attr(data-head)"))
+            #expect(text.contains(".site-table{display:block;overflow-x:auto}"))
             #expect(text.contains("@media (max-width: 640px)"))
             #expect(text.contains("@media (max-width: 760px)"))
             #expect(text.contains("@media (min-width: 761px)"))

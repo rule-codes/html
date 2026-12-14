@@ -18,17 +18,15 @@
 
     extension HTML.Site.Code: HTML.View {
         public var body: some HTML.View {
-            HTML.pre {
-                if let copy {
-                    HTML.button { copy }
-                        .attribute("type", "button")
-                        .attribute("data-copy", text)
-                        .attribute("data-copied", copied)
-                        .class(HTML.Site.Class.copy)
-                }
-                HTML.code { text }
+            if let copy {
+                HTML.button { copy }
+                    .attribute("type", "button")
+                    .attribute("data-copy", text)
+                    .attribute("data-copied", copied)
+                    .class(HTML.Site.Class.copy)
             }
-            .class(HTML.Site.Class.code)
+            HTML.pre { HTML.code { text } }
+                .class(HTML.Site.Class.code)
         }
     }
 #endif
