@@ -304,6 +304,47 @@
         }
 
         @Test
+        func `A fragment form carries the part's name, its target, its title and its failure under the kit's own names`() throws {
+            let fragment = HTML.Site.Fragment(
+                "results",
+                target: "results",
+                title: .init(field: "q", "Search: " + HTML.Site.Fragment.Title.slot, empty: "Search"),
+                failure: "offline"
+            )
+            let form = try String(
+                HTML.Site.Fragment.Form(action: "/search", fragment) {
+                    HTML.Site.Field(name: "layer", value: "atoms")
+                }
+            )
+            #expect(form.hasPrefix(#"<form method="get" action="/search" "#))
+            #expect(form.contains(HTML.Site.Fragment.Hook.name + #"="results""#))
+            #expect(form.contains(HTML.Site.Fragment.Hook.target + #"="results""#))
+            #expect(form.contains(HTML.Site.Fragment.Hook.title + #"="Search: {}""#))
+            #expect(form.contains(HTML.Site.Fragment.Hook.field + #"="q""#))
+            #expect(form.contains(HTML.Site.Fragment.Hook.empty + #"="Search""#))
+            #expect(form.contains(HTML.Site.Fragment.Hook.failure + #"="offline""#))
+            #expect(form.contains(#"<input type="hidden" name="layer" value="atoms"></form>"#))
+            #expect(form.hasSuffix("</form><script>" + HTML.Site.Fragment.Script.source.rawValue + "</script>"))
+
+            let bare = try String(HTML.Site.Fragment.Form(action: "/search", .init("results", target: "list")) { HTML.Empty() })
+            for name in [HTML.Site.Fragment.Hook.title, HTML.Site.Fragment.Hook.field, HTML.Site.Fragment.Hook.empty, HTML.Site.Fragment.Hook.failure] {
+                #expect(!bare.contains(name + "="), "\(name)")
+            }
+        }
+
+        @Test
+        func `The fragment's script reads every hook, the header and the title's slot by the kit's own names`() {
+            let script = HTML.Site.Fragment.Script.source.rawValue
+            for name in [
+                HTML.Site.Fragment.Hook.name, HTML.Site.Fragment.Hook.target, HTML.Site.Fragment.Hook.title,
+                HTML.Site.Fragment.Hook.field, HTML.Site.Fragment.Hook.empty, HTML.Site.Fragment.Hook.failure,
+                "form[" + HTML.Site.Fragment.Hook.name + "]", HTML.Site.Fragment.header, HTML.Site.Fragment.Title.slot,
+            ] {
+                #expect(script.contains("\"" + name + "\""), "\(name)")
+            }
+        }
+
+        @Test
         func `A menu draws an item with its drawing, a divider, and a submenu that folds open`() throws {
             let menu = try String(
                 HTML.Site.Menu.Entry.item(.init(.init("Settings", to: "/settings"), glyph: HTML.Site.Glyph.sliders, hook: "data-closed"))
