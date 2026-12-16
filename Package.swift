@@ -38,7 +38,7 @@ let package = Package(
         ),
         .trait(
             name: "GoogleRobotsMetaTag",
-            description: "HTML Robots: Google's robots meta element from a Google.Robots.Meta.Tag"
+            description: "HTML Robots: Google's robots meta element from a Google.RobotsMetaTag"
         ),
         .trait(
             name: "OpenGraph",
