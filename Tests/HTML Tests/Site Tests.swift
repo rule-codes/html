@@ -345,6 +345,38 @@
         }
 
         @Test
+        func `A copy view draws a read-only input and a button that names it under the kit's own hooks, then the script`() throws {
+            let copy = HTML.Site.Copy(id: "invite", text: "https://example.com/i/1?a=b&c=d", label: "Copy", done: "Copied", milliseconds: 1500)
+            let view = try String(HTML.Site.Copy.View(copy))
+            #expect(view.contains(#"id="invite""#))
+            #expect(view.contains("readonly"))
+            #expect(view.contains(#"value="https://example.com/i/1?a=b&amp;c=d""#))
+            #expect(view.contains(HTML.Site.Copy.Hook.source + #"="invite""#))
+            #expect(view.contains(HTML.Site.Copy.Hook.done + #"="Copied""#))
+            #expect(view.contains(HTML.Site.Copy.Hook.milliseconds + #"="1500""#))
+            #expect(!view.contains(HTML.Site.Copy.Hook.text + "="))
+            #expect(view.hasSuffix("<script>" + HTML.Site.Copy.Script.source.rawValue + "</script>"))
+
+            let bare = try String(HTML.Site.Copy.Button(.text("abc"), label: "Copy", done: "Copied"))
+            #expect(bare.contains(HTML.Site.Copy.Hook.text + #"="abc""#))
+            #expect(bare.contains(HTML.Site.Copy.Hook.milliseconds + #"="2000""#))
+            #expect(!bare.contains(HTML.Site.Copy.Hook.source + "="))
+        }
+
+        @Test
+        func `The copy script reads every hook by the kit's own names and selects the input when the clipboard is refused`() {
+            let script = HTML.Site.Copy.Script.source.rawValue
+            for name in [
+                HTML.Site.Copy.Hook.text, HTML.Site.Copy.Hook.source, HTML.Site.Copy.Hook.done, HTML.Site.Copy.Hook.milliseconds,
+                "button[" + HTML.Site.Copy.Hook.name + "]",
+            ] {
+                #expect(script.contains("\"" + name + "\""), "\(name)")
+            }
+            #expect(script.contains("navigator.clipboard.writeText"))
+            #expect(script.contains("input.select()"))
+        }
+
+        @Test
         func `A menu draws an item with its drawing, a divider, and a submenu that folds open`() throws {
             let menu = try String(
                 HTML.Site.Menu.Entry.item(.init(.init("Settings", to: "/settings"), glyph: HTML.Site.Glyph.sliders, hook: "data-closed"))
