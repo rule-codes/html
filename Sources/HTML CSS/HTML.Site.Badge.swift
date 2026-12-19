@@ -22,20 +22,12 @@
         public var body: some HTML.View {
             HTML.span {
                 if let address, !address.isEmpty {
-                    HTML.a(href: .init(value: address)) { label }
+                    HTML.a(href: .init(value: address)) { HTML.Site.Badge.Label(name, said: said) }
                 } else {
-                    HTML.span { label }
+                    HTML.span { HTML.Site.Badge.Label(name, said: said) }
                 }
             }
             .class(HTML.Site.Class.badge, status.class)
-        }
-
-        var label: some HTML.View {
-            HTML.span {
-                HTML.span { "" }.class(HTML.Site.Class.dot).attribute("aria-hidden", "true")
-                HTML.span { name }.class(HTML.Site.Class.channel)
-                HTML.span { said }.class(HTML.Site.Class.state)
-            }
         }
     }
 #endif

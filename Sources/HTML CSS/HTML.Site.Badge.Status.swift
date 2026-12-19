@@ -13,6 +13,7 @@
             case held
             case task
             case draft
+            case hand
         }
     }
 
@@ -28,6 +29,7 @@
             case .held: HTML.Site.Class.Badge.held
             case .task: HTML.Site.Class.Badge.task
             case .draft: HTML.Site.Class.Badge.draft
+            case .hand: HTML.Site.Class.Badge.hand
             }
         }
     }

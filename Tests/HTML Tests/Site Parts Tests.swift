@@ -57,6 +57,12 @@
         }
 
         @Test
+        func `A label alone draws the dot, the name and the state`() throws {
+            let label = try String(HTML.Site.Badge.Label("Mastodon", said: "Waiting"))
+            #expect(label == ##"<span><span class="site-dot" aria-hidden="true"></span><span class="site-channel">Mastodon</span><span class="site-state">Waiting</span></span>"##)
+        }
+
+        @Test
         func `Every status has its own class`() {
             #expect(Set(HTML.Site.Badge.Status.allCases.map(\.class)).count == HTML.Site.Badge.Status.allCases.count)
         }

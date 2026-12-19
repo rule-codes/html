@@ -15,5 +15,6 @@
         public static let held: HTML.Class.Name = "site-is-held"
         public static let task: HTML.Class.Name = "site-is-task"
         public static let draft: HTML.Class.Name = "site-is-draft"
+        public static let hand: HTML.Class.Name = "site-is-hand"
     }
 #endif
