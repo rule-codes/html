@@ -5,8 +5,7 @@
 
         extension WHATWG.HTML.DOM.Loop {
 
-            // swift-linter:disable:next unchecked sendable without reason
-            // REASON: the page's one thread is the only caller; the base class is unchecked Sendable for the same reason,
+            // SAFETY: the page's one thread is the only caller; the base class is unchecked Sendable for the same reason,
             // and a subclass of an unchecked Sendable class must state the conformance again.
             final class Executor: Executor::Executor.Hosted, @unchecked Sendable {}
         }

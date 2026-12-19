@@ -37,22 +37,32 @@
         }
 
         static func literal(_ key: String) -> String {
-            var text = "\""
-            // swift-linter:disable:next string utf8 scanning
-            // REASON: ECMA-262 §12.9.4 (String Literals) escapes by code point: U+2028 and U+2029 are one scalar each, not bytes.
-            for scalar in key.unicodeScalars {
-                switch scalar {
-                case "\"": text += "\\\""
-                case "\\": text += "\\\\"
+            var text: [UInt8] = [0x22]
+            var rest = key.utf8[...]
+            while let byte = rest.popFirst() {
+                switch byte {
+                case 0x22: text += [0x5C, 0x22]
+                case 0x5C: text += [0x5C, 0x5C]
+                case 0x3C, 0x00...0x1F: text += Array(unicodeEscape(UInt16(byte)).utf8)
 
-                case "<", "\u{2028}", "\u{2029}", "\u{00}"..."\u{1F}":
-                    let hex = String(scalar.value, radix: 16)
-                    text += "\\u" + String(repeating: "0", count: 4 - hex.count) + hex
+                case 0xE2 where rest.starts(with: [0x80, 0xA8]):
+                    rest.removeFirst(2)
+                    text += Array(unicodeEscape(0x2028).utf8)
 
-                default: text.unicodeScalars.append(scalar)
+                case 0xE2 where rest.starts(with: [0x80, 0xA9]):
+                    rest.removeFirst(2)
+                    text += Array(unicodeEscape(0x2029).utf8)
+
+                default: text.append(byte)
                 }
             }
-            return text + "\""
+            text.append(0x22)
+            return String(decoding: text, as: UTF8.self)
+        }
+
+        static func unicodeEscape(_ value: UInt16) -> String {
+            let hex = String(value, radix: 16)
+            return "\\u" + String(repeating: "0", count: 4 - hex.count) + hex
         }
 
         static func text(_ source: String) -> WHATWG.HTML.Script.Text {
