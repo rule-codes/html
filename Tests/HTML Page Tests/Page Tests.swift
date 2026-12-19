@@ -35,7 +35,7 @@
                 #expect(page.meta["description"] == "Works out the statutory interest & shows how.")
                 #expect(page.meta["og:site_name"] == "Example")
                 #expect(page.meta["keywords"] == nil)
-                #expect(page.links == [Link(rel: "icon", href: "/favicon-32.png", size: 32), Link(rel: "apple-touch-icon", href: "/touch.png", size: 180)])
+                #expect(page.links == [Link(rel: "icon", href: .init("/favicon-32.png"), size: 32), Link(rel: "apple-touch-icon", href: .init("/touch.png"), size: 180)])
                 #expect(page.anchors.map(\.text) == ["Terms of service", "Privacy notice"])
                 #expect(page.data == [#"{"@type":"SoftwareApplication","name":"Calculator"}"#])
                 #expect(page.text.contains("Company number 1234 5678") && !page.text.contains("privacy-fake"))
@@ -59,10 +59,10 @@
 
             @Test
             func `a fragment, an empty address or another scheme is no link`() {
-                #expect(WHATWG.HTML.Page.resolved("#top", at: Self.base) == nil)
-                #expect(WHATWG.HTML.Page.resolved("", at: Self.base) == nil)
-                #expect(WHATWG.HTML.Page.resolved("mailto:hello@example.com", at: Self.base) == nil)
-                #expect(WHATWG.HTML.Page.resolved("javascript:void(0)", at: Self.base) == nil)
+                #expect(WHATWG.HTML.Page.resolved(.init("#top"), at: Self.base) == nil)
+                #expect(WHATWG.HTML.Page.resolved(.init(""), at: Self.base) == nil)
+                #expect(WHATWG.HTML.Page.resolved(.init("mailto:hello@example.com"), at: Self.base) == nil)
+                #expect(WHATWG.HTML.Page.resolved(.init("javascript:void(0)"), at: Self.base) == nil)
             }
 
             @Test
@@ -76,7 +76,7 @@
                     """
                 )
                 #expect(page.title == "Fees &amp; terms")
-                #expect(page.anchors == [Anchor(href: "/legal?page=terms&lang=en", text: "Terms &amp; conditions")])
+                #expect(page.anchors == [Anchor(href: .init("/legal?page=terms&lang=en"), text: "Terms &amp; conditions")])
                 #expect(page.link(saying: ["terms"], at: Self.base)?.description == "https://example.com/legal?page=terms&lang=en")
             }
 

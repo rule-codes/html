@@ -13,10 +13,10 @@
         @Test
         func `A page's parts`() {
             Self.record("WHATWG.HTML.Page.Anchor.init(href:text:)", expected: 0) {
-                Benchmark.consume(WHATWG.HTML.Page.Anchor(href: "/terms", text: "Terms"))
+                Benchmark.consume(WHATWG.HTML.Page.Anchor(href: .init("/terms"), text: "Terms"))
             }
             Self.record("WHATWG.HTML.Page.Link.init(rel:href:size:)", expected: 0) {
-                Benchmark.consume(WHATWG.HTML.Page.Link(rel: "icon", href: "/icon.png"))
+                Benchmark.consume(WHATWG.HTML.Page.Link(rel: "icon", href: .init("/icon.png")))
             }
             Self.record("WHATWG.HTML.Page.init(title:meta:links:anchors:data:text:)", expected: 0) {
                 Benchmark.consume(WHATWG.HTML.Page(title: "Terms"))
@@ -44,7 +44,7 @@
             let page = WHATWG.HTML.Page(Self.byHandMarkup)
             // CEILING: the strings, tokens and URLs it reads and builds.
             Self.record("WHATWG.HTML.Page.resolved(_:at:)", expected: 5) {
-                Benchmark.consume(WHATWG.HTML.Page.resolved("/terms", at: Self.byHandBase))
+                Benchmark.consume(WHATWG.HTML.Page.resolved(.init("/terms"), at: Self.byHandBase))
             }
             // CEILING: the strings, tokens and URLs it reads and builds.
             Self.record("WHATWG.HTML.Page.icon(_:at:)", expected: 11) {

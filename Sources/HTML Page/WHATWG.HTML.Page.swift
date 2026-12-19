@@ -77,7 +77,7 @@
 
                     case "link":
                         if let rel = tag[attribute: "rel"]?.lowercased(), let href = tag[attribute: "href"] {
-                            links.append(Link(rel: rel, href: href, size: Self.size(tag[attribute: "sizes"])))
+                            links.append(Link(rel: rel, href: .init(href), size: Self.size(tag[attribute: "sizes"])))
                         }
 
                     case "a":
@@ -91,7 +91,7 @@
                     if tag.name == "a" {
                         if let anchor = open {
                             let words = Self.collapsed(String(decoding: plain[anchor.start...], as: UTF8.self))
-                            anchors.append(Anchor(href: anchor.href, text: words))
+                            anchors.append(Anchor(href: .init(anchor.href), text: words))
                         }
                         open = nil
                     } else {
@@ -136,10 +136,8 @@
     }
 
     extension WHATWG.HTML.Page {
-        // swift-linter:disable:next raw concept
-        // REASON: the attribute's text as the page writes it, which can be relative or no valid URI; a browser, and resolved(_:at:), read it with the WHATWG URL parser, not RFC 3986.
-        public static func resolved(_ href: String, at base: WHATWG.URL) -> WHATWG.URL? {
-            guard !href.isEmpty, !href.hasPrefix("#"), let url = WHATWG.URL(parsing: href, base: base) else { return nil }
+        public static func resolved(_ href: WHATWG.URL.Reference, at base: WHATWG.URL) -> WHATWG.URL? {
+            guard !href.value.isEmpty, !href.value.hasPrefix("#"), let url = href.resolved(against: base) else { return nil }
             let text = url.description
             return text.hasPrefix("https://") || text.hasPrefix("http://") ? url : nil
         }
@@ -155,7 +153,7 @@
             let lowered = words.map { $0.lowercased() }
             return page.anchors
                 .first { anchor in
-                    let said = (anchor.href + " " + anchor.text).lowercased()
+                    let said = (anchor.href.value + " " + anchor.text).lowercased()
                     return lowered.contains { said.contains($0) }
                 }
                 .flatMap { resolved($0.href, at: base) }
