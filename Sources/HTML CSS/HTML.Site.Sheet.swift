@@ -307,6 +307,53 @@
             ) {
                 $0.opacity(1)
             }
+            Rule(Selector.class(Class.day)) { $0.display(.grid).gap(.px(12)).margin(.topHorizontalBottom(.px(4), .px(0), .px(20))) }
+            Rule(Selector.class(Class.day).child(Selector.universal)) { $0.minWidth(.px(0)) }
+            Rule(Selector.class(Class.dayname)) {
+                $0.margin(.topHorizontalBottom(.px(8), .px(0), .px(0)))
+                    .fontSize(.px(14))
+                    .fontWeight(.number(600))
+                    .letterSpacing(.em(0.02))
+                    .textTransform(.uppercase)
+                    .color(.variable(Variable.soft))
+            }
+            Rule(Selector.class(Class.badge).descendant(Selector.type("a")), Selector.class(Class.badge).child(Selector.type("span"))) {
+                $0.display(.inlineFlex)
+                    .borderRadius(.init(radius: .px(999)))
+                    .padding(.verticalHorizontal(.px(3), .px(10)))
+                    .background(.variable(Variable.deep))
+                    .color(.variable(Variable.ink))
+                    .textDecoration(.none)
+                    .fontSize(.px(13))
+            }
+            Rule(Selector.class(Class.badge).descendant(Selector.type("a")).pseudo(.hover)) { $0.background(.variable(Variable.line)) }
+            Rule(
+                Selector.class(Class.badge).descendant(Selector.type("a")).child(Selector.type("span")),
+                Selector.class(Class.badge).child(Selector.type("span")).child(Selector.type("span"))
+            ) { $0.display(.inlineFlex).gap(.px(6)).alignItems(.center) }
+            Rule(Selector.class(Class.dot)) {
+                $0.width(.px(8)).height(.px(8)).borderRadius(.init(radius: .percent(50))).background(.variable(Variable.faint)).flex(.none)
+            }
+            Rule(Selector.class(Class.state)) { $0.color(.variable(Variable.soft)) }
+            Rule(Selector.class(Class.Badge.waiting).descendant(Selector.class(Class.dot))) { $0.background(.variable(Variable.warn)) }
+            Rule(
+                Selector.class(Class.Badge.approved).descendant(Selector.class(Class.dot)),
+                Selector.class(Class.Badge.posted).descendant(Selector.class(Class.dot)),
+                Selector.class(Class.Badge.held).descendant(Selector.class(Class.dot))
+            ) { $0.background(.variable(Variable.ok)) }
+            Rule(
+                Selector.class(Class.Badge.failed).descendant(Selector.class(Class.dot)),
+                Selector.class(Class.Badge.late).descendant(Selector.class(Class.dot))
+            ) { $0.background(.variable(Variable.danger)) }
+            Rule(Selector.class(Class.Badge.task).descendant(Selector.class(Class.dot))) { $0.background(.variable(Variable.accent)) }
+            Rule(
+                Selector.class(Class.Badge.failed).descendant(Selector.class(Class.state)),
+                Selector.class(Class.Badge.late).descendant(Selector.class(Class.state))
+            ) { $0.color(.variable(Variable.danger)) }
+            Rule(Selector.class(Class.approval)) { $0.display(.flex).flexWrap(.wrap).gap(.double(.px(8), .px(14))).alignItems(.center) }
+            Rule(Selector.class(Class.approval).descendant(Selector.type("form"))) { $0.margin(.px(0)) }
+            Rule(Selector.class(Class.deadline)) { $0.fontSize(.px(14)).color(.variable(Variable.warn)).fontWeight(.number(500)) }
+            Rule(Selector.class(Class.ready)) { $0.fontSize(.px(14)).color(.variable(Variable.ok)) }
             Rule.media(W3C.CSS.Media.maxWidth(.px(narrow))) {
                 Rule(Selector.class(Class.table)) { $0.display(.block).overflowX(.auto) }
                 Rule(Selector.class(Class.table).descendant(Selector.type("td"))) { $0.overflowWrap(.normal) }

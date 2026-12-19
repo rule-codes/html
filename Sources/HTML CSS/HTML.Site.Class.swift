@@ -123,4 +123,15 @@
         public static let actions: HTML.Class.Name = "site-actions"
         public static let count: HTML.Class.Name = "site-count"
     }
+    extension HTML.Site.Class {
+        public static let day: HTML.Class.Name = "site-day"
+        public static let dayname: HTML.Class.Name = "site-dayname"
+        public static let badge: HTML.Class.Name = "site-badge"
+        public static let dot: HTML.Class.Name = "site-dot"
+        public static let channel: HTML.Class.Name = "site-channel"
+        public static let state: HTML.Class.Name = "site-state"
+        public static let approval: HTML.Class.Name = "site-approval"
+        public static let deadline: HTML.Class.Name = "site-deadline"
+        public static let ready: HTML.Class.Name = "site-ready"
+    }
 #endif

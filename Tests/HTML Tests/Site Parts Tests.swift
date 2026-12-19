@@ -39,6 +39,45 @@
         }
 
         @Test
+        func `A day names itself above its entries`() throws {
+            let day = try String(HTML.Site.Day("Wed 9 Dec") { HTML.p { "Post" } })
+            #expect(day == #"<section class="site-day"><h3 class="site-dayname">Wed 9 Dec</h3><p>Post</p></section>"#)
+        }
+
+        @Test
+        func `A badge shows its channel and status, and links when it has an address`() throws {
+            let plain = try String(HTML.Site.Badge("Mastodon", said: "Waiting", status: .waiting))
+            let linked = try String(HTML.Site.Badge("Mastodon", said: "Posted", status: .posted, address: "#delivery-3"))
+            #expect(plain.hasPrefix(#"<span class="site-badge site-is-waiting"><span>"#))
+            #expect(!plain.contains("<a "))
+            #expect(plain.contains(#"<span class="site-channel">Mastodon</span>"#))
+            #expect(plain.contains(#"<span class="site-state">Waiting</span>"#))
+            #expect(linked.contains(##"<a href="#delivery-3">"##))
+            #expect(linked.contains("site-is-posted"))
+        }
+
+        @Test
+        func `Every status has its own class`() {
+            #expect(Set(HTML.Site.Badge.Status.allCases.map(\.class)).count == HTML.Site.Badge.Status.allCases.count)
+        }
+
+        @Test
+        func `An approval puts its control between the word that it is decided and its deadline`() throws {
+            let waiting = try String(HTML.Site.Approval(deadline: "Before 19:00") { HTML.button { "Approve all" } })
+            let decided = try String(HTML.Site.Approval(ready: "All approved") { HTML.button { "Withdraw" } })
+            #expect(waiting == #"<div class="site-approval"><button>Approve all</button><span class="site-deadline">Before 19:00</span></div>"#)
+            #expect(decided == #"<div class="site-approval"><span class="site-ready">All approved</span><button>Withdraw</button></div>"#)
+        }
+
+        @Test
+        func `The sheet draws the day, the badge and the approval`() {
+            let text = HTML.Site.Sheet.text(.plain)
+            for name in ["site-day", "site-dayname", "site-badge", "site-is-failed", "site-approval", "site-deadline"] {
+                #expect(text.contains(".\(name)"))
+            }
+        }
+
+        @Test
         func `A message has its title, its text and one way on`() throws {
             let message = try String(HTML.Site.Message("Not found", text: "No page here.", link: .init("Home", to: "/")))
             #expect(message == #"<h1>Not found</h1><p class="site-lead">No page here.</p><p><a href="/">Home</a></p>"#)
