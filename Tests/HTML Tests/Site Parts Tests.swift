@@ -119,6 +119,42 @@
         }
 
         @Test
+        func `A linked table makes the chosen cell of a row a link`() throws {
+            let table = try String(
+                HTML.Site.Linked(
+                    ["Name", "Count"],
+                    numbers: [1],
+                    rows: [.init(["html", "3"], to: "/html"), .init(["css", "5"])]
+                )
+            )
+            #expect(table.contains(#"<td data-head="Name"><a href="/html">html</a></td>"#))
+            #expect(table.contains(#"<td data-head="Name">css</td>"#))
+            #expect(table.contains(#"<td class="site-number" data-head="Count">3</td>"#))
+        }
+
+        @Test
+        func `A bar of choices links each way but the chosen one, with a dot between`() throws {
+            let bar = try String(
+                HTML.Site.Choices(
+                    "Order:",
+                    options: [.init("Name", to: "/?o=name", chosen: true), .init("Size", to: "/?o=size"), .init("Age", to: "/?o=age")]
+                )
+            )
+            #expect(bar.contains("<strong>Name</strong>"))
+            #expect(bar.contains(#"<a href="/?o=size">Size</a>"#))
+            #expect(bar.contains(" · "))
+            #expect(bar.ranges(of: " · ").count == 2)
+            #expect(bar.contains("site-soft"))
+        }
+
+        @Test
+        func `Steps are a numbered list in the order given`() throws {
+            let steps = try String(HTML.Site.Steps([.init("Open", text: "the file."), .init("Save", text: "it.")]))
+            #expect(steps.hasPrefix("<ol><li><strong>Open</strong> the file.</li>"))
+            #expect(steps.hasSuffix("<li><strong>Save</strong> it.</li></ol>"))
+        }
+
+        @Test
         func `The sheet holds the rules of the new parts`() {
             let sheet = HTML.Site.Sheet.text(.plain)
             #expect(sheet.contains(".site-unseen"))

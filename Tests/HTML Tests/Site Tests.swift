@@ -3,6 +3,7 @@
     import HTML_CSS
     import HTML_Site
     import Highlighting
+    import IETF_BCP_47
     import Testing
 
     enum `Site Tests` {}
@@ -39,6 +40,19 @@
     }
 
     extension `Site Tests`.Test.Unit {
+        @Test
+        func `A page has the document, the frame, the tabs, the title and the content`() throws {
+            let setting = HTML.Site.Setting(mark: .init("census", to: "/"), labels: `Site Tests`.labels)
+            let page = try String(
+                HTML.Site.Page(setting, title: "Status", language: try IETF.BCP.`47`.Tag("en"), current: "/status", tabs: [.init("Status", to: "/status")]) {
+                    HTML.p { "Body" }
+                }
+            )
+            #expect(page.contains("<title>Status · census</title>"))
+            #expect(page.contains(#"aria-current="page""#))
+            #expect(page.contains("<h1>Status</h1><p>Body</p>"))
+        }
+
         @Test
         func `A frame draws the sidebar, the navigation bar, the content in its column and the footer`() throws {
             let page = try String(HTML.Site.Frame.View(`Site Tests`.frame, current: "/licence") { HTML.p { "Content" } })

@@ -149,6 +149,7 @@ let package = Package(
                 .product(name: "Theme", package: "theme", condition: .when(traits: ["Site"])),
                 .product(name: "Cardinal", package: "cardinal", condition: .when(traits: ["Site"])),
                 .product(name: "Highlighting", package: "highlighting", condition: .when(traits: ["Site"])),
+                .product(name: "IETF BCP 47", package: "ietf-bcp-47", condition: .when(traits: ["Site"])),
             ]
         ),
         .target(
