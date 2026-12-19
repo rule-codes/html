@@ -70,7 +70,7 @@
             selector += "." + name
             if let pseudo = rule.pseudo { selector += String(pseudo) }
             var text = selector + "{" + rule.declaration + "}"
-            if let atRule = rule.atRule { text = String(atRule) + "{" + text + "}" }
+            if let enclosing = rule.enclosing { text = String(enclosing) + "{" + text + "}" }
             batch.style(text)
             return name
         }
