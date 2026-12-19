@@ -49,10 +49,6 @@ let package = Package(
             description: "HTML Page: what a page says about itself, and its addresses resolved with the WHATWG URL parser"
         ),
         .trait(
-            name: "Translating",
-            description: "Include TranslatedString integration for internationalization support"
-        ),
-        .trait(
             name: "Markdown",
             description: "The Markdown view, which renders Markdown as HTML"
         ),
@@ -82,11 +78,6 @@ let package = Package(
             url: "https://github.com/rule-codes/byte",
             branch: "main"
         ),
-        .package(
-            url: "https://github.com/rule-codes/translating",
-            branch: "main",
-            traits: [.trait(name: "Dependencies", condition: .when(traits: ["Translating"]))]
-        ),
         .package(url: "https://github.com/rule-codes/binary", branch: "main", traits: ["Serializer"]),
         .package(url: "https://github.com/rule-codes/renderer", branch: "main", traits: ["Byte"]),
         .package(url: "https://github.com/rule-codes/observer", branch: "main", traits: ["SwiftSyntax"]),
@@ -108,7 +99,8 @@ let package = Package(
             url: "https://github.com/rule-codes/open-graph",
             branch: "main"
         ),
-        .package(url: "https://github.com/rule-codes/ietf-rfc-5646", branch: "main"),
+        .package(url: "https://github.com/rule-codes/ietf-bcp-47", branch: "main"),
+        .package(url: "https://github.com/rule-codes/unicode-cldr", branch: "main"),
         .package(url: "https://github.com/rule-codes/theme", branch: "main"),
         .package(url: "https://github.com/rule-codes/domain", branch: "main"),
         .package(url: "https://github.com/rule-codes/highlighting", branch: "main"),
@@ -121,12 +113,7 @@ let package = Package(
                 .product(name: "Markdown HTML Render", package: "markdown-html-render"),
                 .product(name: "ECMA 262", package: "ecma-262"),
                 .product(name: "WHATWG HTML", package: "whatwg-html"),
-                .product(name: "IETF RFC 5646", package: "ietf-rfc-5646"),
-                .product(name: "Translating", package: "translating"),
-                .product(name: "Translating Dependencies", package: "translating"),
-            ],
-            swiftSettings: [
-                .define("TRANSLATING", .when(traits: ["Translating"]))
+                .product(name: "IETF BCP 47", package: "ietf-bcp-47"),
             ]
         ),
         .target(
@@ -141,8 +128,9 @@ let package = Package(
                 .product(name: "Color W3C CSS", package: "color"),
                 .product(name: "WHATWG HTML", package: "whatwg-html"),
                 .product(name: "Theme", package: "theme"),
-                .product(name: "IETF RFC 5646", package: "ietf-rfc-5646"),
+                .product(name: "IETF BCP 47", package: "ietf-bcp-47"),
                 .product(name: "Domain", package: "domain"),
+                .product(name: "Unicode CLDR", package: "unicode-cldr"),
                 .product(name: "Cardinal", package: "cardinal"),
                 .product(name: "Highlighting", package: "highlighting"),
             ]
@@ -153,14 +141,14 @@ let package = Package(
                 .target(name: "HTML"),
                 .target(name: "HTML CSS"),
                 .target(name: "HTML SVG"),
-                .product(name: "CSS", package: "css"),
-                .product(name: "W3C CSS", package: "w3c-css"),
-                .product(name: "SVG", package: "svg"),
-                .product(name: "W3C SVG", package: "w3c-svg"),
-                .product(name: "WHATWG HTML", package: "whatwg-html"),
-                .product(name: "Theme", package: "theme"),
-                .product(name: "Cardinal", package: "cardinal"),
-                .product(name: "Highlighting", package: "highlighting"),
+                .product(name: "CSS", package: "css", condition: .when(traits: ["Site"])),
+                .product(name: "W3C CSS", package: "w3c-css", condition: .when(traits: ["Site"])),
+                .product(name: "SVG", package: "svg", condition: .when(traits: ["Site"])),
+                .product(name: "W3C SVG", package: "w3c-svg", condition: .when(traits: ["Site"])),
+                .product(name: "WHATWG HTML", package: "whatwg-html", condition: .when(traits: ["Site"])),
+                .product(name: "Theme", package: "theme", condition: .when(traits: ["Site"])),
+                .product(name: "Cardinal", package: "cardinal", condition: .when(traits: ["Site"])),
+                .product(name: "Highlighting", package: "highlighting", condition: .when(traits: ["Site"])),
             ]
         ),
         .target(
@@ -182,27 +170,27 @@ let package = Package(
             name: "HTML Robots",
             dependencies: [
                 .target(name: "HTML"),
-                .product(name: "HTML Render", package: "html-render"),
-                .product(name: "WHATWG HTML", package: "whatwg-html"),
-                .product(name: "Google Robots Meta Tag", package: "google-robots-meta-tag"),
+                .product(name: "HTML Render", package: "html-render", condition: .when(traits: ["GoogleRobotsMetaTag"])),
+                .product(name: "WHATWG HTML", package: "whatwg-html", condition: .when(traits: ["GoogleRobotsMetaTag"])),
+                .product(name: "Google Robots Meta Tag", package: "google-robots-meta-tag", condition: .when(traits: ["GoogleRobotsMetaTag"])),
             ]
         ),
         .target(
             name: "HTML Open Graph",
             dependencies: [
                 .target(name: "HTML"),
-                .product(name: "HTML Render", package: "html-render"),
-                .product(name: "WHATWG HTML", package: "whatwg-html"),
-                .product(name: "Open Graph", package: "open-graph"),
+                .product(name: "HTML Render", package: "html-render", condition: .when(traits: ["OpenGraph"])),
+                .product(name: "WHATWG HTML", package: "whatwg-html", condition: .when(traits: ["OpenGraph"])),
+                .product(name: "Open Graph", package: "open-graph", condition: .when(traits: ["OpenGraph"])),
             ]
         ),
         .target(
             name: "HTML Page",
             dependencies: [
-                .product(name: "WHATWG HTML", package: "whatwg-html"),
-                .product(name: "WHATWG HTML Tokenizer", package: "whatwg-html"),
-                .product(name: "WHATWG URL", package: "whatwg-url"),
-                .product(name: "Ordinal", package: "ordinal"),
+                .product(name: "WHATWG HTML", package: "whatwg-html", condition: .when(traits: ["WhatwgUrl"])),
+                .product(name: "WHATWG HTML Tokenizer", package: "whatwg-html", condition: .when(traits: ["WhatwgUrl"])),
+                .product(name: "WHATWG URL", package: "whatwg-url", condition: .when(traits: ["WhatwgUrl"])),
+                .product(name: "Ordinal", package: "ordinal", condition: .when(traits: ["WhatwgUrl"])),
             ]
         ),
         .target(
@@ -267,7 +255,7 @@ let package = Package(
                 .product(name: "Domain", package: "domain"),
                 .product(name: "Theme", package: "theme"),
                 .product(name: "WHATWG HTML Tokenizer", package: "whatwg-html"),
-                .product(name: "IETF RFC 5646", package: "ietf-rfc-5646"),
+                .product(name: "IETF BCP 47", package: "ietf-bcp-47"),
                 .product(name: "IETF RFC 4648", package: "ietf-rfc-4648"),
             ],
             path: "Tests/HTML Tests"

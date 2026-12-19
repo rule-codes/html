@@ -1,7 +1,7 @@
 #if CSS
     import HTML
     import HTML_CSS
-    import IETF_RFC_5646
+    import IETF_BCP_47
     import Testing
     import Theme
     import Domain
@@ -100,12 +100,12 @@
                 manifest: "/manifest.json"
             )
             let page = try String(
-                HTML.Site.Document(site, title: "Page", description: "About", language: try IETF.RFC.`5646`.Tag("en"), indexing: .noindex) {
+                HTML.Site.Document(site, title: "Page", description: "About", language: try IETF.BCP.`47`.Tag("en"), indexing: .noindex) {
                     HTML.Text("Hello")
                 }
             )
             let order = [
-                #"<html lang="en">"#, #"charset="utf-8""#, #"name="viewport""#, #"content="noindex""#, "<title>Page</title>",
+                #"<html lang="en" dir="ltr">"#, #"charset="utf-8""#, #"name="viewport""#, #"content="noindex""#, "<title>Page</title>",
                 #"name="description""#, "/icon.svg", "/touch.png", "/manifest.json", #"name="color-scheme""#,
                 "localStorage", "/style.css", "Hello",
             ]
@@ -129,10 +129,17 @@
         @Test
         func `An indexed page with an inline style has no noindex and holds its style`() throws {
             let site = HTML.Site(theme: HTML.Theme(palette: `Theme Tests`.palette), style: .inline("body{margin:0}"))
-            let page = try String(HTML.Site.Document(site, title: "T", language: try IETF.RFC.`5646`.Tag("nl")) { HTML.Text("x") })
+            let page = try String(HTML.Site.Document(site, title: "T", language: try IETF.BCP.`47`.Tag("nl")) { HTML.Text("x") })
             #expect(!page.contains("noindex"))
             #expect(page.contains("<style>body{margin:0}</style>"))
             #expect(!page.contains("localStorage"))
+        }
+
+        @Test
+        func `A right-to-left language writes dir rtl`() throws {
+            let site = HTML.Site(theme: HTML.Theme(palette: `Theme Tests`.palette), style: .inline("body{margin:0}"))
+            let page = try String(HTML.Site.Document(site, title: "T", language: try IETF.BCP.`47`.Tag("ar")) { HTML.Text("x") })
+            #expect(page.contains(#"<html lang="ar" dir="rtl">"#))
         }
     }
     #if canImport(JavaScriptCore)

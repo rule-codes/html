@@ -1,7 +1,7 @@
 #if CSS
     import HTML
     import HTML_CSS
-    import IETF_RFC_5646
+    import IETF_BCP_47
     import Testing
 
     enum `Site Parts Tests` {}
@@ -58,8 +58,8 @@
         func `The row of languages marks the one the reader is on`() throws {
             let row = try String(
                 HTML.Site.Languages(
-                    [.init("English", to: "/en", in: try IETF.RFC.`5646`.Tag("en")), .init("Nederlands", to: "/nl", in: try IETF.RFC.`5646`.Tag("nl"))],
-                    current: try IETF.RFC.`5646`.Tag("nl")
+                    [.init("English", to: "/en", in: try IETF.BCP.`47`.Tag("en")), .init("Nederlands", to: "/nl", in: try IETF.BCP.`47`.Tag("nl"))],
+                    current: try IETF.BCP.`47`.Tag("nl")
                 )
             )
             #expect(row.hasPrefix(#"<span class="site-languages">"#))

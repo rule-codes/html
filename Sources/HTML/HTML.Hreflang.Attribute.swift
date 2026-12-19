@@ -1,4 +1,4 @@
-public import IETF_RFC_5646
+public import IETF_BCP_47
 import WHATWG_HTML
 
 extension HTML.Hreflang.Attribute {
@@ -6,7 +6,7 @@ extension HTML.Hreflang.Attribute {
 }
 
 extension HTML.Hreflang.Attribute {
-    public init(language: IETF.RFC.`5646`.Tag) {
+    public init(language: IETF.BCP.`47`.Tag) {
         self = .init(value: language.value)
     }
 }

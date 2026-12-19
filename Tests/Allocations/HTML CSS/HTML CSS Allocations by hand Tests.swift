@@ -3,14 +3,14 @@
     import CSS
     import HTML
     import HTML_CSS
-    import IETF_RFC_5646
+    import IETF_BCP_47
     import Testing
     import Theme
 
     extension Allocations {
         static let byHandColor = CSS.Color(light: .hex("ffffff"), dark: .hex("000000"))
         static let byHandSite = HTML.Site(theme: .plain, style: .inline("body{margin:0}"))
-        static let byHandEnglish = IETF.RFC.`5646`.Tag.en
+        static let byHandEnglish = IETF.BCP.`47`.Tag.en
 
         @Test
         func `The midpoint of two colours`() {

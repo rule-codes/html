@@ -1,9 +1,8 @@
 #if (os(macOS) || os(Linux)) && !DEBUG
     import Benchmark
     import HTML
-    import IETF_RFC_5646
+    import IETF_BCP_47
     import Testing
-    import Translating
 
     extension Allocations {
         @Test
@@ -64,7 +63,7 @@
 
         @Test
         func `A hreflang of a language tag`() {
-            let tag = IETF.RFC.`5646`.Tag.nl
+            let tag = IETF.BCP.`47`.Tag.nl
             Self.record("HTML.Hreflang.Attribute.init(language:)", expected: 0) {
                 Benchmark.consume(HTML.Hreflang.Attribute(language: tag))
             }
@@ -77,12 +76,6 @@
             Self.record("String.StringInterpolation.appendInterpolation(html:)", expected: 11) {
                 Benchmark.consume("\(html: view)")
             }
-        }
-
-        @Test
-        func `A text of a translated string`() {
-            let text: Translating.Text = "Hello"
-            Self.record("HTML.Text.init(_:)", expected: 0) { Benchmark.consume(HTML.Text(text)) }
         }
     }
 #endif

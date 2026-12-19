@@ -1,5 +1,5 @@
 import HTML
-import IETF_RFC_5646
+import IETF_BCP_47
 import Testing
 
 enum `Head Elements Tests` {}
@@ -40,8 +40,8 @@ extension `Head Elements Tests`.Test.Unit {
     }
 
     @Test
-    func `Alternate link for an RFC 5646 language tag`() throws {
-        let tag = try IETF.RFC.`5646`.Tag("nl-NL")
+    func `Alternate link for an BCP 47 language tag`() throws {
+        let tag = try IETF.BCP.`47`.Tag("nl-NL")
         let rendered = try String(
             HTML.Link.Element.alternate(
                 hreflang: .init(language: tag),

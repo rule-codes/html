@@ -1,14 +1,15 @@
 #if CSS
     public import CSS
     import HTML
-    public import IETF_RFC_5646
+    public import IETF_BCP_47
+    import Unicode_CLDR
 
     extension HTML.Site {
         public struct Document<Head: HTML.View, Content: HTML.View> {
             public let site: HTML.Site
             public let title: String
             public let description: String?
-            public let language: IETF.RFC.`5646`.Tag
+            public let language: IETF.BCP.`47`.Tag
             public let indexing: Indexing
             public let head: Head
             public let content: Content
@@ -17,7 +18,7 @@
                 _ site: HTML.Site,
                 title: String,
                 description: String? = nil,
-                language: IETF.RFC.`5646`.Tag,
+                language: IETF.BCP.`47`.Tag,
                 indexing: Indexing = .index,
                 @HTML.Builder head: () -> Head,
                 @HTML.Builder content: () -> Content
@@ -40,7 +41,7 @@
             _ site: HTML.Site,
             title: String,
             description: String? = nil,
-            language: IETF.RFC.`5646`.Tag,
+            language: IETF.BCP.`47`.Tag,
             indexing: Indexing = .index,
             @HTML.Builder content: () -> Content
         ) {
@@ -90,6 +91,7 @@
                 }
             }
             .attribute("lang", language.value)
+            .attribute("dir", Unicode.CLDR.direction(in: language) == .rightToLeft ? "rtl" : "ltr")
         }
     }
 #endif

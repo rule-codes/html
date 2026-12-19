@@ -1,15 +1,15 @@
 #if CSS
     import CSS
     public import HTML
-    public import IETF_RFC_5646
+    public import IETF_BCP_47
 
     extension HTML.Site {
         public struct Languages: Sendable, Hashable {
             public var ways: [Way]
-            public var current: IETF.RFC.`5646`.Tag?
+            public var current: IETF.BCP.`47`.Tag?
             public var hook: String?
 
-            public init(_ ways: [Way], current: IETF.RFC.`5646`.Tag? = nil, hook: String? = nil) {
+            public init(_ ways: [Way], current: IETF.BCP.`47`.Tag? = nil, hook: String? = nil) {
                 self.ways = ways
                 self.current = current
                 self.hook = hook
