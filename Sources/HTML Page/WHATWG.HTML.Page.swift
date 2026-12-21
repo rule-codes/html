@@ -87,7 +87,7 @@
                         open = tag[attribute: "href"].map { ($0, plain.count) }
 
                     default:
-                        plain.append(UInt8(ascii: " "))
+                        if Self.separates(tag) { plain.append(UInt8(ascii: " ")) }
                     }
 
                 case .end(let tag):
@@ -97,7 +97,7 @@
                             anchors.append(Anchor(href: .init(anchor.href), text: words))
                         }
                         open = nil
-                    } else {
+                    } else if Self.separates(tag) {
                         plain.append(UInt8(ascii: " "))
                     }
 
@@ -117,6 +117,13 @@
             } else if tag.name == "title", page.title == nil {
                 let value = collapsed(body)
                 page.title = value.isEmpty ? nil : value
+            }
+        }
+
+        static func separates(_ tag: WHATWG.HTML.Token.Tag) -> Bool {
+            switch tag.display {
+            case .block, .lineBreak: true
+            case .inline, .none: false
             }
         }
 

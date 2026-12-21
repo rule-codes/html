@@ -94,6 +94,14 @@
             }
 
             @Test
+            func `the text separates words at blocks and line breaks, never at inline elements or images`() {
+                let page = WHATWG.HTML.Page(
+                    #"<div><span>Ann</span><span>Walks</span></div><p>up<b>hill</b><img src="/a.jpg" alt="Hill at dawn">top</p>one<br>two<ul><li>a</li><li>b</li></ul>"#
+                )
+                #expect(page.text == "AnnWalks uphilltop one two a b")
+            }
+
+            @Test
             func `a string that is not markup has its character references decoded`() {
                 #expect(WHATWG.HTML.Page.decoded("Smith &amp; Jones <Legal>") == "Smith & Jones <Legal>")
                 #expect(WHATWG.HTML.Page.collapsed("  a \n\t b  ") == "a b")

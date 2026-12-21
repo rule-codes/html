@@ -19,6 +19,7 @@ let package = Package(
         .library(name: "HTML Robots", targets: ["HTML Robots"]),
         .library(name: "HTML Open Graph", targets: ["HTML Open Graph"]),
         .library(name: "HTML Page", targets: ["HTML Page"]),
+        .library(name: "HTML Page Fetch", targets: ["HTML Page Fetch"]),
         .library(name: "HTML DOM", targets: ["HTML DOM"]),
         .library(name: "HTML DOM Test Support", targets: ["HTML DOM Test Support"]),
     ],
@@ -47,6 +48,10 @@ let package = Package(
         .trait(
             name: "WhatwgUrl",
             description: "HTML Page: what a page says about itself, and its addresses resolved with the WHATWG URL parser"
+        ),
+        .trait(
+            name: "Fetch",
+            description: "HTML Page Fetch: a page read from its address over an HTTP client, with WhatwgUrl"
         ),
         .trait(
             name: "Markdown",
@@ -105,6 +110,10 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/theme", branch: "main"),
         .package(url: "https://github.com/rule-codes/domain", branch: "main"),
         .package(url: "https://github.com/rule-codes/highlighting", branch: "main"),
+        .package(url: "https://github.com/rule-codes/http", branch: "main"),
+        .package(url: "https://github.com/rule-codes/http-client", branch: "main"),
+        .package(url: "https://github.com/rule-codes/ietf-rfc-3986", branch: "main"),
+        .package(url: "https://github.com/rule-codes/ietf-rfc-9110", branch: "main"),
     ],
     targets: [
         .target(
@@ -197,6 +206,18 @@ let package = Package(
             ]
         ),
         .target(
+            name: "HTML Page Fetch",
+            dependencies: [
+                .target(name: "HTML Page"),
+                .product(name: "WHATWG HTML", package: "whatwg-html", condition: .when(traits: ["Fetch"])),
+                .product(name: "HTTP", package: "http", condition: .when(traits: ["Fetch"])),
+                .product(name: "HTTP Client", package: "http-client", condition: .when(traits: ["Fetch"])),
+                .product(name: "IETF RFC 3986", package: "ietf-rfc-3986", condition: .when(traits: ["Fetch"])),
+                .product(name: "IETF RFC 9110", package: "ietf-rfc-9110", condition: .when(traits: ["Fetch"])),
+                .product(name: "Byte", package: "byte", condition: .when(traits: ["Fetch"])),
+            ]
+        ),
+        .target(
             name: "HTML DOM",
             dependencies: [
                 .product(name: "HTML Render", package: "html-render"),
@@ -238,6 +259,19 @@ let package = Package(
                 .product(name: "WHATWG HTML", package: "whatwg-html"),
                 .product(name: "WHATWG URL", package: "whatwg-url"),
                 .product(name: "Ordinal", package: "ordinal"),
+            ]
+        ),
+        .testTarget(
+            name: "HTML Page Fetch Tests",
+            dependencies: [
+                .target(name: "HTML Page"),
+                .target(name: "HTML Page Fetch"),
+                .product(name: "WHATWG HTML", package: "whatwg-html"),
+                .product(name: "HTTP", package: "http", condition: .when(traits: ["Fetch"])),
+                .product(name: "HTTP Client", package: "http-client", condition: .when(traits: ["Fetch"])),
+                .product(name: "IETF RFC 3986", package: "ietf-rfc-3986", condition: .when(traits: ["Fetch"])),
+                .product(name: "IETF RFC 9110", package: "ietf-rfc-9110", condition: .when(traits: ["Fetch"])),
+                .product(name: "Byte", package: "byte", condition: .when(traits: ["Fetch"])),
             ]
         ),
         .testTarget(
