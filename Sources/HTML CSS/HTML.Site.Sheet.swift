@@ -6,10 +6,6 @@
     }
 
     extension HTML.Site.Sheet {
-        typealias Selector = W3C.CSS.Selector
-        typealias Rule = W3C.CSS.Rule
-        typealias Class = HTML.Site.Class
-        typealias Variable = HTML.Theme.Variable
 
         public static let narrow = 640.0
 
@@ -29,12 +25,12 @@
 
     extension HTML.Site.Sheet {
         public static let base = W3C.CSS.Stylesheet {
-            Rule(Selector.universal) { $0.boxSizing(.borderBox) }
-            Rule(Selector.type("html")) { $0.webkit(W3C.CSS.TextSizeAdjust.percentage(100)) }
-            Rule(Selector.type("body")) {
+            W3C.CSS.Rule(W3C.CSS.Selector.universal) { $0.boxSizing(.borderBox) }
+            W3C.CSS.Rule(W3C.CSS.Selector.type("html")) { $0.webkit(W3C.CSS.TextSizeAdjust.percentage(100)) }
+            W3C.CSS.Rule(W3C.CSS.Selector.type("body")) {
                 $0.margin(.px(0))
-                    .background(.variable(Variable.page))
-                    .color(.variable(Variable.ink))
+                    .background(.variable(HTML.Theme.Variable.page))
+                    .color(.variable(HTML.Theme.Variable.ink))
                     .fontFamily(sans)
                     .fontSize(.px(16))
                     .lineHeight(.multiple(1.5))
@@ -42,21 +38,21 @@
                     .webkitFontSmoothing(.antialiased)
                     .textRendering(.optimizeLegibility)
             }
-            Rule(Selector.type("a")) {
-                $0.color(.variable(Variable.accent)).textUnderlineOffset(.px(2))
+            W3C.CSS.Rule(W3C.CSS.Selector.type("a")) {
+                $0.color(.variable(HTML.Theme.Variable.accent)).textUnderlineOffset(.px(2))
             }
-            Rule(
-                Selector.type("a").pseudo(.focusVisible),
-                Selector.type("button").pseudo(.focusVisible),
-                Selector.type("summary").pseudo(.focusVisible),
-                Selector.type("input").pseudo(.focusVisible),
-                Selector.type("select").pseudo(.focusVisible),
-                Selector.type("textarea").pseudo(.focusVisible)
+            W3C.CSS.Rule(
+                W3C.CSS.Selector.type("a").pseudo(.focusVisible),
+                W3C.CSS.Selector.type("button").pseudo(.focusVisible),
+                W3C.CSS.Selector.type("summary").pseudo(.focusVisible),
+                W3C.CSS.Selector.type("input").pseudo(.focusVisible),
+                W3C.CSS.Selector.type("select").pseudo(.focusVisible),
+                W3C.CSS.Selector.type("textarea").pseudo(.focusVisible)
             ) {
-                $0.outline(.widthStyleColor(.px(2), .solid, .color(.variable(Variable.focus))))
+                $0.outline(.widthStyleColor(.px(2), .solid, .color(.variable(HTML.Theme.Variable.focus))))
                     .outlineOffset(.px(2))
             }
-            Rule(Selector.type("h1")) {
+            W3C.CSS.Rule(W3C.CSS.Selector.type("h1")) {
                 $0.fontSize(.rem(2.25))
                     .lineHeight(.multiple(1.15))
                     .letterSpacing(.em(-0.025))
@@ -64,7 +60,7 @@
                     .textWrap(.balance)
                     .margin(.topHorizontalBottom(.px(0), .px(0), .rem(0.75)))
             }
-            Rule(Selector.type("h2")) {
+            W3C.CSS.Rule(W3C.CSS.Selector.type("h2")) {
                 $0.fontSize(.rem(1.5))
                     .lineHeight(.multiple(1.25))
                     .letterSpacing(.em(-0.025))
@@ -72,17 +68,17 @@
                     .textWrap(.balance)
                     .margin(.topHorizontalBottom(.rem(2.5), .px(0), .rem(0.75)))
             }
-            Rule(Selector.type("h3")) {
+            W3C.CSS.Rule(W3C.CSS.Selector.type("h3")) {
                 $0.fontSize(.rem(1.0625))
                     .fontWeight(.number(600))
                     .margin(.topHorizontalBottom(.rem(1.5), .px(0), .rem(0.25)))
             }
-            Rule(Selector.type("p")) { $0.margin(.topHorizontalBottom(.px(0), .px(0), .rem(1))) }
-            Rule(
-                Selector.type("code"),
-                Selector.type("pre")
+            W3C.CSS.Rule(W3C.CSS.Selector.type("p")) { $0.margin(.topHorizontalBottom(.px(0), .px(0), .rem(1))) }
+            W3C.CSS.Rule(
+                W3C.CSS.Selector.type("code"),
+                W3C.CSS.Selector.type("pre")
             ) { $0.fontFamily(mono) }
-            Rule(Selector.type("label")) {
+            W3C.CSS.Rule(W3C.CSS.Selector.type("label")) {
                 $0.display(.block).margin(.topHorizontalBottom(.px(0), .px(0), .rem(0.75)))
             }
         }
@@ -90,22 +86,22 @@
 
     extension HTML.Site.Sheet {
         public static let parts = W3C.CSS.Stylesheet {
-            Rule(Selector.class(Class.lead)) {
+            W3C.CSS.Rule(W3C.CSS.Selector.class(HTML.Site.Class.lead)) {
                 $0.fontSize(.rem(1.25))
                     .lineHeight(.multiple(1.5))
-                    .color(.variable(Variable.soft))
+                    .color(.variable(HTML.Theme.Variable.soft))
             }
-            Rule(Selector.class(Class.soft)) {
-                $0.color(.variable(Variable.soft)).fontSize(.px(14))
+            W3C.CSS.Rule(W3C.CSS.Selector.class(HTML.Site.Class.soft)) {
+                $0.color(.variable(HTML.Theme.Variable.soft)).fontSize(.px(14))
             }
-            Rule(Selector.class(Class.action)) {
+            W3C.CSS.Rule(W3C.CSS.Selector.class(HTML.Site.Class.action)) {
                 $0.display(.inlineBlock)
                     .font(.global(.inherit))
                     .fontSize(.px(14))
                     .lineHeight(.px(20))
                     .fontWeight(.number(600))
-                    .color(.variable(Variable.onInk))
-                    .background(.variable(Variable.ink))
+                    .color(.variable(HTML.Theme.Variable.onInk))
+                    .background(.variable(HTML.Theme.Variable.ink))
                     .border(.init(width: .px(0)))
                     .borderRadius(.init(radius: .px(999)))
                     .padding(.verticalHorizontal(.px(8), .px(18)))
@@ -113,106 +109,106 @@
                     .textDecoration(.none)
                     .cursor(.pointer)
             }
-            Rule(Selector.class(Class.action).class(Class.quiet)) {
-                $0.color(.variable(Variable.ink))
-                    .background(.variable(Variable.surface))
+            W3C.CSS.Rule(W3C.CSS.Selector.class(HTML.Site.Class.action).class(HTML.Site.Class.quiet)) {
+                $0.color(.variable(HTML.Theme.Variable.ink))
+                    .background(.variable(HTML.Theme.Variable.surface))
                     .fontWeight(.number(500))
             }
-            Rule(Selector.class(Class.action).class(Class.quiet).pseudo(.hover)) {
-                $0.background(.variable(Variable.deep))
+            W3C.CSS.Rule(W3C.CSS.Selector.class(HTML.Site.Class.action).class(HTML.Site.Class.quiet).pseudo(.hover)) {
+                $0.background(.variable(HTML.Theme.Variable.deep))
             }
-            Rule(Selector.class(Class.field)) {
+            W3C.CSS.Rule(W3C.CSS.Selector.class(HTML.Site.Class.field)) {
                 $0.font(.global(.inherit))
                     .lineHeight(.px(20))
-                    .color(.variable(Variable.ink))
-                    .background(.variable(Variable.surface))
+                    .color(.variable(HTML.Theme.Variable.ink))
+                    .background(.variable(HTML.Theme.Variable.surface))
                     .border(.init(width: .px(0)))
                     .borderRadius(.init(radius: .px(999)))
                     .padding(.verticalHorizontal(.px(8), .px(16)))
                     .margin(.sides(.px(0), .rem(0.5), .rem(0.5), .px(0)))
                     .minWidth(.rem(14))
             }
-            Rule(Selector.class(Class.chips)) {
+            W3C.CSS.Rule(W3C.CSS.Selector.class(HTML.Site.Class.chips)) {
                 $0.display(.flex)
                     .flexWrap(.wrap)
                     .gap(.px(8))
                     .margin(.topHorizontalBottom(.px(0), .px(0), .rem(1.5)))
             }
-            Rule(Selector.class(Class.chips).descendant(Selector.type("a"))) {
+            W3C.CSS.Rule(W3C.CSS.Selector.class(HTML.Site.Class.chips).descendant(W3C.CSS.Selector.type("a"))) {
                 $0.padding(.verticalHorizontal(.px(6), .px(14)))
                     .borderRadius(.init(radius: .px(999)))
-                    .background(.variable(Variable.surface))
-                    .color(.variable(Variable.ink))
+                    .background(.variable(HTML.Theme.Variable.surface))
+                    .color(.variable(HTML.Theme.Variable.ink))
                     .fontSize(.px(14))
                     .lineHeight(.px(20))
                     .fontWeight(.number(500))
                     .textDecoration(.none)
             }
-            Rule(Selector.class(Class.chips).descendant(Selector.type("a").pseudo(.hover))) {
-                $0.background(.variable(Variable.deep))
+            W3C.CSS.Rule(W3C.CSS.Selector.class(HTML.Site.Class.chips).descendant(W3C.CSS.Selector.type("a").pseudo(.hover))) {
+                $0.background(.variable(HTML.Theme.Variable.deep))
             }
-            Rule(Selector.class(Class.chips).descendant(Selector.type("a").attribute("aria-current", .equal, "page"))) {
-                $0.background(.variable(Variable.ink)).color(.variable(Variable.onInk))
+            W3C.CSS.Rule(W3C.CSS.Selector.class(HTML.Site.Class.chips).descendant(W3C.CSS.Selector.type("a").attribute("aria-current", .equal, "page"))) {
+                $0.background(.variable(HTML.Theme.Variable.ink)).color(.variable(HTML.Theme.Variable.onInk))
             }
-            Rule(Selector.class(Class.cards)) {
+            W3C.CSS.Rule(W3C.CSS.Selector.class(HTML.Site.Class.cards)) {
                 $0.display(.grid)
                     .gridTemplateColumns(.autoFit([.minMax(.rem(16), .fr(1))]))
                     .gap(.rem(1))
                     .margin(.topHorizontalBottom(.px(0), .px(0), .rem(1)))
             }
-            Rule(Selector.class(Class.card)) {
-                $0.background(.variable(Variable.surface))
+            W3C.CSS.Rule(W3C.CSS.Selector.class(HTML.Site.Class.card)) {
+                $0.background(.variable(HTML.Theme.Variable.surface))
                     .borderRadius(.init(radius: .px(16)))
                     .padding(.rem(1.25))
             }
-            Rule(Selector.class(Class.card).descendant(Selector.type("h3"))) { $0.marginTop(.px(0)) }
-            Rule(
-                Selector.class(Class.card).child(Selector.pseudo(.lastChild)),
-                Selector.class(Class.note).child(Selector.pseudo(.lastChild))
+            W3C.CSS.Rule(W3C.CSS.Selector.class(HTML.Site.Class.card).descendant(W3C.CSS.Selector.type("h3"))) { $0.marginTop(.px(0)) }
+            W3C.CSS.Rule(
+                W3C.CSS.Selector.class(HTML.Site.Class.card).child(W3C.CSS.Selector.pseudo(.lastChild)),
+                W3C.CSS.Selector.class(HTML.Site.Class.note).child(W3C.CSS.Selector.pseudo(.lastChild))
             ) { $0.marginBottom(.px(0)) }
-            Rule(Selector.class(Class.note)) {
-                $0.border(.init(width: .px(1), style: .solid, color: .variable(Variable.line)))
+            W3C.CSS.Rule(W3C.CSS.Selector.class(HTML.Site.Class.note)) {
+                $0.border(.init(width: .px(1), style: .solid, color: .variable(HTML.Theme.Variable.line)))
                     .borderRadius(.init(radius: .px(16)))
                     .padding(.verticalHorizontal(.rem(1), .rem(1.25)))
                     .margin(.topHorizontalBottom(.px(0), .px(0), .rem(1)))
             }
-            Rule(Selector.class(Class.table)) {
+            W3C.CSS.Rule(W3C.CSS.Selector.class(HTML.Site.Class.table)) {
                 $0.borderCollapse(.collapse)
                     .width(.percent(100))
                     .margin(.topHorizontalBottom(.px(0), .px(0), .rem(1)))
             }
-            Rule(
-                Selector.class(Class.table).descendant(Selector.type("th")),
-                Selector.class(Class.table).descendant(Selector.type("td"))
+            W3C.CSS.Rule(
+                W3C.CSS.Selector.class(HTML.Site.Class.table).descendant(W3C.CSS.Selector.type("th")),
+                W3C.CSS.Selector.class(HTML.Site.Class.table).descendant(W3C.CSS.Selector.type("td"))
             ) {
                 $0.textAlign(.left)
                     .verticalAlign(.top)
                     .padding(.sides(.rem(0.6), .rem(0.75), .rem(0.6), .px(0)))
-                    .borderBottom(.init(width: .px(1), style: .solid, color: .variable(Variable.line)))
+                    .borderBottom(.init(width: .px(1), style: .solid, color: .variable(HTML.Theme.Variable.line)))
             }
-            Rule(Selector.class(Class.table).descendant(Selector.type("th"))) {
+            W3C.CSS.Rule(W3C.CSS.Selector.class(HTML.Site.Class.table).descendant(W3C.CSS.Selector.type("th"))) {
                 $0.fontSize(.px(14))
                     .fontWeight(.number(500))
-                    .color(.variable(Variable.soft))
+                    .color(.variable(HTML.Theme.Variable.soft))
                     .whiteSpace(.nowrap)
                     .overflowWrap(.normal)
             }
-            Rule(
-                Selector.class(Class.table).descendant(Selector.type("th").class(Class.number)),
-                Selector.class(Class.table).descendant(Selector.type("td").class(Class.number))
+            W3C.CSS.Rule(
+                W3C.CSS.Selector.class(HTML.Site.Class.table).descendant(W3C.CSS.Selector.type("th").class(HTML.Site.Class.number)),
+                W3C.CSS.Selector.class(HTML.Site.Class.table).descendant(W3C.CSS.Selector.type("td").class(HTML.Site.Class.number))
             ) {
                 $0.textAlign(.right)
             }
-            Rule(Selector.class(Class.number)) {
+            W3C.CSS.Rule(W3C.CSS.Selector.class(HTML.Site.Class.number)) {
                 $0.whiteSpace(.nowrap).fontVariantNumeric(.options([.tabularNums]))
             }
-            Rule(Selector.class(Class.snippet)) {
+            W3C.CSS.Rule(W3C.CSS.Selector.class(HTML.Site.Class.snippet)) {
                 $0.position(.relative)
                     .clear(.both)
                     .margin(.topHorizontalBottom(.px(0), .px(0), .rem(1)))
             }
-            Rule(Selector.class(Class.code)) {
-                $0.background(.variable(Variable.surface))
+            W3C.CSS.Rule(W3C.CSS.Selector.class(HTML.Site.Class.code)) {
+                $0.background(.variable(HTML.Theme.Variable.surface))
                     .borderRadius(.init(radius: .px(16)))
                     .padding(.sides(.rem(1), .rem(3), .rem(1), .rem(1.25)))
                     .margin(.px(0))
@@ -221,14 +217,14 @@
                     .fontSize(.px(14))
                     .lineHeight(.multiple(1.5))
             }
-            Rule(Selector.class(Class.Syntax.string)) { $0.color(.variable(Variable.Syntax.string)) }
-            Rule(Selector.class(Class.Syntax.number)) { $0.color(.variable(Variable.Syntax.number)) }
-            Rule(Selector.class(Class.Syntax.comment)) { $0.color(.variable(Variable.Syntax.comment)) }
-            Rule(Selector.class(Class.Syntax.declaration)) { $0.color(.variable(Variable.Syntax.declaration)) }
-            Rule(Selector.class(Class.Syntax.type)) { $0.color(.variable(Variable.Syntax.type)) }
-            Rule(Selector.class(Class.Syntax.member)) { $0.color(.variable(Variable.Syntax.member)) }
-            Rule(Selector.class(Class.Syntax.keyword)) { $0.color(.variable(Variable.Syntax.keyword)).fontWeight(.number(600)) }
-            Rule(Selector.class(Class.copy)) {
+            W3C.CSS.Rule(W3C.CSS.Selector.class(HTML.Site.Class.Syntax.string)) { $0.color(.variable(HTML.Theme.Variable.Syntax.string)) }
+            W3C.CSS.Rule(W3C.CSS.Selector.class(HTML.Site.Class.Syntax.number)) { $0.color(.variable(HTML.Theme.Variable.Syntax.number)) }
+            W3C.CSS.Rule(W3C.CSS.Selector.class(HTML.Site.Class.Syntax.comment)) { $0.color(.variable(HTML.Theme.Variable.Syntax.comment)) }
+            W3C.CSS.Rule(W3C.CSS.Selector.class(HTML.Site.Class.Syntax.declaration)) { $0.color(.variable(HTML.Theme.Variable.Syntax.declaration)) }
+            W3C.CSS.Rule(W3C.CSS.Selector.class(HTML.Site.Class.Syntax.type)) { $0.color(.variable(HTML.Theme.Variable.Syntax.type)) }
+            W3C.CSS.Rule(W3C.CSS.Selector.class(HTML.Site.Class.Syntax.member)) { $0.color(.variable(HTML.Theme.Variable.Syntax.member)) }
+            W3C.CSS.Rule(W3C.CSS.Selector.class(HTML.Site.Class.Syntax.keyword)) { $0.color(.variable(HTML.Theme.Variable.Syntax.keyword)).fontWeight(.number(600)) }
+            W3C.CSS.Rule(W3C.CSS.Selector.class(HTML.Site.Class.copy)) {
                 $0.position(.absolute)
                     .top(.px(8))
                     .right(.px(8))
@@ -238,17 +234,17 @@
                     .width(.px(32))
                     .height(.px(32))
                     .padding(.px(0))
-                    .color(.variable(Variable.soft))
+                    .color(.variable(HTML.Theme.Variable.soft))
                     .background(.none)
-                    .border(.init(width: .px(0), style: W3C.CSS.LineStyle.none, color: .variable(Variable.line)))
+                    .border(.init(width: .px(0), style: W3C.CSS.LineStyle.none, color: .variable(HTML.Theme.Variable.line)))
                     .borderRadius(.init(radius: .px(8)))
                     .cursor(.pointer)
             }
-            Rule(Selector.class(Class.copy).pseudo(.hover)) {
-                $0.color(.variable(Variable.ink))
-                    .background(.variable(Variable.deep))
+            W3C.CSS.Rule(W3C.CSS.Selector.class(HTML.Site.Class.copy).pseudo(.hover)) {
+                $0.color(.variable(HTML.Theme.Variable.ink))
+                    .background(.variable(HTML.Theme.Variable.deep))
             }
-            Rule(Selector.class(Class.sheets)) {
+            W3C.CSS.Rule(W3C.CSS.Selector.class(HTML.Site.Class.sheets)) {
                 $0.position(.relative)
                     .display(.block)
                     .width(.px(11))
@@ -258,7 +254,7 @@
                     .border(.init(width: .px(1.5), style: .solid, color: .currentColor))
                     .borderRadius(.init(radius: .px(3)))
             }
-            Rule(Selector.class(Class.sheets).pseudo(Selector.Pseudo.Element.before)) {
+            W3C.CSS.Rule(W3C.CSS.Selector.class(HTML.Site.Class.sheets).pseudo(W3C.CSS.Selector.Pseudo.Element.before)) {
                 $0.content(.text(""))
                     .position(.absolute)
                     .top(.px(-5.5))
@@ -269,7 +265,7 @@
                     .borderLeft(.init(width: .px(1.5), style: .solid, color: .currentColor))
                     .borderTopLeftRadius(.init(radius: .px(3)))
             }
-            Rule(Selector.class(Class.copy).attribute("data-done").descendant(Selector.class(Class.sheets))) {
+            W3C.CSS.Rule(W3C.CSS.Selector.class(HTML.Site.Class.copy).attribute("data-done").descendant(W3C.CSS.Selector.class(HTML.Site.Class.sheets))) {
                 $0.width(.px(6))
                     .height(.px(11))
                     .marginTop(.px(0))
@@ -280,17 +276,18 @@
                     .borderRadius(.init(radius: .px(0)))
                     .transform(.rotate(.deg(45)))
             }
-            Rule(Selector.class(Class.copy).attribute("data-done").descendant(Selector.class(Class.sheets).pseudo(Selector.Pseudo.Element.before))) {
+            W3C.CSS.Rule(W3C.CSS.Selector.class(HTML.Site.Class.copy).attribute("data-done").descendant(W3C.CSS.Selector.class(HTML.Site.Class.sheets).pseudo(W3C.CSS.Selector.Pseudo.Element.before)))
+            {
                 $0.display(.none)
             }
-            Rule(Selector.class(Class.label)) {
+            W3C.CSS.Rule(W3C.CSS.Selector.class(HTML.Site.Class.label)) {
                 $0.position(.absolute)
                     .top(.calc(.sum(.percentage(100), .px(6))))
                     .right(.px(0))
                     .padding(.verticalHorizontal(.px(4), .px(8)))
                     .borderRadius(.init(radius: .px(6)))
-                    .background(.variable(Variable.ink))
-                    .color(.variable(Variable.page))
+                    .background(.variable(HTML.Theme.Variable.ink))
+                    .color(.variable(HTML.Theme.Variable.page))
                     .fontFamily(sans)
                     .fontSize(.px(12))
                     .lineHeight(.px(16))
@@ -300,63 +297,63 @@
                     .pointerEvents(.none)
                     .zIndex(.integer(2))
             }
-            Rule(
-                Selector.class(Class.copy).pseudo(.hover).descendant(Selector.class(Class.label)),
-                Selector.class(Class.copy).pseudo(.focusVisible).descendant(Selector.class(Class.label)),
-                Selector.class(Class.copy).attribute("data-done").descendant(Selector.class(Class.label))
+            W3C.CSS.Rule(
+                W3C.CSS.Selector.class(HTML.Site.Class.copy).pseudo(.hover).descendant(W3C.CSS.Selector.class(HTML.Site.Class.label)),
+                W3C.CSS.Selector.class(HTML.Site.Class.copy).pseudo(.focusVisible).descendant(W3C.CSS.Selector.class(HTML.Site.Class.label)),
+                W3C.CSS.Selector.class(HTML.Site.Class.copy).attribute("data-done").descendant(W3C.CSS.Selector.class(HTML.Site.Class.label))
             ) {
                 $0.opacity(1)
             }
-            Rule(Selector.class(Class.day)) { $0.display(.grid).gap(.px(12)).margin(.topHorizontalBottom(.px(4), .px(0), .px(20))) }
-            Rule(Selector.class(Class.day).child(Selector.universal)) { $0.minWidth(.px(0)) }
-            Rule(Selector.class(Class.dayname)) {
+            W3C.CSS.Rule(W3C.CSS.Selector.class(HTML.Site.Class.day)) { $0.display(.grid).gap(.px(12)).margin(.topHorizontalBottom(.px(4), .px(0), .px(20))) }
+            W3C.CSS.Rule(W3C.CSS.Selector.class(HTML.Site.Class.day).child(W3C.CSS.Selector.universal)) { $0.minWidth(.px(0)) }
+            W3C.CSS.Rule(W3C.CSS.Selector.class(HTML.Site.Class.dayname)) {
                 $0.margin(.topHorizontalBottom(.px(8), .px(0), .px(0)))
                     .fontSize(.px(14))
                     .fontWeight(.number(600))
                     .letterSpacing(.em(0.02))
                     .textTransform(.uppercase)
-                    .color(.variable(Variable.soft))
+                    .color(.variable(HTML.Theme.Variable.soft))
             }
-            Rule(Selector.class(Class.badge).descendant(Selector.type("a")), Selector.class(Class.badge).child(Selector.type("span"))) {
+            W3C.CSS.Rule(W3C.CSS.Selector.class(HTML.Site.Class.badge).descendant(W3C.CSS.Selector.type("a")), W3C.CSS.Selector.class(HTML.Site.Class.badge).child(W3C.CSS.Selector.type("span"))) {
                 $0.display(.inlineFlex)
                     .borderRadius(.init(radius: .px(999)))
                     .padding(.verticalHorizontal(.px(3), .px(10)))
-                    .background(.variable(Variable.deep))
-                    .color(.variable(Variable.ink))
+                    .background(.variable(HTML.Theme.Variable.deep))
+                    .color(.variable(HTML.Theme.Variable.ink))
                     .textDecoration(.none)
                     .fontSize(.px(13))
             }
-            Rule(Selector.class(Class.badge).descendant(Selector.type("a")).pseudo(.hover)) { $0.background(.variable(Variable.line)) }
-            Rule(
-                Selector.class(Class.badge).descendant(Selector.type("a")).child(Selector.type("span")),
-                Selector.class(Class.badge).child(Selector.type("span")).child(Selector.type("span"))
+            W3C.CSS.Rule(W3C.CSS.Selector.class(HTML.Site.Class.badge).descendant(W3C.CSS.Selector.type("a")).pseudo(.hover)) { $0.background(.variable(HTML.Theme.Variable.line)) }
+            W3C.CSS.Rule(
+                W3C.CSS.Selector.class(HTML.Site.Class.badge).descendant(W3C.CSS.Selector.type("a")).child(W3C.CSS.Selector.type("span")),
+                W3C.CSS.Selector.class(HTML.Site.Class.badge).child(W3C.CSS.Selector.type("span")).child(W3C.CSS.Selector.type("span"))
             ) { $0.display(.inlineFlex).gap(.px(6)).alignItems(.center) }
-            Rule(Selector.class(Class.dot)) {
-                $0.width(.px(8)).height(.px(8)).borderRadius(.init(radius: .percent(50))).background(.variable(Variable.faint)).flex(.none)
+            W3C.CSS.Rule(W3C.CSS.Selector.class(HTML.Site.Class.dot)) {
+                $0.width(.px(8)).height(.px(8)).borderRadius(.init(radius: .percent(50))).background(.variable(HTML.Theme.Variable.faint)).flex(.none)
             }
-            Rule(Selector.class(Class.state)) { $0.color(.variable(Variable.soft)) }
-            Rule(Selector.class(Class.Badge.waiting).descendant(Selector.class(Class.dot))) { $0.background(.variable(Variable.warn)) }
-            Rule(
-                Selector.class(Class.Badge.approved).descendant(Selector.class(Class.dot)),
-                Selector.class(Class.Badge.posted).descendant(Selector.class(Class.dot)),
-                Selector.class(Class.Badge.held).descendant(Selector.class(Class.dot))
-            ) { $0.background(.variable(Variable.ok)) }
-            Rule(
-                Selector.class(Class.Badge.failed).descendant(Selector.class(Class.dot)),
-                Selector.class(Class.Badge.late).descendant(Selector.class(Class.dot))
-            ) { $0.background(.variable(Variable.danger)) }
-            Rule(Selector.class(Class.Badge.task).descendant(Selector.class(Class.dot))) { $0.background(.variable(Variable.accent)) }
-            Rule(
-                Selector.class(Class.Badge.failed).descendant(Selector.class(Class.state)),
-                Selector.class(Class.Badge.late).descendant(Selector.class(Class.state))
-            ) { $0.color(.variable(Variable.danger)) }
-            Rule(Selector.class(Class.approval)) { $0.display(.flex).flexWrap(.wrap).gap(.double(.px(8), .px(14))).alignItems(.center) }
-            Rule(Selector.class(Class.approval).descendant(Selector.type("form"))) { $0.margin(.px(0)) }
-            Rule(Selector.class(Class.deadline)) { $0.fontSize(.px(14)).color(.variable(Variable.warn)).fontWeight(.number(500)) }
-            Rule(Selector.class(Class.ready)) { $0.fontSize(.px(14)).color(.variable(Variable.ok)) }
-            Rule.media(W3C.CSS.Media.maxWidth(.px(narrow))) {
-                Rule(Selector.class(Class.table)) { $0.display(.block).overflowX(.auto) }
-                Rule(Selector.class(Class.table).descendant(Selector.type("td"))) { $0.overflowWrap(.normal) }
+            W3C.CSS.Rule(W3C.CSS.Selector.class(HTML.Site.Class.state)) { $0.color(.variable(HTML.Theme.Variable.soft)) }
+            W3C.CSS.Rule(W3C.CSS.Selector.class(HTML.Site.Class.Badge.waiting).descendant(W3C.CSS.Selector.class(HTML.Site.Class.dot))) { $0.background(.variable(HTML.Theme.Variable.warn)) }
+            W3C.CSS.Rule(
+                W3C.CSS.Selector.class(HTML.Site.Class.Badge.approved).descendant(W3C.CSS.Selector.class(HTML.Site.Class.dot)),
+                W3C.CSS.Selector.class(HTML.Site.Class.Badge.posted).descendant(W3C.CSS.Selector.class(HTML.Site.Class.dot)),
+                W3C.CSS.Selector.class(HTML.Site.Class.Badge.held).descendant(W3C.CSS.Selector.class(HTML.Site.Class.dot))
+            ) { $0.background(.variable(HTML.Theme.Variable.ok)) }
+            W3C.CSS.Rule(
+                W3C.CSS.Selector.class(HTML.Site.Class.Badge.failed).descendant(W3C.CSS.Selector.class(HTML.Site.Class.dot)),
+                W3C.CSS.Selector.class(HTML.Site.Class.Badge.late).descendant(W3C.CSS.Selector.class(HTML.Site.Class.dot))
+            ) { $0.background(.variable(HTML.Theme.Variable.danger)) }
+            W3C.CSS.Rule(W3C.CSS.Selector.class(HTML.Site.Class.Badge.task).descendant(W3C.CSS.Selector.class(HTML.Site.Class.dot))) { $0.background(.variable(HTML.Theme.Variable.accent)) }
+            W3C.CSS.Rule(
+                W3C.CSS.Selector.class(HTML.Site.Class.Badge.failed).descendant(W3C.CSS.Selector.class(HTML.Site.Class.state)),
+                W3C.CSS.Selector.class(HTML.Site.Class.Badge.late).descendant(W3C.CSS.Selector.class(HTML.Site.Class.state))
+            ) { $0.color(.variable(HTML.Theme.Variable.danger)) }
+            W3C.CSS.Rule(W3C.CSS.Selector.class(HTML.Site.Class.approval)) { $0.display(.flex).flexWrap(.wrap).gap(.double(.px(8), .px(14))).alignItems(.center) }
+            W3C.CSS.Rule(W3C.CSS.Selector.class(HTML.Site.Class.approval).descendant(W3C.CSS.Selector.type("form"))) { $0.margin(.px(0)) }
+            W3C.CSS.Rule(W3C.CSS.Selector.class(HTML.Site.Class.deadline)) { $0.fontSize(.px(14)).color(.variable(HTML.Theme.Variable.warn)).fontWeight(.number(500)) }
+            W3C.CSS.Rule(W3C.CSS.Selector.class(HTML.Site.Class.ready)) { $0.fontSize(.px(14)).color(.variable(HTML.Theme.Variable.ok)) }
+            W3C.CSS.Rule.media(W3C.CSS.Media.maxWidth(.px(narrow))) {
+                W3C.CSS.Rule(W3C.CSS.Selector.class(HTML.Site.Class.table)) { $0.display(.block).overflowX(.auto) }
+                W3C.CSS.Rule(W3C.CSS.Selector.class(HTML.Site.Class.table).descendant(W3C.CSS.Selector.type("td"))) { $0.overflowWrap(.normal) }
             }
         }
     }
@@ -382,7 +379,7 @@
 
     extension HTML.Site.Sheet {
         public static let forms = W3C.CSS.Stylesheet {
-            Rule(Selector.class(Class.unseen)) {
+            W3C.CSS.Rule(W3C.CSS.Selector.class(HTML.Site.Class.unseen)) {
                 $0.position(.absolute)
                     .width(.px(1))
                     .height(.px(1))
@@ -390,35 +387,35 @@
                     .clipPath(.inset(all: .percentage(50)))
                     .whiteSpace(.nowrap)
             }
-            Rule(Selector.class(Class.input)) { $0.margin(.verticalHorizontal(.rem(0.75), .px(0))) }
-            Rule(Selector.class(Class.input).child(Selector.type("label"))) {
+            W3C.CSS.Rule(W3C.CSS.Selector.class(HTML.Site.Class.input)) { $0.margin(.verticalHorizontal(.rem(0.75), .px(0))) }
+            W3C.CSS.Rule(W3C.CSS.Selector.class(HTML.Site.Class.input).child(W3C.CSS.Selector.type("label"))) {
                 $0.display(.block).fontWeight(.number(600))
             }
-            Rule(Selector.class(Class.hint)) {
-                $0.color(.variable(Variable.soft)).fontSize(.px(Size.small)).margin(.topHorizontalBottom(.rem(0.1), .px(0), .px(0)))
+            W3C.CSS.Rule(W3C.CSS.Selector.class(HTML.Site.Class.hint)) {
+                $0.color(.variable(HTML.Theme.Variable.soft)).fontSize(.px(Size.small)).margin(.topHorizontalBottom(.rem(0.1), .px(0), .px(0)))
             }
-            Rule(Selector.class(Class.error)) {
-                $0.color(.variable(Variable.danger))
+            W3C.CSS.Rule(W3C.CSS.Selector.class(HTML.Site.Class.error)) {
+                $0.color(.variable(HTML.Theme.Variable.danger))
                     .fontWeight(.number(600))
                     .fontSize(.px(15))
                     .margin(.topHorizontalBottom(.rem(0.25), .px(0), .px(0)))
             }
-            Rule(Selector.class(Class.entry)) {
+            W3C.CSS.Rule(W3C.CSS.Selector.class(HTML.Site.Class.entry)) {
                 $0.display(.block)
                     .width(.percent(100))
                     .minHeight(.rem(2.75))
                     .marginTop(.rem(0.4))
                     .font(.global(.inherit))
                     .padding(.verticalHorizontal(.rem(0.55), .rem(0.85)))
-                    .border(.init(width: .px(1), style: .solid, color: .variable(Variable.soft)))
+                    .border(.init(width: .px(1), style: .solid, color: .variable(HTML.Theme.Variable.soft)))
                     .borderRadius(.init(radius: .px(Corner.control)))
-                    .background(.variable(Variable.page))
-                    .color(.variable(Variable.ink))
+                    .background(.variable(HTML.Theme.Variable.page))
+                    .color(.variable(HTML.Theme.Variable.ink))
             }
-            Rule(Selector.class(Class.wrong).descendant(Selector.class(Class.entry))) {
-                $0.border(.init(width: .px(2), style: .solid, color: .variable(Variable.danger)))
+            W3C.CSS.Rule(W3C.CSS.Selector.class(HTML.Site.Class.wrong).descendant(W3C.CSS.Selector.class(HTML.Site.Class.entry))) {
+                $0.border(.init(width: .px(2), style: .solid, color: .variable(HTML.Theme.Variable.danger)))
             }
-            Rule(Selector.class(Class.digits)) {
+            W3C.CSS.Rule(W3C.CSS.Selector.class(HTML.Site.Class.digits)) {
                 $0.maxWidth(.rem(11))
                     .fontFamily(mono)
                     .fontSize(.rem(1.25))
@@ -426,61 +423,61 @@
                     .letterSpacing(.em(0.2))
                     .fontVariantNumeric(.options([.tabularNums]))
             }
-            Rule(Selector.class(Class.typed)) { $0.fontFamily(mono) }
-            Rule(Selector.class(Class.notice)) {
-                $0.border(.init(width: .px(1), style: .solid, color: .variable(Variable.danger)))
+            W3C.CSS.Rule(W3C.CSS.Selector.class(HTML.Site.Class.typed)) { $0.fontFamily(mono) }
+            W3C.CSS.Rule(W3C.CSS.Selector.class(HTML.Site.Class.notice)) {
+                $0.border(.init(width: .px(1), style: .solid, color: .variable(HTML.Theme.Variable.danger)))
                     .borderLeftWidth(.px(4))
-                    .color(.variable(Variable.danger))
+                    .color(.variable(HTML.Theme.Variable.danger))
                     .borderRadius(.init(radius: .px(10)))
                     .padding(.verticalHorizontal(.rem(0.6), .rem(0.8)))
                     .margin(.verticalHorizontal(.rem(1), .px(0)))
             }
-            Rule(Selector.class(Class.notice).class(Class.done)) {
-                $0.borderColor(.variable(Variable.ok)).color(.variable(Variable.ink))
+            W3C.CSS.Rule(W3C.CSS.Selector.class(HTML.Site.Class.notice).class(HTML.Site.Class.done)) {
+                $0.borderColor(.variable(HTML.Theme.Variable.ok)).color(.variable(HTML.Theme.Variable.ink))
             }
-            Rule(Selector.class(Class.notice).pseudo(.empty)) { $0.display(.none) }
-            Rule(Selector.class(Class.languages)) {
+            W3C.CSS.Rule(W3C.CSS.Selector.class(HTML.Site.Class.notice).pseudo(.empty)) { $0.display(.none) }
+            W3C.CSS.Rule(W3C.CSS.Selector.class(HTML.Site.Class.languages)) {
                 $0.display(.inlineFlex).flexWrap(.wrap).gap(.px(4)).fontSize(.px(Size.small))
             }
-            Rule(Selector.class(Class.languages).descendant(Selector.type("a"))) {
+            W3C.CSS.Rule(W3C.CSS.Selector.class(HTML.Site.Class.languages).descendant(W3C.CSS.Selector.type("a"))) {
                 $0.padding(.verticalHorizontal(.px(4), .px(10)))
                     .borderRadius(.init(radius: .px(Corner.pill)))
-                    .color(.variable(Variable.soft))
+                    .color(.variable(HTML.Theme.Variable.soft))
                     .fontWeight(.number(600))
                     .textDecoration(.none)
             }
-            Rule(Selector.class(Class.languages).descendant(Selector.type("a").attribute("aria-current"))) {
-                $0.background(.variable(Variable.ink)).color(.variable(Variable.onInk))
+            W3C.CSS.Rule(W3C.CSS.Selector.class(HTML.Site.Class.languages).descendant(W3C.CSS.Selector.type("a").attribute("aria-current"))) {
+                $0.background(.variable(HTML.Theme.Variable.ink)).color(.variable(HTML.Theme.Variable.onInk))
             }
-            Rule(Selector.class(Class.kicker)) {
-                $0.color(.variable(Variable.soft))
+            W3C.CSS.Rule(W3C.CSS.Selector.class(HTML.Site.Class.kicker)) {
+                $0.color(.variable(HTML.Theme.Variable.soft))
                     .fontSize(.px(Size.small))
                     .fontWeight(.number(600))
                     .margin(.topHorizontalBottom(.px(0), .px(0), .rem(0.5)))
             }
-            Rule(Selector.class(Class.version)) {
+            W3C.CSS.Rule(W3C.CSS.Selector.class(HTML.Site.Class.version)) {
                 $0.display(.flex).flexWrap(.wrap).gap(.double(.px(4), .px(12))).margin(.topHorizontalBottom(.px(0), .px(0), .rem(2)))
             }
-            Rule(Selector.class(Class.legal).descendant(Selector.type("section"))) { $0.margin(.topHorizontalBottom(.px(0), .px(0), .rem(1.5))) }
+            W3C.CSS.Rule(W3C.CSS.Selector.class(HTML.Site.Class.legal).descendant(W3C.CSS.Selector.type("section"))) { $0.margin(.topHorizontalBottom(.px(0), .px(0), .rem(1.5))) }
         }
 
         public static let listing = W3C.CSS.Stylesheet {
-            Rule(Selector.class(Class.listing)) {
+            W3C.CSS.Rule(W3C.CSS.Selector.class(HTML.Site.Class.listing)) {
                 $0.listStyle(.none)
                     .margin(.topHorizontalBottom(.px(0), .px(0), .rem(1)))
                     .padding(.px(0))
-                    .background(.variable(Variable.surface))
+                    .background(.variable(HTML.Theme.Variable.surface))
                     .borderRadius(.init(radius: .px(Corner.card)))
                     .overflow(.hidden)
             }
-            Rule(Selector.class(Class.item)) {
+            W3C.CSS.Rule(W3C.CSS.Selector.class(HTML.Site.Class.item)) {
                 $0.scrollMarginTop(.px(96)).padding(.verticalHorizontal(.px(12), .px(16)))
             }
-            Rule(Selector.class(Class.item).pseudo(.has([.child(Selector.type("details"))]))) { $0.padding(.px(0)) }
-            Rule(Selector.class(Class.item).next(Selector.class(Class.item))) {
-                $0.boxShadow(.shadow(.init(offsetX: .px(0), offsetY: .px(1), blurRadius: .px(0), color: .variable(Variable.line), isInset: true)))
+            W3C.CSS.Rule(W3C.CSS.Selector.class(HTML.Site.Class.item).pseudo(.has([.child(W3C.CSS.Selector.type("details"))]))) { $0.padding(.px(0)) }
+            W3C.CSS.Rule(W3C.CSS.Selector.class(HTML.Site.Class.item).next(W3C.CSS.Selector.class(HTML.Site.Class.item))) {
+                $0.boxShadow(.shadow(.init(offsetX: .px(0), offsetY: .px(1), blurRadius: .px(0), color: .variable(HTML.Theme.Variable.line), isInset: true)))
             }
-            Rule(Selector.class(Class.item).child(Selector.type("details")).child(Selector.type("summary"))) {
+            W3C.CSS.Rule(W3C.CSS.Selector.class(HTML.Site.Class.item).child(W3C.CSS.Selector.type("details")).child(W3C.CSS.Selector.type("summary"))) {
                 $0.display(.grid)
                     .gridTemplateColumns(.tracks([.minMax(.px(0), .fr(1)), .auto]))
                     .gap(.px(12))
@@ -489,40 +486,42 @@
                     .cursor(.pointer)
                     .listStyle(.none)
             }
-            Rule(Selector.class(Class.item).child(Selector.type("details")).child(Selector.type("summary").pseudo(Selector.Pseudo.Element.webkitDetailsMarker))) {
+            W3C.CSS.Rule(
+                W3C.CSS.Selector.class(HTML.Site.Class.item).child(W3C.CSS.Selector.type("details")).child(W3C.CSS.Selector.type("summary").pseudo(W3C.CSS.Selector.Pseudo.Element.webkitDetailsMarker))
+            ) {
                 $0.display(.none)
             }
-            Rule(
-                Selector.class(Class.item).child(Selector.type("details")).child(Selector.type("summary").pseudo(.hover)),
-                Selector.class(Class.item).child(Selector.type("details").attribute("open")).child(Selector.type("summary"))
-            ) { $0.background(.variable(Variable.deep)) }
-            Rule(Selector.class(Class.headline)) { $0.display(.grid).gap(.px(4)).minWidth(.px(0)) }
-            Rule(Selector.class(Class.heading)) {
+            W3C.CSS.Rule(
+                W3C.CSS.Selector.class(HTML.Site.Class.item).child(W3C.CSS.Selector.type("details")).child(W3C.CSS.Selector.type("summary").pseudo(.hover)),
+                W3C.CSS.Selector.class(HTML.Site.Class.item).child(W3C.CSS.Selector.type("details").attribute("open")).child(W3C.CSS.Selector.type("summary"))
+            ) { $0.background(.variable(HTML.Theme.Variable.deep)) }
+            W3C.CSS.Rule(W3C.CSS.Selector.class(HTML.Site.Class.headline)) { $0.display(.grid).gap(.px(4)).minWidth(.px(0)) }
+            W3C.CSS.Rule(W3C.CSS.Selector.class(HTML.Site.Class.heading)) {
                 $0.fontSize(.px(Size.body)).fontWeight(.number(500)).lineHeight(.multiple(1.4)).overflowWrap(.anywhere)
             }
-            Rule(Selector.class(Class.facts)) {
+            W3C.CSS.Rule(W3C.CSS.Selector.class(HTML.Site.Class.facts)) {
                 $0.display(.flex)
                     .flexWrap(.wrap)
                     .alignItems(.center)
                     .gap(.double(.px(4), .px(8)))
-                    .color(.variable(Variable.soft))
+                    .color(.variable(HTML.Theme.Variable.soft))
                     .fontSize(.px(Size.note))
                     .lineHeight(.multiple(1.4))
             }
-            Rule(Selector.class(Class.more)) { $0.color(.variable(Variable.soft)).fontSize(.px(Size.body)).lineHeight(.multiple(1)) }
-            Rule(Selector.type("details").attribute("open").child(Selector.type("summary")).child(Selector.class(Class.more))) {
+            W3C.CSS.Rule(W3C.CSS.Selector.class(HTML.Site.Class.more)) { $0.color(.variable(HTML.Theme.Variable.soft)).fontSize(.px(Size.body)).lineHeight(.multiple(1)) }
+            W3C.CSS.Rule(W3C.CSS.Selector.type("details").attribute("open").child(W3C.CSS.Selector.type("summary")).child(W3C.CSS.Selector.class(HTML.Site.Class.more))) {
                 $0.transform(.rotate(.deg(180)))
             }
-            Rule(Selector.class(Class.opened)) {
+            W3C.CSS.Rule(W3C.CSS.Selector.class(HTML.Site.Class.opened)) {
                 $0.display(.grid)
                     .gap(.px(12))
                     .padding(.sides(.px(4), .px(16), .px(16), .px(16)))
-                    .background(.variable(Variable.deep))
+                    .background(.variable(HTML.Theme.Variable.deep))
             }
-            Rule(Selector.class(Class.actions)) {
+            W3C.CSS.Rule(W3C.CSS.Selector.class(HTML.Site.Class.actions)) {
                 $0.display(.flex).flexWrap(.wrap).alignItems(.center).gap(.px(8))
             }
-            Rule(Selector.class(Class.count)) {
+            W3C.CSS.Rule(W3C.CSS.Selector.class(HTML.Site.Class.count)) {
                 $0.display(.inlineGrid)
                     .placeItems(.center)
                     .minWidth(.px(18))
@@ -530,8 +529,8 @@
                     .marginLeft(.px(6))
                     .padding(.verticalHorizontal(.px(0), .px(6)))
                     .borderRadius(.init(radius: .px(Corner.pill)))
-                    .background(.variable(Variable.ink))
-                    .color(.variable(Variable.onInk))
+                    .background(.variable(HTML.Theme.Variable.ink))
+                    .color(.variable(HTML.Theme.Variable.onInk))
                     .fontSize(.px(Size.caption))
                     .fontWeight(.number(600))
                     .fontVariantNumeric(.options([.tabularNums]))
