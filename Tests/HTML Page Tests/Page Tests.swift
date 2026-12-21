@@ -42,6 +42,19 @@
             }
 
             @Test
+            func `inline scripts are kept with their types, and a script with a source is not`() {
+                let page = WHATWG.HTML.Page(
+                    """
+                    <script type="application/ld+json">{"a":1}</script>
+                    <script>var x = {"b":2};</script>
+                    <script type="text/javascript" src="/app.js"></script>
+                    """
+                )
+                #expect(page.data == [#"{"a":1}"#])
+                #expect(page.scripts == [Script(type: "application/ld+json", body: #"{"a":1}"#), Script(type: "", body: #"var x = {"b":2};"#)])
+            }
+
+            @Test
             func `the icon is the largest touch icon, else the largest icon, resolved against the page`() {
                 #expect(WHATWG.HTML.Page(Self.full).icon(at: Self.base)?.description == "https://example.com/touch.png")
                 let plain = WHATWG.HTML.Page(#"<link rel="shortcut icon" href="icon.png"><link rel="icon" href="big.png" sizes="64x64 any">"#)

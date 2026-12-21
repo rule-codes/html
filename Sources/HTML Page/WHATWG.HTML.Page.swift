@@ -11,6 +11,7 @@
             public var links: [Link]
             public var anchors: [Anchor]
             public var data: [String]
+            public var scripts: [Script]
             public var text: String
 
             public init(
@@ -19,6 +20,7 @@
                 links: [Link] = [],
                 anchors: [Anchor] = [],
                 data: [String] = [],
+                scripts: [Script] = [],
                 text: String = ""
             ) {
                 self.title = title
@@ -26,6 +28,7 @@
                 self.links = links
                 self.anchors = anchors
                 self.data = data
+                self.scripts = scripts
                 self.text = text
             }
         }
@@ -107,8 +110,10 @@
         }
 
         private static func take(_ tag: WHATWG.HTML.Token.Tag, body: String, into page: inout Self) {
-            if tag.name == "script", tag[attribute: "type"]?.lowercased().contains("ld+json") == true {
-                page.data.append(body)
+            if tag.name == "script" {
+                let type = tag[attribute: "type"]?.lowercased() ?? ""
+                if type.contains("ld+json") { page.data.append(body) }
+                if tag[attribute: "src"] == nil { page.scripts.append(Script(type: type, body: body)) }
             } else if tag.name == "title", page.title == nil {
                 let value = collapsed(body)
                 page.title = value.isEmpty ? nil : value
