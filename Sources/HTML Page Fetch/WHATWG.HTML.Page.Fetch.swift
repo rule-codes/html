@@ -79,7 +79,7 @@
             if type.hasPrefix("text/html") {
                 let page = WHATWG.HTML.Page(text)
                 references += page.links.map(\.href) + page.anchors.map(\.href) + page.sources
-                references += Self.styles(text)
+                references += Self.styles(Self.unscripted(text))
             } else if type.hasPrefix("text/css") {
                 references += Self.styles(text)
             }
@@ -102,7 +102,7 @@
             let bytes = Swift.Array(text.utf8)
             var index = 0
             while index < bytes.count {
-                if let end = Self.match("url(", in: bytes, at: index) {
+                if Self.starts(at: index, in: bytes), let end = Self.match("url(", in: bytes, at: index) {
                     var close = end
                     while close < bytes.count, bytes[close] != UInt8(ascii: ")") { close += 1 }
                     let inner = Swift.String(decoding: bytes[end..<close], as: UTF8.self)
@@ -126,6 +126,31 @@
                 }
             }
             return found
+        }
+
+        static func starts(at index: Swift.Int, in bytes: [UInt8]) -> Swift.Bool {
+            guard index > 0 else { return true }
+            let before = bytes[index - 1] | 0x20
+            let letter = before >= UInt8(ascii: "a") && before <= UInt8(ascii: "z")
+            let digit = bytes[index - 1] >= UInt8(ascii: "0") && bytes[index - 1] <= UInt8(ascii: "9")
+            return !letter && !digit && ![UInt8(ascii: "_"), UInt8(ascii: "$"), UInt8(ascii: "."), UInt8(ascii: "-")].contains(bytes[index - 1])
+        }
+
+        static func unscripted(_ text: Swift.String) -> Swift.String {
+            let bytes = Swift.Array(text.utf8)
+            var kept: [UInt8] = []
+            var index = 0
+            while index < bytes.count {
+                if Self.match("<script", in: bytes, at: index) != nil {
+                    var close = index + 7
+                    while close < bytes.count, Self.match("</script", in: bytes, at: close) == nil { close += 1 }
+                    index = close + 8
+                } else {
+                    kept.append(bytes[index])
+                    index += 1
+                }
+            }
+            return Swift.String(decoding: kept, as: UTF8.self)
         }
 
         static func unquoted(_ text: Swift.String) -> Swift.String {

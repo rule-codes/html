@@ -75,6 +75,21 @@
                 #expect(crawl.fetched.count == 11)
                 #expect(crawl.failed.isEmpty)
             }
+
+            @Test
+            func `a page's scripts and names that end in url name no address`() {
+                let page = #"""
+                    <html><head><script>new Worker(URL.createObjectURL(r)); var b = "url(/script.png)";</script>
+                    <style>p{background:url(/kept.png)}</style></head><body style="x:Url(/inline.png)"></body></html>
+                    """#
+                let response = Response(
+                    status: 200,
+                    headers: .init([.init(name: .contentType, value: .init(unchecked: "text/html"))]),
+                    content: page.utf8.map { Byte(bitPattern: $0) }
+                )
+                let found = WHATWG.HTML.Page.Fetch.addresses(in: response, at: IETF.RFC.`3986`.URI(unchecked: "https://example.com/a/"))
+                #expect(found.map(\.value) == ["https://example.com/kept.png", "https://example.com/inline.png"])
+            }
         }
     }
 #endif
