@@ -110,20 +110,24 @@
 
         func attributes(_ live: WHATWG.HTML.DOM.Live, _ attributes: [(name: String, value: String)]) {
             let control = live.name == "input" || live.name == "textarea" || live.name == "select"
+            var current: [String: String] = [:]
+            for attribute in live.attributes where current[attribute.name] == nil { current[attribute.name] = attribute.value }
+            var wanted: [String: String] = [:]
+            for attribute in attributes where wanted[attribute.name] == nil { wanted[attribute.name] = attribute.value }
             for attribute in attributes {
                 if control && attribute.name == "value" {
                     batch.value(attribute.value, on: live.node)
                 } else if control && attribute.name == "checked" {
                     continue
-                } else if live.attributes.first(where: { $0.name == attribute.name })?.value != attribute.value {
+                } else if current[attribute.name] != attribute.value {
                     batch.attribute(attribute.name, attribute.value, on: live.node)
                 }
             }
-            if control, let kind = attributes.first(where: { $0.name == "type" })?.value, kind == "checkbox" || kind == "radio" {
-                batch.checked(attributes.contains { $0.name == "checked" } ? .checked : .unchecked, on: live.node)
+            if control, let kind = wanted["type"], kind == "checkbox" || kind == "radio" {
+                batch.checked(wanted["checked"] != nil ? .checked : .unchecked, on: live.node)
             }
             for old in live.attributes where !(control && (old.name == "value" || old.name == "checked")) {
-                if !attributes.contains(where: { $0.name == old.name }) {
+                if wanted[old.name] == nil {
                     batch.attribute(old.name, nil, on: live.node)
                 }
             }
@@ -133,15 +137,19 @@
         func listeners(_ live: WHATWG.HTML.DOM.Live, _ listeners: [Renderer.Document.Listener]) {
             let host = self.host
             var kept: [(event: WHATWG.DOM.Event, id: Int32)] = []
-            var old = live.listeners
+            let old = live.listeners
+            var pool: [String: [Int]] = [:]
+            for index in old.indices.reversed() { pool[old[index].event.type, default: []].append(index) }
+            var taken = Set<Int>()
             for listener in listeners {
                 let handle = listener.handle
                 let handler: (Renderer.Document.Event) -> Void = { _ in
                     let target = host.target()
                     handle(Renderer.Document.Event(value: target.value, checked: target.checkedness == .checked))
                 }
-                if let index = old.firstIndex(where: { $0.event.type == listener.name }) {
-                    let reused = old.remove(at: index)
+                if let index = pool[listener.name]?.popLast() {
+                    taken.insert(index)
+                    let reused = old[index]
                     unsafe WHATWG.HTML.DOM.Runtime.shared.replace(reused.id, with: handler)
                     kept.append(reused)
                 } else {
@@ -150,7 +158,8 @@
                     kept.append((WHATWG.DOM.Event(listener.name), id))
                 }
             }
-            for stale in old {
+            for index in old.indices where !taken.contains(index) {
+                let stale = old[index]
                 batch.ignore(stale.event, stale.id, on: live.node)
                 unsafe WHATWG.HTML.DOM.Runtime.shared.remove(stale.id)
             }

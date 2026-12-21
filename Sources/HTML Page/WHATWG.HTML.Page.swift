@@ -166,7 +166,8 @@
             return page.anchors
                 .first { anchor in
                     let said = (anchor.href.value + " " + anchor.text).lowercased()
-                    return lowered.contains { said.contains($0) }
+                    for word in lowered where said.contains(word) { return true }
+                    return false
                 }
                 .flatMap { resolved($0.href, at: base) }
         }
