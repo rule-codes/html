@@ -5,7 +5,7 @@
 
     extension HTML.View {
         @discardableResult
-        public func style<Declarations: __CSSDeclared>(
+        public func style<Declarations: W3C.CSS.HTML.Render.Declared>(
             _ declarations: (HTML.CSS<HTML.Empty>) -> Declarations
         ) -> HTML._Attributes<Self> {
             attribute("style", declarations(HTML.Empty().css).declared.filter(\.isContextFree).map(\.declaration.description).joined(separator: ";"))

@@ -54,7 +54,7 @@
             return pairs
         }
 
-        static func rendered(_ object: OpenGraph.Object) throws(HTML.Context.Configuration.Error) -> String {
+        static func rendered(_ object: OpenGraph.Object) throws(HTML.Render.Configuration.Error) -> String {
             try String(HTML.Head.Element { HTML.Meta.Element.ogp(object) })
         }
 
