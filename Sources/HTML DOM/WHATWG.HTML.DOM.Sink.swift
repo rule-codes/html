@@ -155,7 +155,7 @@
                     self.style(
                         WHATWG.HTML.Style.Rule(
                             declaration: declaration,
-                            atRule: atRule.map { WHATWG.HTML.AtRule(rawValue: $0) },
+                            atRule: atRule.map { WHATWG.HTML.Style.Rule.At(rawValue: $0) },
                             selector: selector.map { WHATWG.HTML.Selector(rawValue: $0) },
                             pseudo: pseudo.map { WHATWG.HTML.Pseudo(rawValue: $0) }
                         )
