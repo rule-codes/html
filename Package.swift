@@ -215,6 +215,7 @@ let package = Package(
                 .product(name: "IETF RFC 3986", package: "ietf-rfc-3986", condition: .when(traits: ["Fetch"])),
                 .product(name: "IETF RFC 9110", package: "ietf-rfc-9110", condition: .when(traits: ["Fetch"])),
                 .product(name: "Byte", package: "byte", condition: .when(traits: ["Fetch"])),
+                .product(name: "WHATWG URL", package: "whatwg-url", condition: .when(traits: ["Fetch"])),
             ]
         ),
         .target(

@@ -10,6 +10,7 @@
             public var meta: [String: String]
             public var links: [Link]
             public var anchors: [Anchor]
+            public var sources: [WHATWG.URL.Reference]
             public var data: [String]
             public var scripts: [Script]
             public var text: String
@@ -19,6 +20,7 @@
                 meta: [String: String] = [:],
                 links: [Link] = [],
                 anchors: [Anchor] = [],
+                sources: [WHATWG.URL.Reference] = [],
                 data: [String] = [],
                 scripts: [Script] = [],
                 text: String = ""
@@ -27,6 +29,7 @@
                 self.meta = meta
                 self.links = links
                 self.anchors = anchors
+                self.sources = sources
                 self.data = data
                 self.scripts = scripts
                 self.text = text
@@ -67,6 +70,7 @@
                     plain.append(contentsOf: words.utf8)
 
                 case .start(let tag):
+                    sources.append(contentsOf: Self.sources(of: tag))
                     switch tag.name {
                     case "script", "style", "title", "noscript", "template":
                         inside = (tag, 0, "")
@@ -118,6 +122,21 @@
                 let value = collapsed(body)
                 page.title = value.isEmpty ? nil : value
             }
+        }
+
+        static func sources(of tag: WHATWG.HTML.Token.Tag) -> [WHATWG.URL.Reference] {
+            var found: [String] = []
+            for name in ["src", "data-src", "data-lazy-src", "poster"] {
+                if let value = tag[attribute: name] { found.append(value) }
+            }
+            if tag.name == "object", let value = tag[attribute: "data"] { found.append(value) }
+            for name in ["srcset", "data-srcset", "data-lazy-srcset"] {
+                guard let value = tag[attribute: name] else { continue }
+                for candidate in value.split(separator: ",") {
+                    if let address = candidate.split(whereSeparator: \.isWhitespace).first { found.append(String(address)) }
+                }
+            }
+            return found.map { WHATWG.URL.Reference($0) }
         }
 
         static func separates(_ tag: WHATWG.HTML.Token.Tag) -> Bool {
