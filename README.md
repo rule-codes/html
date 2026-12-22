@@ -19,8 +19,8 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `.product(name: "HTML Page Fetch", package: "html")`
 - `.product(name: "HTML DOM", package: "html")`
 - `.product(name: "HTML DOM Test Support", package: "html")`
-- `.product(name: "Markdown HTML Render", package: "html")`
-- `.product(name: "Markdown HTML Render SwiftUI", package: "html")`
+- `.product(name: "HTML Markdown", package: "html")`
+- `.product(name: "HTML Markdown SwiftUI", package: "html")`
 
 ## Products
 
@@ -34,8 +34,8 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `HTML Page Fetch` (library)
 - `HTML DOM` (library)
 - `HTML DOM Test Support` (library)
-- `Markdown HTML Render` (library)
-- `Markdown HTML Render SwiftUI` (library)
+- `HTML Markdown` (library)
+- `HTML Markdown SwiftUI` (library)
 
 ## Traits
 

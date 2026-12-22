@@ -1,5 +1,5 @@
 #if Markdown
-    import Markdown_HTML_Render
+    import HTML_Markdown
     import Testing
 
     enum `Markdown Tests` {}

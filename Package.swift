@@ -22,8 +22,8 @@ let package = Package(
         .library(name: "HTML Page Fetch", targets: ["HTML Page Fetch"]),
         .library(name: "HTML DOM", targets: ["HTML DOM"]),
         .library(name: "HTML DOM Test Support", targets: ["HTML DOM Test Support"]),
-        .library(name: "Markdown HTML Render", targets: ["Markdown HTML Render"]),
-        .library(name: "Markdown HTML Render SwiftUI", targets: ["Markdown HTML Render SwiftUI"]),
+        .library(name: "HTML Markdown", targets: ["HTML Markdown"]),
+        .library(name: "HTML Markdown SwiftUI", targets: ["HTML Markdown SwiftUI"]),
     ],
     traits: [
         .trait(
@@ -57,7 +57,7 @@ let package = Package(
         ),
         .trait(
             name: "Markdown",
-            description: "Markdown HTML Render: the Markdown view, which renders Markdown as HTML"
+            description: "HTML Markdown: the Markdown view, which renders Markdown as HTML"
         ),
         .trait(
             name: "DOM",
@@ -135,7 +135,7 @@ let package = Package(
             ]
         ),
         .target(
-            name: "Markdown HTML Render",
+            name: "HTML Markdown",
             dependencies: [
                 .product(name: "HTML Render", package: "html-render", condition: .when(traits: ["Markdown"])),
                 .product(name: "CSS HTML Render", package: "css", condition: .when(traits: ["Markdown"])),
@@ -156,9 +156,9 @@ let package = Package(
             ]
         ),
         .target(
-            name: "Markdown HTML Render SwiftUI",
+            name: "HTML Markdown SwiftUI",
             dependencies: [
-                .target(name: "Markdown HTML Render"),
+                .target(name: "HTML Markdown"),
                 .product(name: "HTML Render", package: "html-render", condition: .when(traits: ["Markdown"])),
                 .product(name: "HTML Render SwiftUI WebKit", package: "html-render", condition: .when(traits: ["Markdown"])),
                 .product(name: "CSS HTML Render", package: "css", condition: .when(traits: ["Markdown"])),
@@ -338,9 +338,9 @@ let package = Package(
             path: "Tests/HTML Tests"
         ),
         .testTarget(
-            name: "Markdown HTML Render Tests",
+            name: "HTML Markdown Tests",
             dependencies: [
-                .target(name: "Markdown HTML Render"),
+                .target(name: "HTML Markdown"),
                 .product(name: "CommonMark", package: "commonmark", condition: .when(traits: ["Markdown"])),
                 .product(name: "GitHub GFM", package: "github-gfm", condition: .when(traits: ["Markdown"])),
                 .product(name: "HTML Render Test Support", package: "html-render", condition: .when(traits: ["Markdown"])),
