@@ -1,5 +1,5 @@
 #if CSS
-    public import CSS
+    public import CSS_HTML_Render
     import HTML
     public import Theme
 

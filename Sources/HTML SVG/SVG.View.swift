@@ -1,5 +1,6 @@
 #if SVG && CSS
     public import CSS
+    import CSS_HTML_Render
     public import HTML
     public import SVG_Render
 
