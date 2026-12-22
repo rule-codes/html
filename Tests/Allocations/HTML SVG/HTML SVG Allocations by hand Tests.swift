@@ -10,8 +10,13 @@
         @Test
         func `A drawing`() {
             // CEILING: the SVG it renders to bytes.
-            Self.record("HTML.Drawing.init(_:)", expected: 32) {
+            Self.record("HTML.Drawing.init(_: () -> Content)", expected: 6) {
                 Benchmark.consume(HTML.Drawing { SVG.path(d: "M9 4v16") })
+            }
+            let path = SVG.path(d: "M9 4v16")
+            // CEILING: the SVG it renders to bytes.
+            Self.record("HTML.Drawing.init(_: Content)", expected: 3) {
+                Benchmark.consume(HTML.Drawing(path))
             }
             let drawing = HTML.Drawing { SVG.path(d: "M9 4v16") }
             Self.record("HTML.Drawing.body", expected: 0) { Benchmark.consume(drawing.body) }

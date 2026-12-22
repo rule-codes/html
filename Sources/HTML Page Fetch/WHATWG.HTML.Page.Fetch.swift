@@ -69,7 +69,6 @@
             in response: IETF.RFC.`9110`.Message.Response<[Byte]>,
             at address: IETF.RFC.`3986`.URI
         ) -> [IETF.RFC.`3986`.URI] {
-            guard let base = WHATWG.URL(parsing: address.value) else { return [] }
             var references: [WHATWG.URL.Reference] = []
             if (300..<400).contains(response.status.code) {
                 references += response.headers[.location].map { WHATWG.URL.Reference($0.description) }
@@ -83,6 +82,7 @@
             } else if type.hasPrefix("text/css") {
                 references += Self.styles(text)
             }
+            guard !references.isEmpty, let base = WHATWG.URL(parsing: address.value) else { return [] }
             var found: [IETF.RFC.`3986`.URI] = []
             for reference in references {
                 guard let url = WHATWG.HTML.Page.resolved(reference, at: base) else { continue }
