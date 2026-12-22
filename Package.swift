@@ -119,7 +119,7 @@ let package = Package(
             name: "HTML",
             dependencies: [
                 .product(name: "HTML Render", package: "html-render"),
-                .product(name: "Markdown HTML Render", package: "markdown-html-render"),
+                .product(name: "Markdown HTML Render", package: "markdown-html-render", condition: .when(traits: ["Markdown"])),
                 .product(name: "ECMA 262", package: "ecma-262"),
                 .product(name: "WHATWG HTML", package: "whatwg-html"),
                 .product(name: "IETF BCP 47", package: "ietf-bcp-47"),
