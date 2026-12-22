@@ -37,3 +37,6 @@
         }
     }
 #endif
+
+extension HTML.Site.Sidebar.Row.View: Swift.Equatable {}
+extension HTML.Site.Sidebar.Row.View: Swift.Hashable {}

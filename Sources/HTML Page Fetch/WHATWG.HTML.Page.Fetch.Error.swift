@@ -11,3 +11,5 @@
         }
     }
 #endif
+
+extension WHATWG.HTML.Page.Fetch.Error: Swift.Hashable {}

@@ -70,3 +70,6 @@
         }
     }
 #endif
+
+extension HTML.Site.Finder.View: Swift.Equatable {}
+extension HTML.Site.Finder.View: Swift.Hashable {}

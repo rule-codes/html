@@ -102,3 +102,6 @@
         }
     }
 #endif
+
+extension HTML.Site.Sidebar.View: Swift.Equatable {}
+extension HTML.Site.Sidebar.View: Swift.Hashable {}
