@@ -244,7 +244,7 @@ let package = Package(
                 .target(name: "HTML DOM"),
                 .target(name: "HTML DOM Test Support"),
                 .product(name: "Byte", package: "byte"),
-                .product(name: "Optic", package: "optic"),
+                .product(name: "Optic", package: "optic", condition: .when(traits: ["Memory"])),
             ]
         ),
         .testTarget(
