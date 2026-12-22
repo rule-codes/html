@@ -26,3 +26,6 @@
         }
     }
 #endif
+
+extension HTML.Theme.Head: Swift.Equatable {}
+extension HTML.Theme.Head: Swift.Hashable {}
