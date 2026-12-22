@@ -95,7 +95,6 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/executor", branch: "main"),
         .package(url: "https://github.com/rule-codes/svg-render", branch: "main"),
         .package(url: "https://github.com/rule-codes/whatwg-html", branch: "main"),
-        .package(url: "https://github.com/rule-codes/w3c-css", branch: "main"),
         .package(url: "https://github.com/rule-codes/w3c-svg", branch: "main"),
         .package(
             url: "https://github.com/rule-codes/google-robots-meta-tag",
@@ -133,10 +132,7 @@ let package = Package(
                 .product(name: "HTML Render", package: "html-render"),
                 .product(name: "CSS", package: "css"),
                 .product(name: "CSS Theming", package: "css"),
-                .product(name: "W3C CSS", package: "w3c-css"),
                 .product(name: "Color", package: "color"),
-                .product(name: "Color W3C CSS", package: "color"),
-                .product(name: "WHATWG HTML", package: "whatwg-html"),
                 .product(name: "Theme", package: "theme"),
                 .product(name: "IETF BCP 47", package: "ietf-bcp-47"),
                 .product(name: "Domain", package: "domain"),
@@ -152,8 +148,6 @@ let package = Package(
                 .target(name: "HTML CSS"),
                 .target(name: "HTML SVG"),
                 .product(name: "CSS", package: "css", condition: .when(traits: ["Site"])),
-                .product(name: "W3C CSS", package: "w3c-css", condition: .when(traits: ["Site"])),
-                .product(name: "SVG", package: "svg", condition: .when(traits: ["Site"])),
                 .product(name: "W3C SVG", package: "w3c-svg", condition: .when(traits: ["Site"])),
                 .product(name: "WHATWG HTML", package: "whatwg-html", condition: .when(traits: ["Site"])),
                 .product(name: "Theme", package: "theme", condition: .when(traits: ["Site"])),
@@ -183,7 +177,6 @@ let package = Package(
             dependencies: [
                 .target(name: "HTML"),
                 .product(name: "HTML Render", package: "html-render", condition: .when(traits: ["GoogleRobotsMetaTag"])),
-                .product(name: "WHATWG HTML", package: "whatwg-html", condition: .when(traits: ["GoogleRobotsMetaTag"])),
                 .product(name: "Google Robots Meta Tag", package: "google-robots-meta-tag", condition: .when(traits: ["GoogleRobotsMetaTag"])),
             ]
         ),
@@ -192,7 +185,6 @@ let package = Package(
             dependencies: [
                 .target(name: "HTML"),
                 .product(name: "HTML Render", package: "html-render", condition: .when(traits: ["OpenGraph"])),
-                .product(name: "WHATWG HTML", package: "whatwg-html", condition: .when(traits: ["OpenGraph"])),
                 .product(name: "Open Graph", package: "open-graph", condition: .when(traits: ["OpenGraph"])),
             ]
         ),
