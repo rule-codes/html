@@ -1,5 +1,5 @@
 #if Markdown
-    import HTML_Render
+    import WHATWG_HTML_Render
     import Renderer
     import Renderer_Document
 

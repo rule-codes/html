@@ -1,6 +1,6 @@
 #if Markdown
     import CommonMark
-    import HTML_Render_Test_Support
+    import WHATWG_HTML_Render_Test_Support
     import HTML_Markdown
     import Testing
 

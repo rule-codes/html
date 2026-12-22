@@ -1,7 +1,7 @@
 #if CSS
     public import CSS
     import CSS_Theming
-    import HTML_Render
+    import WHATWG_HTML_Render
 
     extension CSS.Color {
         private typealias sRGB = IEC.`61966`.`2`.`1`.SRGB

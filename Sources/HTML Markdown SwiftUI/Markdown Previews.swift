@@ -1,8 +1,8 @@
 #if Markdown
     #if canImport(SwiftUI) && (os(macOS) || os(iOS))
         import SwiftUI
-        import HTML_Render
-        import HTML_Render_SwiftUI_WebKit
+        import WHATWG_HTML_Render
+        import WHATWG_HTML_Render_SwiftUI_WebKit
         @testable import HTML_Markdown
 
         #Preview("Heading") {

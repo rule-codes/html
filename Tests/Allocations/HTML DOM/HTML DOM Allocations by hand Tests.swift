@@ -1,7 +1,7 @@
 #if (os(macOS) || os(Linux)) && !DEBUG
     import Benchmark
     import HTML_DOM
-    import HTML_Render
+    import WHATWG_HTML_Render
     import Ordinal
     import Renderer
     import Renderer_Document

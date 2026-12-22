@@ -6,7 +6,7 @@
     import Cardinal
     import CommonMark
     import GitHub_GFM
-    import HTML_Render
+    import WHATWG_HTML_Render
     import Renderer
     import Renderer_Document
     import Standard_Library_Extensions

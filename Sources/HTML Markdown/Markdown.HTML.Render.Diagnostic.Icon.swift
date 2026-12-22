@@ -1,7 +1,7 @@
 #if Markdown
     import CSS_HTML_Render
     import CSS_Theming
-    public import HTML_Render
+    public import WHATWG_HTML_Render
 
     extension Markdown.HTML.Render.Diagnostic {
         public struct Icon: WHATWG.HTML.View, Sendable {

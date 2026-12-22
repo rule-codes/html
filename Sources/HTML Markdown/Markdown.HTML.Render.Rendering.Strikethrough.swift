@@ -1,5 +1,5 @@
 #if Markdown
-    import HTML_Render
+    import WHATWG_HTML_Render
 
     extension Markdown.HTML.Render.Rendering {
         public struct Strikethrough: Sendable {

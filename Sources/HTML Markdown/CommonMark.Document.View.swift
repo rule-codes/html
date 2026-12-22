@@ -1,9 +1,9 @@
 #if Markdown
     public import CommonMark
-    public import HTML_Render
+    public import WHATWG_HTML_Render
 
     extension CommonMark.Document {
-        public struct View: HTML_Render::WHATWG.HTML.View, Sendable {
+        public struct View: WHATWG_HTML_Render::WHATWG.HTML.View, Sendable {
             public let document: CommonMark.Document
         }
     }

@@ -1,5 +1,5 @@
-import HTML_Render
 import WHATWG_HTML
+import WHATWG_HTML_Render
 
 extension HTML.Meta.Element {
     public static func theme(

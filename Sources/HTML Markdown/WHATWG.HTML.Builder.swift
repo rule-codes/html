@@ -1,5 +1,5 @@
 #if Markdown
-    import HTML_Render
+    import WHATWG_HTML_Render
 
     extension WHATWG.HTML.Builder {
         @_disfavoredOverload

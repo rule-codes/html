@@ -1,6 +1,6 @@
 #if Markdown
     import CSS_HTML_Render
-    import HTML_Render
+    import WHATWG_HTML_Render
     import Ownership
     import Renderer
     import Renderer_Document

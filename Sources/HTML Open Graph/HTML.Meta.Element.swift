@@ -1,5 +1,5 @@
 #if OpenGraph
-    public import HTML_Render
+    public import WHATWG_HTML_Render
     public import HTML
     public import Open_Graph
 

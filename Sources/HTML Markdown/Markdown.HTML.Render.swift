@@ -7,13 +7,13 @@
     import CSS_Theming
     public import CommonMark
     import GitHub_GFM
-    public import HTML_Render
+    public import WHATWG_HTML_Render
     import Layout
     import Renderer
     import Renderer_Document
 
     extension Markdown.HTML {
-        public struct Render: HTML_Render::WHATWG.HTML.View {
+        public struct Render: WHATWG_HTML_Render::WHATWG.HTML.View {
             let markdownString: String
             let configuration: Configuration
             let rendering: Rendering

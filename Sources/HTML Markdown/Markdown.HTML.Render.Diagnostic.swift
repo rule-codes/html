@@ -3,7 +3,7 @@
     import CSS_HTML_Render
     import CSS_Layout
     import CSS_Theming
-    public import HTML_Render
+    public import WHATWG_HTML_Render
     import Layout
 
     extension Markdown.HTML.Render {

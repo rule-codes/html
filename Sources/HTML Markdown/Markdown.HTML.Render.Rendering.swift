@@ -1,7 +1,7 @@
 #if Markdown
     import CSS_HTML_Render
     import CSS_Theming
-    import HTML_Render
+    import WHATWG_HTML_Render
     import Ownership
     public import Renderer
     public import Renderer_Document

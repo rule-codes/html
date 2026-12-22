@@ -1,4 +1,4 @@
-import HTML_Render
+import WHATWG_HTML_Render
 
 extension HTML.View {
     public func onclick(_ content: String) -> some HTML.View {

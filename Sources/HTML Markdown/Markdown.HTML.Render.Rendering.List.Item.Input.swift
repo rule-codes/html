@@ -2,7 +2,7 @@
     import CSS
     import CSS_HTML_Render
     import CSS_Layout
-    import HTML_Render
+    import WHATWG_HTML_Render
     import Layout
 
     extension Markdown.HTML.Render.Rendering.List.Item {

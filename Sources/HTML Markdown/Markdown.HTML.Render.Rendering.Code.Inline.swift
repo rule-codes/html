@@ -1,5 +1,5 @@
 #if Markdown
-    import HTML_Render
+    import WHATWG_HTML_Render
 
     extension Markdown.HTML.Render.Rendering.Code {
         public struct Inline: Sendable {

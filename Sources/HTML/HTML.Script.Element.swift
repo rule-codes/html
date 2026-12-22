@@ -1,5 +1,5 @@
-import HTML_Render
 import WHATWG_HTML
+import WHATWG_HTML_Render
 
 extension HTML.Script.Element {
     public static func js(nonce: HTML.Nonce.Attribute? = nil) -> Filled {

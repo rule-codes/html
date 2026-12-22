@@ -1,5 +1,5 @@
 #if Markdown
-    import HTML_Render_Test_Support
+    import WHATWG_HTML_Render_Test_Support
     import HTML_Markdown
     import Renderer
     import Renderer_Document
