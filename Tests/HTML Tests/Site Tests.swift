@@ -315,6 +315,15 @@
         }
 
         @Test
+        func `The finder shows a magnifying glass before its field, hidden from assistive technology`() throws {
+            let dialog = try String(HTML.Site.Finder.View(`Site Tests`.finder))
+            let glyph = try String(HTML.Site.Glyph.glass)
+            #expect(glyph.contains(#"aria-hidden="true""#))
+            #expect(dialog.contains(#"role="search">\#(glyph)<input"#))
+            #expect(HTML.Site.Frame.Sheet.text(.plain).contains(".site-fhead>svg{flex:none}"))
+        }
+
+        @Test
         func `The account button names the person it shows and what it opens`() throws {
             let page = try String(HTML.Site.Frame.View(`Site Tests`.frame) { HTML.Empty() })
             #expect(page.contains(#"aria-label="Guest, Not signed in, Your menu""#))

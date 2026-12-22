@@ -691,7 +691,7 @@
                     .padding(.sides(.px(16), .px(16), .px(4), .px(24)))
                     .color(.variable(HTML.Theme.Variable.soft))
             }
-            W3C.CSS.Rule(W3C.CSS.Selector.class(HTML.Site.Class.fhead).child(W3C.CSS.Selector.type("svg"))) { $0.display(.none) }
+            W3C.CSS.Rule(W3C.CSS.Selector.class(HTML.Site.Class.fhead).child(W3C.CSS.Selector.type("svg"))) { $0.flex(.none) }
             W3C.CSS.Rule(W3C.CSS.Selector.class(HTML.Site.Class.fhead).descendant(W3C.CSS.Selector.type("input"))) {
                 $0.all(.unset)
                     .flex(.custom(grow: 1, shrink: 1, basis: .percentage(0)))
