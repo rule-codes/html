@@ -1,0 +1,173 @@
+#if Markdown
+    import HTML_Render_Test_Support
+    import Markdown_HTML_Render
+    import Renderer
+    import Renderer_Document
+    import Testing
+
+    private let simpleMarkdown = """
+        # Hello World
+
+        This is a simple paragraph with **bold** and *italic* text.
+        """
+
+    private let mediumMarkdown = """
+        # Title
+
+        This is an introduction paragraph with **bold** and *italic* text.
+
+        ## Section 1
+
+        Some content with `inline code` and a [link](https://example.com).
+
+        ```swift
+        let x = 1
+        let y = 2
+        ```
+
+        ## Section 2
+
+        - Item 1
+        - Item 2
+        - Item 3
+
+        > This is a blockquote
+
+        | Header 1 | Header 2 |
+        |----------|----------|
+        | Cell 1   | Cell 2   |
+
+        ---
+
+        Final paragraph.
+        """
+
+    private let largeMarkdown: String = {
+        var sections: [String] = ["# Large Document"]
+        for i in 1...20 {
+            sections.append(
+                """
+                ## Section \(i)
+
+                This is paragraph content for section \(i) with **bold**, *italic*, and `code`.
+
+                - List item A in section \(i)
+                - List item B in section \(i)
+                - List item C in section \(i)
+
+                Another paragraph with a [link](https://example.com/\(i)).
+                """
+            )
+        }
+        return sections.joined(separator: "\n\n")
+    }()
+
+    extension `Markdown Tests`.Test.Performance {
+        @Suite
+        struct `Action Rendering` {
+            @Test
+            func `action path - simple document`() {
+                let state = Ownership.Mutable(WHATWG.HTML.Context())
+                var context = Renderer.Document.Context.html(state: state)
+                let view = Markdown.HTML.Render { simpleMarkdown }
+                Markdown.HTML.Render._render(view, context: &context)
+            }
+
+            @Test
+            func `string path - simple document`() throws {
+                let markdown = Markdown.HTML.Render { simpleMarkdown }
+                _ = try String(markdown)
+            }
+
+            @Test
+            func `action path - medium document`() {
+                let state = Ownership.Mutable(WHATWG.HTML.Context())
+                var context = Renderer.Document.Context.html(state: state)
+                let view = Markdown.HTML.Render { mediumMarkdown }
+                Markdown.HTML.Render._render(view, context: &context)
+            }
+
+            @Test
+            func `string path - medium document`() throws {
+                let markdown = Markdown.HTML.Render { mediumMarkdown }
+                _ = try String(markdown)
+            }
+
+            @Test
+            func `action path - large document`() {
+                let state = Ownership.Mutable(WHATWG.HTML.Context())
+                var context = Renderer.Document.Context.html(state: state)
+                let view = Markdown.HTML.Render { largeMarkdown }
+                Markdown.HTML.Render._render(view, context: &context)
+            }
+
+            @Test
+            func `string path - large document`() throws {
+                let markdown = Markdown.HTML.Render { largeMarkdown }
+                _ = try String(markdown)
+            }
+
+            @Test
+            func `table of contents - large document`() {
+                _ = Markdown.HTML.Render.sections(in: largeMarkdown)
+            }
+
+            @Test
+            func `action path - extreme 100 sections`() {
+                let state = Ownership.Mutable(WHATWG.HTML.Context())
+                var context = Renderer.Document.Context.html(state: state)
+                let view = Markdown.HTML.Render { extremeMarkdown }
+                Markdown.HTML.Render._render(view, context: &context)
+            }
+
+            @Test
+            func `action path - extreme 1000 sections does not crash`() {
+                let content = generateMarkdown(sections: 1000)
+                let state = Ownership.Mutable(WHATWG.HTML.Context())
+                var context = Renderer.Document.Context.html(state: state)
+                let view = Markdown.HTML.Render { content }
+                Markdown.HTML.Render._render(view, context: &context)
+
+                #expect(state.value.bytes.count > 0)
+            }
+        }
+    }
+
+    private let extremeMarkdown: String = {
+        generateMarkdown(sections: 100)
+    }()
+
+    private func generateMarkdown(sections: Int) -> String {
+        var parts: [String] = ["# Stress Test Document"]
+        for i in 1...sections {
+            parts.append(
+                """
+                ## Section \(i)
+
+                Paragraph with **bold**, *italic*, `code`, and a [link](https://example.com/\(i)).
+
+                - Item A
+                - Item B with **nested bold** and *italic*
+                - Item C with `inline code`
+
+                > Blockquote in section \(i)
+
+                ```swift
+                func section\(i)() {
+                    print("Hello from section \\(i)")
+                }
+                ```
+
+                | Column A | Column B | Column C |
+                |----------|----------|----------|
+                | Row \(i)a | Row \(i)b | Row \(i)c |
+
+                ---
+
+                Another paragraph to close section \(i).
+                """
+            )
+        }
+        return parts.joined(separator: "\n\n")
+    }
+#endif
