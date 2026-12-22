@@ -8,10 +8,18 @@
             public var hook: Hook
 
             public init?(format: String, speaker: String?, hook: Hook = .default) {
-                let components = format.split(separator: ":")
-                guard let second = components.last.flatMap({ Int($0) }) else { return nil }
-                self.hour = components.dropLast(2).last.flatMap { Int($0) } ?? 0
-                self.minute = components.dropLast().last.flatMap { Int($0) } ?? 0
+                var last: (Substring?, Substring?, Substring?)
+                var remaining = format[...]
+                while !remaining.isEmpty {
+                    let end = remaining.firstIndex(of: ":") ?? remaining.endIndex
+                    if end != remaining.startIndex {
+                        last = (last.1, last.2, remaining[..<end])
+                    }
+                    remaining = remaining[end...].dropFirst()
+                }
+                guard let second = last.2.flatMap({ Int($0) }) else { return nil }
+                self.hour = last.0.flatMap { Int($0) } ?? 0
+                self.minute = last.1.flatMap { Int($0) } ?? 0
                 self.second = second
                 self.speaker = speaker
                 self.hook = hook

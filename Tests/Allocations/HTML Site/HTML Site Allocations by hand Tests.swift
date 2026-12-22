@@ -331,5 +331,11 @@
             // CEILING: the elements, attributes and text html-render builds for this view.
             Self.record("HTML.Site.Themes.body", expected: 6) { Benchmark.consume(themes.body) }
         }
+
+        @Test
+        func `The baseline's script sources`() {
+            // CEILING: the script's bytes, their digest and its base64 text, as W3C CSP3 states its hash of a string.
+            Self.record("HTML.Site.Baseline.source(_:)", expected: 3) { Benchmark.consume(HTML.Site.Baseline.source("a")) }
+        }
     }
 #endif

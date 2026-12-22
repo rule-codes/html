@@ -17,6 +17,7 @@
             let rendering: Markdown.HTML.Render.Rendering
             let configuration: Markdown.HTML.Render.Configuration
             let previewOnly: Bool
+            var keepsActions = true
 
             private var currentTimestamp: Markdown.HTML.Render.Timestamp?
             private var currentSection: (title: String, id: String, level: Int)?
@@ -234,7 +235,7 @@
                     )
                     self.currentSection = nil
                 }
-                return Markdown.HTML.Render.Rendering.capture { timestamp }
+                return keepsActions ? Markdown.HTML.Render.Rendering.capture { timestamp } : []
             }
 
             var copy = self

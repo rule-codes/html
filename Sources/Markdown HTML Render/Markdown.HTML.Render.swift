@@ -91,14 +91,14 @@
     extension Markdown.HTML.Render {
         public static func sections(
             in markdown: String,
-            rendering: Rendering = .default,
             configuration: Configuration = .default
         ) -> [Section] {
             var converter = Rendering.Converter(
                 configuration: configuration,
-                rendering: rendering,
+                rendering: .discarding,
                 previewOnly: false
             )
+            converter.keepsActions = false
             _ = converter.render(GitHub.GFM.document(markdown, parser: Markdown.HTML.Render.parser))
             return converter.sections
         }
