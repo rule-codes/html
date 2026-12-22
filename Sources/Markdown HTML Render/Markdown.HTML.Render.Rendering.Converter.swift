@@ -144,20 +144,20 @@
                 return rendering.strong.render(.init(children: render(children)))
 
             case .anchor(let anchor, let title):
-                let destination = anchor.href?.description ?? ""
+                let destination = anchor.href?.description
                 return rendering.link.render(
                     .init(
-                        destination: destination.isEmpty ? nil : destination,
+                        destination: destination.flatMap { $0.isEmpty ? nil : $0 },
                         title: title?.description,
                         children: render(children)
                     )
                 )
 
             case .image(let image, let title):
-                let source = image.src?.description ?? ""
+                let source = image.src?.description
                 return rendering.image.render(
                     .init(
-                        source: source.isEmpty ? nil : source,
+                        source: source.flatMap { $0.isEmpty ? nil : $0 },
                         alt: image.alt?.description,
                         title: title?.description
                     )
@@ -190,7 +190,7 @@
             for node in nodes {
                 switch node {
                 case .element(.image(let image, _), _):
-                    text += image.alt?.description ?? ""
+                    if let alt = image.alt { text += alt.description }
 
                 case .element(.lineBreak, _):
                     break
@@ -271,7 +271,7 @@
 
         static func arguments(_ text: String) -> [String: String] {
             var result: [String: String] = [:]
-            var remaining = text[...]
+            var remaining = Substring(text)
             while !remaining.isEmpty {
                 remaining = remaining.drop { $0.isWhitespace || $0 == "," }
                 guard !remaining.isEmpty else { break }

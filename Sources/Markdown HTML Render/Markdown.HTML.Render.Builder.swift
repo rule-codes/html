@@ -61,29 +61,31 @@
     extension Markdown.HTML.Render.Builder {
 
         public static func join(paragraphs: [String]) -> String {
-            return paragraphs.filter { !$0.isEmpty }.joined(separator: "\n\n")
+            var result = ""
+            result.reserveCapacity(paragraphs.reduce(0) { $0 + $1.utf8.count + 2 })
+            for paragraph in paragraphs where !paragraph.isEmpty {
+                if !result.isEmpty { result += "\n\n" }
+                result += paragraph
+            }
+            return result
         }
 
         public static func join(sections lines: [String]) -> String {
-            var result: [String] = []
-            var currentSection: [String] = []
+            var result = ""
+            result.reserveCapacity(lines.reduce(0) { $0 + $1.utf8.count + 2 })
+            var endsSection = false
 
             for line in lines {
                 if line.isEmpty {
-                    if !currentSection.isEmpty {
-                        result.append(currentSection.joined(separator: "\n"))
-                        currentSection.removeAll()
-                    }
+                    endsSection = true
                 } else {
-                    currentSection.append(line)
+                    if !result.isEmpty { result += endsSection ? "\n\n" : "\n" }
+                    result += line
+                    endsSection = false
                 }
             }
 
-            if !currentSection.isEmpty {
-                result.append(currentSection.joined(separator: "\n"))
-            }
-
-            return result.joined(separator: "\n\n")
+            return result
         }
     }
 
@@ -91,16 +93,6 @@
         @_disfavoredOverload
         public init(@Markdown.HTML.Render.Builder markdown builder: () -> String) {
             self = builder()
-        }
-        @_disfavoredOverload
-
-        public init(@Markdown.HTML.Render.Builder markdownWithParagraphs builder: () -> [String]) {
-            self = Markdown.HTML.Render.Builder.join(paragraphs: builder())
-        }
-        @_disfavoredOverload
-
-        public init(@Markdown.HTML.Render.Builder markdownSections builder: () -> [String]) {
-            self = Markdown.HTML.Render.Builder.join(sections: builder())
         }
     }
 

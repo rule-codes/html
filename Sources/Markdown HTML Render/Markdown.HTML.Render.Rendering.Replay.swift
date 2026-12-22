@@ -11,7 +11,7 @@
     }
 
     extension Markdown.HTML.Render.Rendering.Replay {
-        var body: some WHATWG.HTML.View { WHATWG.HTML.Empty() }
+        var body: Never { fatalError("rendering is performed by _render") }
 
         static func _render(
             _ view: borrowing Self,

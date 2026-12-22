@@ -13,7 +13,7 @@
     }
 
     extension Markdown.HTML.Render.Rendering.Frame.Placeholder {
-        public var body: some WHATWG.HTML.View { WHATWG.HTML.Empty() }
+        public var body: Never { fatalError("rendering is performed by _render") }
 
         public static func _render(
             _ view: borrowing Self,

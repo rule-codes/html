@@ -34,7 +34,7 @@
     }
 
     extension Markdown.HTML.Render {
-        public var body: some WHATWG.HTML.View { WHATWG.HTML.Empty() }
+        public var body: Never { fatalError("rendering is performed by _render") }
 
         private static let outerFrame = Rendering.Frame {
             WHATWG.HTML.ContentDivision.Element {
@@ -91,12 +91,11 @@
     extension Markdown.HTML.Render {
         public static func sections(
             in markdown: String,
-            rendering: Rendering = .default,
             configuration: Configuration = .default
         ) -> [Section] {
             var converter = Rendering.Converter(
                 configuration: configuration,
-                rendering: rendering,
+                rendering: .discarding,
                 previewOnly: false
             )
             _ = converter.render(GitHub.GFM.document(markdown, parser: Markdown.HTML.Render.parser))

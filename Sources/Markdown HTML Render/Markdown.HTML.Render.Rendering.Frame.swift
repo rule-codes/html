@@ -14,16 +14,24 @@
             public let suffix: [Action]
 
             public init<V: WHATWG.HTML.View>(@WHATWG.HTML.Builder _ content: () -> V) {
-                let state = Ownership.Mutable(Capture())
-                var context = Renderer::Renderer.Document.Context.frameCapturer(into: state)
+                let buffer = Ownership.Mutable<[Action]>([])
+                let split = Ownership.Mutable<Int?>(nil)
+                var context = Renderer::Renderer.Document.Context.capturing(into: buffer) { actions in
+                    if actions.isEmpty {
+                        precondition(split.value == nil, "Frame supports exactly one Placeholder()")
+                        split.value = buffer.value.count
+                    } else {
+                        buffer.value.append(contentsOf: actions)
+                    }
+                }
                 context.render(content())
 
-                guard let splitIndex = state.value.childrenIndex else {
+                guard let splitIndex = split.value else {
                     preconditionFailure("Frame requires exactly one Placeholder()")
                 }
 
-                self.prefix = Array(state.value.actions[..<splitIndex])
-                self.suffix = Array(state.value.actions[splitIndex...])
+                self.prefix = Array(buffer.value[..<splitIndex])
+                self.suffix = Array(buffer.value[splitIndex...])
             }
         }
     }
@@ -58,67 +66,6 @@
             result.append(contentsOf: children)
             result.append(contentsOf: suffix)
             return result
-        }
-    }
-
-    extension Renderer::Renderer.Document.Context {
-        static func frameCapturer(
-            into state: Ownership.Mutable<Markdown.HTML.Render.Rendering.Frame.Capture>
-        ) -> Self {
-            .init(
-                text: { state.value.actions.append(.text($0)) },
-                break: Renderer.Document.Break(
-                    line: { state.value.actions.append(.break(.line)) },
-                    thematic: { state.value.actions.append(.break(.thematic)) },
-                    page: { state.value.actions.append(.break(.page)) }
-                ),
-                image: { state.value.actions.append(.image(source: $0, alt: $1)) },
-                push: Renderer.Document.Push(
-                    block: { state.value.actions.append(.push(.block(role: $0, style: $1))) },
-                    inline: { state.value.actions.append(.push(.inline(role: $0, style: $1))) },
-                    list: { state.value.actions.append(.push(.list(kind: $0, start: $1))) },
-                    item: { state.value.actions.append(.push(.item)) },
-                    link: { state.value.actions.append(.push(.link(destination: $0))) },
-                    attributes: { state.value.actions.append(.push(.attributes)) },
-                    element: {
-                        state.value.actions.append(
-                            .push(.element(tagName: $0, isBlock: $1, isVoid: $2, isPreElement: $3))
-                        )
-                    },
-                    style: { state.value.actions.append(.push(.style)) }
-                ),
-                pop: Renderer.Document.Pop(
-                    block: { state.value.actions.append(.pop(.block)) },
-                    inline: { state.value.actions.append(.pop(.inline)) },
-                    list: { state.value.actions.append(.pop(.list)) },
-                    item: { state.value.actions.append(.pop(.item)) },
-                    link: { state.value.actions.append(.pop(.link)) },
-                    attributes: { state.value.actions.append(.pop(.attributes)) },
-                    element: { state.value.actions.append(.pop(.element(isBlock: $0))) },
-                    style: { state.value.actions.append(.pop(.style)) }
-                ),
-                setAttribute: { state.value.actions.append(.attribute(set: $0, value: $1)) },
-                addClass: { state.value.actions.append(.class(add: $0)) },
-                writeRaw: { state.value.actions.append(.raw($0)) },
-                registerStyle: { decl, atRule, sel, pseudo in
-                    state.value.actions.append(
-                        .style(register: decl, atRule: atRule, selector: sel, pseudo: pseudo)
-                    )
-                    return nil
-                },
-                spliceActions: { actions in
-                    if actions.isEmpty {
-
-                        precondition(
-                            state.value.childrenIndex == nil,
-                            "Frame supports exactly one Placeholder()"
-                        )
-                        state.value.childrenIndex = state.value.actions.count
-                    } else {
-                        state.value.actions.append(contentsOf: actions)
-                    }
-                }
-            )
         }
     }
 #endif

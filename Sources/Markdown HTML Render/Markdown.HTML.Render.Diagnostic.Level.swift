@@ -1,6 +1,4 @@
 #if Markdown
-    import Apple
-    import Apple_DocC
     import CSS_HTML_Render
     import CSS_Theming
     import HTML_Render
@@ -15,19 +13,6 @@
             var backgroundColor: CSS.Color
             var detailBackgroundColor: CSS.Color
             var buttonBackgroundColor: CSS.Color
-        }
-    }
-
-    extension Markdown.HTML.Render.Diagnostic.Level {
-        init?(aside: Apple.DocC.Aside) {
-            switch aside.kind.name {
-            case "Error": self = .error
-            case "Expected Failure": self = .knownIssue
-            case "Failed": self = .issue
-            case "Runtime Warning": self = .runtimeWarning
-            case "Warning": self = .warning
-            default: return nil
-            }
         }
     }
 

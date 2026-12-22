@@ -5,7 +5,10 @@
 
     extension Renderer.Document.Context {
 
-        static func capturing(into buffer: Ownership.Mutable<[Renderer.Document.Action]>) -> Self {
+        static func capturing(
+            into buffer: Ownership.Mutable<[Renderer.Document.Action]>,
+            splice: (([Renderer.Document.Action]) -> Void)? = nil
+        ) -> Self {
             .init(
                 text: { buffer.value.append(.text($0)) },
                 break: Renderer.Document.Break(
@@ -47,7 +50,7 @@
                     )
                     return nil
                 },
-                spliceActions: { buffer.value.append(contentsOf: $0) }
+                spliceActions: splice ?? { buffer.value.append(contentsOf: $0) }
             )
         }
     }

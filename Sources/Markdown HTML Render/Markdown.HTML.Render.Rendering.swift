@@ -66,6 +66,26 @@
         public typealias Action = Renderer::Renderer.Document.Action
 
         public static var `default`: Self { .init() }
+
+        static var discarding: Self {
+            .init(
+                heading: .init { _ in [] },
+                paragraph: .init { _ in [] },
+                codeBlock: .init { _ in [] },
+                blockQuote: .init { _ in [] },
+                emphasis: .init { _ in [] },
+                strong: .init { _ in [] },
+                strikethrough: .init { _ in [] },
+                inlineCode: .init { _ in [] },
+                link: .init { _ in [] },
+                image: .init { _ in [] },
+                list: .init(item: .init { _ in [] }) { _ in [] },
+                table: .init { _ in [] },
+                task: .init { _ in [] },
+                text: .init { _ in [] },
+                break: .init(line: .init { [] }, thematic: .init { [] })
+            )
+        }
     }
 
     extension Markdown.HTML.Render.Rendering {
