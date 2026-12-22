@@ -38,7 +38,7 @@
 
         static func literal(_ key: String) -> String {
             var text: [UInt8] = [0x22]
-            var rest = key.utf8[...]
+            var rest = Substring(key).utf8
             while let byte = rest.popFirst() {
                 switch byte {
                 case 0x22: text += [0x5C, 0x22]

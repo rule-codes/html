@@ -44,12 +44,6 @@
 
         func install(_ mount: WHATWG.HTML.DOM.Mount) {
             mounts.append(mount)
-            unsafe WHATWG.HTML.DOM.Loop.dispatch = { id in
-                unsafe WHATWG.HTML.DOM.Runtime.shared.dispatch(id)
-            }
-            unsafe WHATWG.HTML.DOM.Loop.tick = {
-                unsafe WHATWG.HTML.DOM.Runtime.shared.tick()
-            }
         }
 
         func index(of mount: WHATWG.HTML.DOM.Mount) -> Int {

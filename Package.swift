@@ -243,7 +243,11 @@ let package = Package(
                 .target(name: "HTML"),
                 .target(name: "HTML DOM"),
                 .target(name: "HTML DOM Test Support"),
+                .target(name: "HTML CSS"),
                 .product(name: "Byte", package: "byte"),
+                .product(name: "Renderer", package: "renderer"),
+                .product(name: "Renderer Document", package: "renderer"),
+                .product(name: "WHATWG HTML", package: "whatwg-html"),
                 .product(name: "Optic", package: "optic", condition: .when(traits: ["Memory"])),
             ]
         ),
