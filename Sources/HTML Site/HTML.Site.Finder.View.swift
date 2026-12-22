@@ -22,7 +22,7 @@
                         .attribute("name", finder.field)
                         .attribute("role", "combobox")
                         .attribute("aria-label", finder.labels.placeholder)
-                        .attribute("aria-controls", "site-finder-list")
+                        .attribute("aria-controls", HTML.Site.Finder.list)
                         .attribute("aria-expanded", "false")
                         .attribute("aria-autocomplete", "list")
                         .attribute("autocomplete", "off")
@@ -41,10 +41,10 @@
                 .attribute("role", "search")
                 HTML.div { HTML.Empty() }
                     .class(HTML.Site.Class.fbody)
-                    .attribute("id", "site-finder-list")
-                    .attribute("role", "listbox")
-                    .attribute("aria-label", finder.labels.name)
                     .attribute("data-src", finder.source)
+                HTML.div { HTML.Empty() }
+                    .class(HTML.Site.Class.unseen)
+                    .attribute("role", "status")
                 HTML.div {
                     HTML.span {
                         HTML.kbd { "↑" }

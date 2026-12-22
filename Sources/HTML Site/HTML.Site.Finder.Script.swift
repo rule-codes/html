@@ -15,7 +15,7 @@
               const d = document;
               const f = d.getElementById("site-finder");
               if (!f || !f.showModal) return;
-              const q = f.querySelector("input[type=search]"), list = f.querySelector(".site-fbody");
+              const q = f.querySelector("input[type=search]"), list = f.querySelector(".site-fbody"), told = f.querySelector("[role=status]");
               let start = null, results = null, none = null, groups = [], loading = null;
               const load = () => loading || (loading = fetch(list.dataset.src, { credentials: "omit" })
                 .then((r) => { if (!r.ok) throw new Error(r.status); return r.text(); })
@@ -40,7 +40,6 @@
                 if (!start) return;
                 const t = plain(q.value.trim().toLowerCase());
                 start.hidden = !!t; results.hidden = !t;
-                q.setAttribute("aria-expanded", t ? "true" : "false");
                 shown = [];
                 groups.forEach((g, gi) => {
                   const most = Number(g.dataset.most) || 4;
@@ -58,6 +57,9 @@
                   g.hidden = taken.length === 0;
                 });
                 none.hidden = !t || shown.length > 0;
+                const said = none.hidden ? "" : none.textContent;
+                if (told.textContent !== said) told.textContent = said;
+                q.setAttribute("aria-expanded", shown.length ? "true" : "false");
                 pick(shown.length ? 0 : -1);
               };
               let back = null;

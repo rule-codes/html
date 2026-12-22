@@ -18,7 +18,10 @@
     extension HTML.Site.Finder.Results: HTML.View {
         public var body: some HTML.View {
             HTML.div {
-                groups
+                HTML.div { groups }
+                    .attribute("id", HTML.Site.Finder.list)
+                    .attribute("role", "listbox")
+                    .attribute("aria-labelledby", HTML.Site.Finder.id)
                 HTML.p { none }.class(HTML.Site.Class.fnone).attribute("hidden", "")
             }
             .class(HTML.Site.Class.fresults)

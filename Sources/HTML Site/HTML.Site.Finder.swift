@@ -23,6 +23,7 @@
 
     extension HTML.Site.Finder {
         public static let id = "site-finder"
+        public static let list = "site-finder-list"
         public static let hook = "data-site-finder"
         public static let keys = "⌘K"
     }

@@ -79,7 +79,7 @@
                 }
                 .class(HTML.Site.Class.rows)
                 if let person = sidebar.person {
-                    HTML.Site.Sidebar.Foot(name: name, note: note, label: sidebar.labels.account) {
+                    HTML.Site.Sidebar.Foot(name: name, note: note, label: ([name] + (note.map { [$0] } ?? []) + [sidebar.labels.account]).joined(separator: ", ")) {
                         HTML.Site.Glyph.person
                     } aside: {
                         if case .guest(let entrance) = person {

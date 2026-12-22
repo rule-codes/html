@@ -305,6 +305,22 @@
         }
 
         @Test
+        func `Only the results are the finder's list, and a status beside it says when nothing is found`() throws {
+            let dialog = try String(HTML.Site.Finder.View(`Site Tests`.finder))
+            #expect(!dialog.contains(#"role="listbox""#))
+            #expect(dialog.contains(#"aria-controls="site-finder-list""#))
+            #expect(dialog.contains(#"<div class="site-unseen" role="status"></div>"#))
+            let list = try String(HTML.Site.Finder.Results(none: "Nothing found") { HTML.Empty() })
+            #expect(list.contains(#"<div id="site-finder-list" role="listbox" aria-labelledby="site-finder"></div><p"#))
+        }
+
+        @Test
+        func `The account button names the person it shows and what it opens`() throws {
+            let page = try String(HTML.Site.Frame.View(`Site Tests`.frame) { HTML.Empty() })
+            #expect(page.contains(#"aria-label="Guest, Not signed in, Your menu""#))
+        }
+
+        @Test
         func `The finder's script finds the list, the options and its controls by the kit's own names`() {
             let script = HTML.Site.Finder.Script.source.rawValue
             for name in [HTML.Site.Finder.id, "[" + HTML.Site.Finder.hook + "]"]
