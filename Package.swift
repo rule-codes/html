@@ -22,6 +22,8 @@ let package = Package(
         .library(name: "HTML Page Fetch", targets: ["HTML Page Fetch"]),
         .library(name: "HTML DOM", targets: ["HTML DOM"]),
         .library(name: "HTML DOM Test Support", targets: ["HTML DOM Test Support"]),
+        .library(name: "Markdown HTML Render", targets: ["Markdown HTML Render"]),
+        .library(name: "Markdown HTML Render SwiftUI", targets: ["Markdown HTML Render SwiftUI"]),
     ],
     traits: [
         .trait(
@@ -55,7 +57,7 @@ let package = Package(
         ),
         .trait(
             name: "Markdown",
-            description: "The Markdown view, which renders Markdown as HTML"
+            description: "Markdown HTML Render: the Markdown view, which renders Markdown as HTML"
         ),
         .trait(
             name: "DOM",
@@ -70,10 +72,18 @@ let package = Package(
     dependencies: [
         .package(url: "https://github.com/rule-codes/html-render", branch: "main"),
         .package(
-            url: "https://github.com/rule-codes/markdown-html-render",
-            branch: "main"
+            url: "https://github.com/rule-codes/css",
+            branch: "main",
+            traits: [.defaults, .trait(name: "Layout", condition: .when(traits: ["Markdown"]))]
         ),
-        .package(url: "https://github.com/rule-codes/css", branch: "main"),
+        .package(url: "https://github.com/rule-codes/apple", branch: "main"),
+        .package(url: "https://github.com/rule-codes/apple-docc", branch: "main"),
+        .package(url: "https://github.com/rule-codes/commonmark", branch: "main"),
+        .package(url: "https://github.com/rule-codes/github-gfm", branch: "main"),
+        .package(url: "https://github.com/rule-codes/layout", branch: "main"),
+        .package(url: "https://github.com/rule-codes/markdown", branch: "main"),
+        .package(url: "https://github.com/rule-codes/ownership", branch: "main"),
+        .package(url: "https://github.com/rule-codes/standard-library-extensions", branch: "main"),
         .package(url: "https://github.com/rule-codes/svg", branch: "main"),
         .package(url: "https://github.com/rule-codes/ecma-262", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-4648", branch: "main"),
@@ -119,10 +129,39 @@ let package = Package(
             name: "HTML",
             dependencies: [
                 .product(name: "HTML Render", package: "html-render"),
-                .product(name: "Markdown HTML Render", package: "markdown-html-render", condition: .when(traits: ["Markdown"])),
                 .product(name: "ECMA 262", package: "ecma-262"),
                 .product(name: "WHATWG HTML", package: "whatwg-html"),
                 .product(name: "IETF BCP 47", package: "ietf-bcp-47"),
+            ]
+        ),
+        .target(
+            name: "Markdown HTML Render",
+            dependencies: [
+                .product(name: "HTML Render", package: "html-render", condition: .when(traits: ["Markdown"])),
+                .product(name: "CSS HTML Render", package: "css", condition: .when(traits: ["Markdown"])),
+                .product(name: "CSS Theming", package: "css", condition: .when(traits: ["Markdown"])),
+                .product(name: "CSS", package: "css", condition: .when(traits: ["Markdown"])),
+                .product(name: "CSS Layout", package: "css", condition: .when(traits: ["Markdown"])),
+                .product(name: "Layout", package: "layout", condition: .when(traits: ["Markdown"])),
+                .product(name: "Apple", package: "apple", condition: .when(traits: ["Markdown"])),
+                .product(name: "Apple DocC", package: "apple-docc", condition: .when(traits: ["Markdown"])),
+                .product(name: "Cardinal", package: "cardinal", condition: .when(traits: ["Markdown"])),
+                .product(name: "CommonMark", package: "commonmark", condition: .when(traits: ["Markdown"])),
+                .product(name: "GitHub GFM", package: "github-gfm", condition: .when(traits: ["Markdown"])),
+                .product(name: "Markdown", package: "markdown", condition: .when(traits: ["Markdown"])),
+                .product(name: "Ownership", package: "ownership", condition: .when(traits: ["Markdown"])),
+                .product(name: "Renderer", package: "renderer", condition: .when(traits: ["Markdown"])),
+                .product(name: "Renderer Document", package: "renderer", condition: .when(traits: ["Markdown"])),
+                .product(name: "Standard Library Extensions", package: "standard-library-extensions", condition: .when(traits: ["Markdown"])),
+            ]
+        ),
+        .target(
+            name: "Markdown HTML Render SwiftUI",
+            dependencies: [
+                .target(name: "Markdown HTML Render"),
+                .product(name: "HTML Render", package: "html-render", condition: .when(traits: ["Markdown"])),
+                .product(name: "HTML Render SwiftUI WebKit", package: "html-render", condition: .when(traits: ["Markdown"])),
+                .product(name: "CSS HTML Render", package: "css", condition: .when(traits: ["Markdown"])),
             ]
         ),
         .target(
@@ -293,6 +332,17 @@ let package = Package(
                 .product(name: "W3C CSP3", package: "w3c-csp3"),
             ],
             path: "Tests/HTML Tests"
+        ),
+        .testTarget(
+            name: "Markdown HTML Render Tests",
+            dependencies: [
+                .target(name: "Markdown HTML Render"),
+                .product(name: "CommonMark", package: "commonmark", condition: .when(traits: ["Markdown"])),
+                .product(name: "GitHub GFM", package: "github-gfm", condition: .when(traits: ["Markdown"])),
+                .product(name: "HTML Render Test Support", package: "html-render", condition: .when(traits: ["Markdown"])),
+                .product(name: "Renderer", package: "renderer", condition: .when(traits: ["Markdown"])),
+                .product(name: "Renderer Document", package: "renderer", condition: .when(traits: ["Markdown"])),
+            ]
         ),
     ],
     swiftLanguageModes: [.v6]
