@@ -1,7 +1,7 @@
 #if Markdown
     import CommonMark
     import HTML_Render_Test_Support
-    import Markdown_HTML_Render
+    import HTML_Markdown
     import Testing
 
     extension `Markdown Tests`.Test.Integration {

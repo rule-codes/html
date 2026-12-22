@@ -4,7 +4,7 @@
         import HTML_Render
         import HTML_Render_SwiftUI_WebKit
         import CSS_HTML_Render
-        @testable import Markdown_HTML_Render
+        @testable import HTML_Markdown
 
         #Preview("Custom Slug - Prefixed") {
             WHATWG.HTML.Document {

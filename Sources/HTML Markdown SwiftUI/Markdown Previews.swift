@@ -3,7 +3,7 @@
         import SwiftUI
         import HTML_Render
         import HTML_Render_SwiftUI_WebKit
-        @testable import Markdown_HTML_Render
+        @testable import HTML_Markdown
 
         #Preview("Heading") {
             WHATWG.HTML.Document {

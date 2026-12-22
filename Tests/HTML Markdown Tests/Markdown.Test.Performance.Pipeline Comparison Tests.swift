@@ -1,7 +1,7 @@
 #if Markdown
     import GitHub_GFM
     import HTML_Render_Test_Support
-    import Markdown_HTML_Render
+    import HTML_Markdown
     import Renderer
     import Renderer_Document
     import Testing
