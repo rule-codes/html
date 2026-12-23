@@ -36,7 +36,7 @@
             .attribute(row.hook ?? "data-site-row", row.hook == nil ? nil : "")
         }
     }
-#endif
 
-extension HTML.Site.Sidebar.Row.View: Swift.Equatable {}
-extension HTML.Site.Sidebar.Row.View: Swift.Hashable {}
+    extension HTML.Site.Sidebar.Row.View: Swift.Equatable {}
+    extension HTML.Site.Sidebar.Row.View: Swift.Hashable {}
+#endif

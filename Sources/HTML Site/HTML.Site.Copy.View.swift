@@ -23,7 +23,7 @@
             HTML.script { HTML.Site.Copy.Script.source }
         }
     }
-#endif
 
-extension HTML.Site.Copy.View: Swift.Equatable {}
-extension HTML.Site.Copy.View: Swift.Hashable {}
+    extension HTML.Site.Copy.View: Swift.Equatable {}
+    extension HTML.Site.Copy.View: Swift.Hashable {}
+#endif

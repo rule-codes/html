@@ -15,7 +15,7 @@
             }
         }
     }
-#endif
 
-extension WHATWG.HTML.DOM.Target: Swift.Equatable {}
-extension WHATWG.HTML.DOM.Target: Swift.Hashable {}
+    extension WHATWG.HTML.DOM.Target: Swift.Equatable {}
+    extension WHATWG.HTML.DOM.Target: Swift.Hashable {}
+#endif

@@ -1,0 +1,33 @@
+#if Site
+    import CSS
+    public import HTML
+    public import IETF_BCP_47
+
+    extension HTML.Site {
+        public struct Languages: Sendable, Hashable {
+            public var ways: [Way]
+            public var current: IETF.BCP.`47`.Tag?
+            public var hook: String?
+
+            public init(_ ways: [Way], current: IETF.BCP.`47`.Tag? = nil, hook: String? = nil) {
+                self.ways = ways
+                self.current = current
+                self.hook = hook
+            }
+        }
+    }
+
+    extension HTML.Site.Languages: HTML.View {
+        public var body: some HTML.View {
+            HTML.span {
+                ways.map { way in
+                    HTML.a(href: .init(value: way.address)) { way.label }
+                        .attribute("hreflang", way.language.value)
+                        .attribute("aria-current", way.language == current ? "true" : nil)
+                        .attribute(hook ?? "", hook == nil ? nil : "")
+                }
+            }
+            .class(HTML.Site.Class.languages)
+        }
+    }
+#endif

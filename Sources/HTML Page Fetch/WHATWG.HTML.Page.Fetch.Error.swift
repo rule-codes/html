@@ -10,6 +10,6 @@
             case status(Int)
         }
     }
-#endif
 
-extension WHATWG.HTML.Page.Fetch.Error: Swift.Hashable {}
+    extension WHATWG.HTML.Page.Fetch.Error: Swift.Hashable {}
+#endif

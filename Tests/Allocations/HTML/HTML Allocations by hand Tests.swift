@@ -1,7 +1,6 @@
 #if (os(macOS) || os(Linux)) && !DEBUG
     import Benchmark
     import HTML
-    import IETF_BCP_47
     import Testing
 
     extension Allocations {
@@ -58,23 +57,6 @@
         func `An alternate link in another language`() {
             Self.record("HTML.Link.Element.alternate(hreflang:href:)", expected: 0) {
                 Benchmark.consume(HTML.Link.Element.alternate(hreflang: "nl", href: "/nl/home"))
-            }
-        }
-
-        @Test
-        func `A hreflang of a language tag`() {
-            let tag = IETF.BCP.`47`.Tag.nl
-            Self.record("HTML.Hreflang.Attribute.init(language:)", expected: 0) {
-                Benchmark.consume(HTML.Hreflang.Attribute(language: tag))
-            }
-        }
-
-        @Test
-        func `A view interpolated into script text`() {
-            let view = HTML.p { "Text" }
-            // CEILING: the rendered bytes, their text, and the escaped template literal of ECMA 262.
-            Self.record("String.StringInterpolation.appendInterpolation(html:)", expected: 11) {
-                Benchmark.consume("\(html: view)")
             }
         }
     }

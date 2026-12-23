@@ -69,7 +69,7 @@
             HTML.script { HTML.Site.Finder.Script.source }
         }
     }
-#endif
 
-extension HTML.Site.Finder.View: Swift.Equatable {}
-extension HTML.Site.Finder.View: Swift.Hashable {}
+    extension HTML.Site.Finder.View: Swift.Equatable {}
+    extension HTML.Site.Finder.View: Swift.Hashable {}
+#endif

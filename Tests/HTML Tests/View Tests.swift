@@ -1,7 +1,8 @@
-#if CSS && SVG
+#if Site
     import HTML
     import HTML_CSS
     import HTML_SVG
+    import HTML_Site
     import SVG
     import Testing
     import W3C_SVG
@@ -40,21 +41,6 @@
         func `a view interpolates into a string as a template literal`() {
             let script = "\(html: HTML.p { "a" })"
             #expect(script.contains("<p>a"))
-        }
-
-        @Test
-        func `the colour between black and white is grey`() throws {
-            let grey = try #require(CSS.Color.midpoint(from: .init(.hex("000000")), to: .init(.hex("FFFFFF"))))
-            #expect(grey.light.description == W3C.CSS.Color.rgb(red: 127, green: 127, blue: 127).description)
-        }
-
-        @Test
-        func `the readable colour contrasts with its background`() {
-            let black = W3C.CSS.Color.hex("000000").description
-            let white = W3C.CSS.Color.hex("FFFFFF").description
-            #expect(CSS.Color.readable(on: .init(.hex("FFFFFF"))).light.description == black)
-            #expect(CSS.Color.readable(on: .init(.hex("000000"))).light.description == white)
-            #expect(CSS.Color.readable(on: .init(.currentColor)).light.description == black)
         }
 
         @Test

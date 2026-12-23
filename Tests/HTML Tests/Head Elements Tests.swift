@@ -1,6 +1,10 @@
 import HTML
-import IETF_BCP_47
 import Testing
+
+#if Site
+    import HTML_Site
+    import IETF_BCP_47
+#endif
 
 enum `Head Elements Tests` {}
 
@@ -39,20 +43,22 @@ extension `Head Elements Tests`.Test.Unit {
         )
     }
 
-    @Test
-    func `Alternate link for an BCP 47 language tag`() throws {
-        let tag = try IETF.BCP.`47`.Tag("nl-NL")
-        let rendered = try String(
-            HTML.Link.Element.alternate(
-                hreflang: .init(language: tag),
-                href: "https://example.com/nl/page"
+    #if Site
+        @Test
+        func `Alternate link for an BCP 47 language tag`() throws {
+            let tag = try IETF.BCP.`47`.Tag("nl-NL")
+            let rendered = try String(
+                HTML.Link.Element.alternate(
+                    hreflang: .init(language: tag),
+                    href: "https://example.com/nl/page"
+                )
             )
-        )
-        #expect(
-            rendered
-                == #"<link rel="alternate" hreflang="nl-NL" href="https://example.com/nl/page">"#
-        )
-    }
+            #expect(
+                rendered
+                    == #"<link rel="alternate" hreflang="nl-NL" href="https://example.com/nl/page">"#
+            )
+        }
+    #endif
 
     @Test
     func `Theme color without media`() throws {
