@@ -4,7 +4,6 @@
     public import HTML
     import IETF_RFC_4648
     public import SVG
-    import SVG_Render
     import W3C_SVG
     import WHATWG_URL_Form_Encoding
     import WHATWG_HTML

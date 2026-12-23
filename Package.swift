@@ -102,7 +102,6 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/ordinal", branch: "main"),
         .package(url: "https://github.com/rule-codes/cardinal", branch: "main"),
         .package(url: "https://github.com/rule-codes/executor", branch: "main"),
-        .package(url: "https://github.com/rule-codes/svg-render", branch: "main"),
         .package(url: "https://github.com/rule-codes/whatwg-html", branch: "main", traits: ["Render"]),
         .package(url: "https://github.com/rule-codes/w3c-svg", branch: "main"),
         .package(
@@ -205,7 +204,6 @@ let package = Package(
                 .product(name: "CSS", package: "css"),
                 .product(name: "CSS HTML Render", package: "css"),
                 .product(name: "SVG", package: "svg"),
-                .product(name: "SVG Render", package: "svg-render"),
                 .product(name: "W3C SVG", package: "w3c-svg"),
                 .product(name: "IETF RFC 4648", package: "ietf-rfc-4648"),
                 .product(name: "WHATWG URL Form Encoding", package: "whatwg-url"),

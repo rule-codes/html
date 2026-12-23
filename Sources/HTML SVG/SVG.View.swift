@@ -2,7 +2,7 @@
     public import CSS
     public import CSS_HTML_Render
     public import HTML
-    public import SVG_Render
+    public import SVG
 
     extension SVG.View {
         public func style<Declarations: W3C.CSS.HTML.Render.Declared>(
