@@ -2,6 +2,7 @@
     import Ordinal
     public import Renderer
     public import Renderer_Document
+    import WHATWG_HTML_Render
 
     extension WHATWG.HTML.DOM {
 
@@ -90,30 +91,6 @@
             push(name, attributes: attributes)
             pop()
         }
-
-        static func name(_ role: Renderer.Document.Semantic.Block?) -> String {
-            switch role {
-            case .heading(let level): "h\(level)"
-            case .paragraph: "p"
-            case .blockquote: "blockquote"
-            case .section: "section"
-            case .pre: "pre"
-            case .table: "table"
-            case .row: "tr"
-            case .cell(header: true): "th"
-            case .cell(header: false): "td"
-            case nil: "div"
-            }
-        }
-
-        static func name(_ role: Renderer.Document.Semantic.Inline?) -> String {
-            switch role {
-            case .emphasis: "em"
-            case .strong: "strong"
-            case .code: "code"
-            case nil: "span"
-            }
-        }
     }
 
     extension WHATWG.HTML.DOM.Sink {
@@ -128,8 +105,8 @@
                 ),
                 image: { self.single("img", attributes: [("src", $0), ("alt", $1)]) },
                 push: Renderer.Document.Push(
-                    block: { role, _ in self.push(Self.name(role)) },
-                    inline: { role, _ in self.push(Self.name(role)) },
+                    block: { role, _ in self.push(WHATWG.HTML.Context.tagName(forBlock: role)) },
+                    inline: { role, _ in self.push(WHATWG.HTML.Context.tagName(forInline: role)) },
                     list: { kind, _ in self.push(kind == .ordered ? "ol" : "ul") },
                     item: { self.push("li") },
                     link: { self.push("a", attributes: [("href", $0)]) },
