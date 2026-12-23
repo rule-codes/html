@@ -46,9 +46,9 @@
         struct `Rendered Behaviour` {
             static func html(
                 _ markdown: String,
-                configuration: Markdown.HTML.Render.Configuration = .default,
                 rendering: Markdown.HTML.Render.Rendering = .default,
-                previewOnly: Bool = false
+                previewOnly: Bool = false,
+                configuration: Markdown.HTML.Render.Configuration = .default
             ) throws -> String {
                 try String(
                     Markdown.HTML.Render(configuration: configuration, rendering: rendering, previewOnly: previewOnly) {
@@ -91,8 +91,9 @@
                         Markdown.HTML.Render.Rendering.Frame.Placeholder()
                     }
                 }
-                let applied = frame.applying(children: [], attributes: [.class(add: "c")])
-                #expect(applied.count == frame.prefix.count + frame.suffix.count + 1)
+                let attributes: [Markdown.HTML.Render.Rendering.Action] = [.class(add: "c")]
+                let applied = frame.applying(children: [], attributes: attributes)
+                #expect(applied.count == frame.prefix.count + attributes.count + frame.suffix.count)
             }
 
             @Test(arguments: ["Error", "Expected Failure", "Failed", "Runtime Warning", "Warning"])
