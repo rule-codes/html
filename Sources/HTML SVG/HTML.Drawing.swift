@@ -1,6 +1,6 @@
 #if SVG
     import Byte
-    public import HTML_Render
+    public import WHATWG_HTML_Render
     public import HTML
     import IETF_RFC_4648
     public import SVG

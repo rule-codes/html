@@ -26,3 +26,6 @@
         }
     }
 #endif
+
+extension HTML.Site.Bar.View: Swift.Equatable {}
+extension HTML.Site.Bar.View: Swift.Hashable {}

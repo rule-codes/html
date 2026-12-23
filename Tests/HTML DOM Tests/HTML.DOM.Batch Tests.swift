@@ -78,6 +78,8 @@
             batch.insert(button, into: root, before: nil)
             memory.apply(batch.drain())
             var received: [Int32] = []
+            let dispatch = unsafe WHATWG.HTML.DOM.Loop.dispatch
+            defer { unsafe WHATWG.HTML.DOM.Loop.dispatch = dispatch }
             unsafe WHATWG.HTML.DOM.Loop.dispatch = { received.append($0) }
             memory.fire(.click, on: memory.first("button"))
             #expect(received == [7])

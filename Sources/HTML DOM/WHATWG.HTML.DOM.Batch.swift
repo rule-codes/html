@@ -157,3 +157,6 @@
         }
     }
 #endif
+
+extension WHATWG.HTML.DOM.Batch: Swift.Equatable {}
+extension WHATWG.HTML.DOM.Batch: Swift.Hashable {}

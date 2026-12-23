@@ -108,6 +108,20 @@
             }
 
             @Test
+            func `microdata names a value, a size without a number counts as none and the larger plain icon wins`() {
+                let page = WHATWG.HTML.Page(
+                    "<meta itemprop=price content=9><link rel=icon sizes=any href=/a.png><link rel=icon sizes='x 32x32' href=/b.png>"
+                )
+                #expect(page.meta["price"] == "9")
+                #expect(page.links.map(\.size) == [.zero, 32])
+                #expect(page.icon(at: WHATWG.URL(parsing: "https://example.com/")!)?.description == "https://example.com/b.png")
+                let touch = WHATWG.HTML.Page(
+                    "<link rel=apple-touch-icon sizes=57x57 href=/c.png><link rel=apple-touch-icon sizes=180x180 href=/d.png>"
+                )
+                #expect(touch.icon(at: WHATWG.URL(parsing: "https://example.com/")!)?.description == "https://example.com/d.png")
+            }
+
+            @Test
             func `nothing is invented from an empty or broken page`() {
                 for html in ["", "<html", "<<<>>>", "<title>   </title>", "<meta name=description content='  '>"] {
                     let page = WHATWG.HTML.Page(html)

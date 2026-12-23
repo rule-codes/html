@@ -31,6 +31,22 @@
             }
 
             @Test
+            func `an answer without content is an empty page`() async throws {
+                let client = HTTP.Client.answered { _ in Response(status: 204) }
+                let page = try await WHATWG.HTML.Page.Fetch(client: client).page(at: IETF.RFC.`3986`.URI(unchecked: "https://example.com/e"))
+                #expect(page.text.isEmpty)
+            }
+
+            @Test
+            func `a style sheet's addresses leave out empty and inline ones`() {
+                let sheet = #"a{background:url(a.png)}b{background:url("")}c{background:url(data:x)}@import 'b.css';"#
+                var response = Response(status: 200, content: sheet.utf8.map { Byte(bitPattern: $0) })
+                response.headers.append(.init(name: .contentType, value: .init(unchecked: "text/css")))
+                let found = WHATWG.HTML.Page.Fetch.addresses(in: response, at: IETF.RFC.`3986`.URI(unchecked: "https://example.com/s.css"))
+                #expect(found.map(\.value) == ["https://example.com/a.png", "https://example.com/b.css"])
+            }
+
+            @Test
             func `an address that does not answer with success is refused with its status`() async {
                 await #expect(throws: WHATWG.HTML.Page.Fetch.Error.status(404)) {
                     try await WHATWG.HTML.Page.Fetch(client: Self.client).page(at: IETF.RFC.`3986`.URI(unchecked: "https://example.com/none"))

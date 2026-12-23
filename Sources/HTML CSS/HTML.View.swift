@@ -1,7 +1,7 @@
 #if CSS
     public import CSS
     import CSS_Theming
-    import HTML_Render
+    import WHATWG_HTML_Render
 
     extension HTML.View {
         @discardableResult

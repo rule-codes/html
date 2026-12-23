@@ -24,3 +24,6 @@
         }
     }
 #endif
+
+extension HTML.Site.Copy.View: Swift.Equatable {}
+extension HTML.Site.Copy.View: Swift.Hashable {}

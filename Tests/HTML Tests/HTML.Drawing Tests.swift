@@ -2,7 +2,7 @@
     import HTML
     import HTML_CSS
     import HTML_SVG
-    import HTML_Render_Test_Support
+    import WHATWG_HTML_Render_Test_Support
     import IETF_RFC_4648
     import SVG
     import W3C_SVG

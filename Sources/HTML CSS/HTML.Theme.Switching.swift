@@ -20,3 +20,6 @@
         }
     }
 #endif
+
+extension HTML.Theme.Switching: Swift.Equatable {}
+extension HTML.Theme.Switching: Swift.Hashable {}
