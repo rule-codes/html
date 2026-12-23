@@ -6,7 +6,6 @@
     import HTTP_Client
     import IETF_RFC_3986
     import IETF_RFC_9110
-    import Synchronization
     import Testing
     import WHATWG_HTML
 
@@ -29,14 +28,15 @@
                 "https://example.com/walks/": ("text/html", #"<a href="/">Home</a><a href="/old">Old</a>"#),
             ]
 
-            final class Sent: Sendable {
-                let addresses = Mutex<[String]>([])
+            actor Sent {
+                var addresses: [String] = []
+                func record(_ address: String) { addresses.append(address) }
             }
 
             static func client(_ sent: Sent) -> HTTP.Client {
                 HTTP.Client.answered { request in
                     guard case .resource(let uri) = request.target else { return Response(status: 400) }
-                    sent.addresses.withLock { $0.append(uri.value) }
+                    await sent.record(uri.value)
                     if uri.value == "https://example.com/old" {
                         return Response(status: 301, headers: .init([.init(name: .location, value: .init(unchecked: "/walks/"))]))
                     }
@@ -57,7 +57,7 @@
                     admitting: { $0.value.hasPrefix("https://example.com/") }
                 )
                 #expect(
-                    sent.addresses.withLock { $0 } == [
+                    await sent.addresses == [
                         "https://example.com/",
                         "https://example.com/style.css",
                         "https://example.com/walks/",
