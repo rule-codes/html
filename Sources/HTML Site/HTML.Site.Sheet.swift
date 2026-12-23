@@ -17,7 +17,7 @@
         ])
 
         public static func text(_ theme: HTML.Theme, adding more: [W3C.CSS.Stylesheet] = []) -> String {
-            ([W3C.CSS.Stylesheet(theme), base, parts, forms, listing] + more)
+            ([W3C.CSS.Stylesheet(theme), base, parts, forms, listing, gallery] + more)
                 .map(W3C.CSS.Stylesheet.Formatter().callAsFunction)
                 .joined()
         }

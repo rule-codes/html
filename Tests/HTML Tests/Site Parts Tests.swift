@@ -40,6 +40,16 @@
         }
 
         @Test
+        func `A card of a gallery links its title and shows its code, its facts and its text`() throws {
+            let gallery = try String(HTML.Site.Gallery([.init("sql", to: "/packages/sql", facts: ["a & b"], text: "Typed.", code: .init("select 1"))]))
+            #expect(gallery.contains(#"<a class="site-tile" href="/packages/sql">"#))
+            #expect(gallery.contains("<strong>sql</strong>"))
+            #expect(gallery.contains("select 1"))
+            #expect(gallery.contains("a &amp; b"))
+            #expect(gallery.contains("Typed."))
+        }
+
+        @Test
         func `A day names itself above its entries`() throws {
             let day = try String(HTML.Site.Day("Wed 9 Dec") { HTML.p { "Post" } })
             #expect(day == #"<section class="site-day"><h3 class="site-dayname">Wed 9 Dec</h3><p>Post</p></section>"#)

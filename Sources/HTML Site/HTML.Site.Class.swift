@@ -32,6 +32,10 @@
         public static let number: HTML.Class.Name = "site-number"
         public static let field: HTML.Class.Name = "site-field"
         public static let chips: HTML.Class.Name = "site-chips"
+        public static let gallery: HTML.Class.Name = "site-gallery"
+        public static let tile: HTML.Class.Name = "site-tile"
+        public static let frame: HTML.Class.Name = "site-frame"
+        public static let about: HTML.Class.Name = "site-about"
     }
 
     extension HTML.Site.Class {

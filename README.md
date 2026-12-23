@@ -202,6 +202,8 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `WHATWG.HTML.Site.Badge.Status` (enum)
 - `WHATWG.HTML.Site.Cell` (struct)
 - `WHATWG.HTML.Site.Chips` (struct)
+- `WHATWG.HTML.Site.Gallery` (struct)
+- `WHATWG.HTML.Site.Gallery.Card` (struct)
 - `WHATWG.HTML.Site.Choices` (struct)
 - `WHATWG.HTML.Site.Choices.Option` (struct)
 - `WHATWG.HTML.Site.Class` (enum)
