@@ -68,10 +68,8 @@ import WHATWG_HTML
                   </head>
                   <body>
                     <main>
-                      <h1>Title
-                      </h1>
-                      <p>Before <strong>bold</strong>.
-                      </p>
+                      <h1>Title</h1>
+                      <p>Before <strong>bold</strong>.</p>
                     </main>
                   </body>
                 </html>
@@ -107,12 +105,9 @@ import WHATWG_HTML
                   </head>
                   <body>
                     <article>
-                      <h1>Title
-                      </h1>
-                      <p>First paragraph
-                      </p>
-                      <p>Second paragraph
-                      </p>
+                      <h1>Title</h1>
+                      <p>First paragraph</p>
+                      <p>Second paragraph</p>
                     </article>
                   </body>
                 </html>
@@ -145,15 +140,12 @@ import WHATWG_HTML
                 <!doctype html>
                 <html>
                   <head>
-                    <title>Doctype Example
-                    </title>
+                    <title>Doctype Example</title>
                   </head>
                   <body>
                     <div>
-                      <h1>HTML5 Document
-                      </h1>
-                      <p>This document starts with a proper HTML5 doctype declaration.
-                      </p>
+                      <h1>HTML5 Document</h1>
+                      <p>This document starts with a proper HTML5 doctype declaration.</p>
                     </div>
                   </body>
                 </html>
@@ -189,16 +181,13 @@ import WHATWG_HTML
                 <!doctype html>
                 <html>
                   <head>
-                    <title>Test Page
-                    </title>
+                    <title>Test Page</title>
                     <meta charset="utf-8">
                   </head>
                   <body>
                     <main>
-                      <h1>Hello, World!
-                      </h1>
-                      <p>This is a test document.
-                      </p>
+                      <h1>Hello, World!</h1>
+                      <p>This is a test document.</p>
                     </main>
                   </body>
                 </html>
@@ -235,8 +224,7 @@ import WHATWG_HTML
                   <head>
                   </head>
                   <body>
-                    <div>  <span><strong>Nested</strong></span>Shown
-                    </div>
+                    <div>  <span><strong>Nested</strong></span>Shown</div>
                   </body>
                 </html>
                 """
@@ -266,8 +254,7 @@ import WHATWG_HTML
                     </style>
                   </head>
                   <body>
-                    <div class="padding-0 color-1">Styled content
-                    </div>
+                    <div class="padding-0 color-1">Styled content</div>
                   </body>
                 </html>
                 """
@@ -293,8 +280,7 @@ import WHATWG_HTML
                   </head>
                   <body>
                     <main>
-                      <h1>Pretty Printed
-                      </h1>
+                      <h1>Pretty Printed</h1>
                     </main>
                   </body>
                 </html>
@@ -340,24 +326,19 @@ import WHATWG_HTML
                 <!doctype html>
                 <html>
                   <head>
-                    <title>My Page
-                    </title>
+                    <title>My Page</title>
                     <meta charset="utf-8">
                   </head>
                   <body>
                     <header>
-                      <nav><a href="/">Home</a>
-                      </nav>
+                      <nav><a href="/">Home</a></nav>
                     </header>
                     <main>
-                      <h1>Welcome
-                      </h1>
-                      <p>This is the main content.
-                      </p>
+                      <h1>Welcome</h1>
+                      <p>This is the main content.</p>
                     </main>
                     <footer>
-                      <p>© 2025
-                      </p>
+                      <p>© 2025</p>
                     </footer>
                   </body>
                 </html>
@@ -401,8 +382,7 @@ import WHATWG_HTML
                   <head>
                   </head>
                   <body>
-                    <div>Hello, World!
-                    </div>
+                    <div>Hello, World!</div>
                   </body>
                 </html>
                 """
@@ -428,8 +408,7 @@ import WHATWG_HTML
                   <head>
                   </head>
                   <body>
-                    <div class="container" id="main-div" data-testid="test-element">Content with attributes
-                    </div>
+                    <div class="container" id="main-div" data-testid="test-element">Content with attributes</div>
                   </body>
                 </html>
                 """
@@ -472,19 +451,14 @@ import WHATWG_HTML
                   <body>
                     <article>
                       <header>
-                        <h1>Article Title
-                        </h1>
-                        <p>By Author Name
-                        </p>
+                        <h1>Article Title</h1>
+                        <p>By Author Name</p>
                       </header>
                       <section>
-                        <p>This is the first paragraph of the article.
-                        </p>
-                        <p>This is the second paragraph with more content.
-                        </p>
+                        <p>This is the first paragraph of the article.</p>
+                        <p>This is the second paragraph with more content.</p>
                       </section>
-                      <footer>Published on January 1, 2025
-                      </footer>
+                      <footer>Published on January 1, 2025</footer>
                     </article>
                   </body>
                 </html>
@@ -516,8 +490,7 @@ import WHATWG_HTML
                   <head>
                   </head>
                   <body>
-                    <div>Text before <strong>bold text</strong> and text after <em>italic text</em>.
-                    </div>
+                    <div>Text before <strong>bold text</strong> and text after <em>italic text</em>.</div>
                   </body>
                 </html>
                 """
@@ -565,8 +538,7 @@ import WHATWG_HTML
                   <head>
                   </head>
                   <body>
-                    <div data-message="Say &quot;Hello&quot; &amp; &#39;Goodbye&#39;" data-condition="x &lt; 10 &amp;&amp; y &gt; 5" id="no-escape-needed">
-                    </div>
+                    <div data-message="Say &quot;Hello&quot; &amp; 'Goodbye'" data-condition="x &lt; 10 &amp;&amp; y &gt; 5" id="no-escape-needed"></div>
                   </body>
                 </html>
                 """
@@ -616,12 +588,9 @@ import WHATWG_HTML
                   </head>
                   <body>
                     <div class="container">
-                      <h1>Content Display
-                      </h1>
-                      <aside>Alternate content
-                      </aside>
-                      <footer>Footer always shows
-                      </footer>
+                      <h1>Content Display</h1>
+                      <aside>Alternate content</aside>
+                      <footer>Footer always shows</footer>
                     </div>
                   </body>
                 </html>
@@ -662,12 +631,9 @@ import WHATWG_HTML
                   </head>
                   <body>
                     <article>
-                      <h1>Article Title
-                      </h1>
-                      <p>First paragraph of content.
-                      </p>
-                      <p>Second paragraph of content.
-                      </p>
+                      <h1>Article Title</h1>
+                      <p>First paragraph of content.</p>
+                      <p>Second paragraph of content.</p>
                     </article>
                   </body>
                 </html>
@@ -711,17 +677,12 @@ import WHATWG_HTML
                   </head>
                   <body>
                     <div class="content-wrapper">
-                      <h2>Section Title
-                      </h2>
-                      <p>First paragraph in the group.
-                      </p>
-                      <p>Second paragraph in the group.
-                      </p>
+                      <h2>Section Title</h2>
+                      <p>First paragraph in the group.</p>
+                      <p>Second paragraph in the group.</p>
                       <ul>
-                        <li>List item 1
-                        </li>
-                        <li>List item 2
-                        </li>
+                        <li>List item 1</li>
+                        <li>List item 2</li>
                       </ul>
                     </div>
                   </body>
@@ -766,15 +727,12 @@ import WHATWG_HTML
                   </head>
                   <body>
                     <div class="blog-post">
-                      <h1>Blog Post
-                      </h1>
+                      <h1>Blog Post</h1>
                       <div class="raw-content"><p>This content includes <strong>pre-formatted HTML</strong> that should render as-is.</p>
                 <blockquote cite="https://example.com">
                     <p>This is a quote with <em>emphasis</em> and a citation.</p>
-                </blockquote>
-                      </div>
-                      <p>This is regular text that will be escaped.
-                      </p>
+                </blockquote></div>
+                      <p>This is regular text that will be escaped.</p>
                     </div>
                   </body>
                 </html>
@@ -828,8 +786,8 @@ import WHATWG_HTML
                   </head>
                   <body>
                     <div>
-                      <h2>Interactive Content
-                      </h2><div id="interactive-widget">
+                      <h2>Interactive Content</h2>
+                      <div id="interactive-widget">
                     <p>Click the button below:</p>
                     <button onclick="alert('Hello!')">Click Me</button>
                 </div>
@@ -847,8 +805,7 @@ import WHATWG_HTML
                         border-radius: 4px;
                     }
                 </style>
-                      <p>The above widget was inserted as raw HTML.
-                      </p>
+                      <p>The above widget was inserted as raw HTML.</p>
                     </div>
                   </body>
                 </html>
@@ -902,21 +859,16 @@ import WHATWG_HTML
                     <main>
                       <header>
                         <nav>
-                          <h1>Site Navigation
-                          </h1>
+                          <h1>Site Navigation</h1>
                           <ul>
-                            <li><a>Home</a>
-                            </li>
-                            <li><a>About</a>
-                            </li>
+                            <li><a>Home</a></li>
+                            <li><a>About</a></li>
                           </ul>
                         </nav>
                       </header>
                       <section>
-                        <h2>Main Content
-                        </h2>
-                        <p>This demonstrates semantic HTML structure using HTML.Tag components.
-                        </p>
+                        <h2>Main Content</h2>
+                        <p>This demonstrates semantic HTML structure using HTML.Tag components.</p>
                       </section>
                     </main>
                   </body>
@@ -967,9 +919,10 @@ import WHATWG_HTML
                   <body>
                     <form method="post">
                       <fieldset>
-                        <legend>Contact Information
-                        </legend><input type="text" name="name" placeholder="Your Name"><br><input type="email" name="email" placeholder="Your Email">
-                        <hr><button type="submit">Submit Form</button>
+                        <legend>Contact Information</legend>
+                        <input type="text" name="name" placeholder="Your Name"><br><input type="email" name="email" placeholder="Your Email">
+                        <hr>
+                        <button type="submit">Submit Form</button>
                       </fieldset>
                     </form>
                   </body>
@@ -1009,12 +962,9 @@ import WHATWG_HTML
                   <body>
                     <form>
                       <div><label for="country">Country:</label><select id="country" name="country">
-                        <option value="us">USA
-                        </option>
-                        <option value="uk">UK
-                        </option>
-                        <option value="ca">Canada
-                        </option></select>
+                        <option value="us">USA</option>
+                        <option value="uk">UK</option>
+                        <option value="ca">Canada</option></select>
                       </div>
                     </form>
                   </body>
@@ -1045,10 +995,8 @@ import WHATWG_HTML
                   </head>
                   <body>
                     <div>
-                      <h1>Welcome &amp; Hello
-                      </h1>
-                      <p>This is a paragraph with &lt;special&gt; characters &amp; symbols.
-                      </p>
+                      <h1>Welcome &amp; Hello</h1>
+                      <p>This is a paragraph with &lt;special&gt; characters &amp; symbols.</p>
                     </div>
                   </body>
                 </html>
@@ -1081,12 +1029,9 @@ import WHATWG_HTML
                   </head>
                   <body>
                     <article>
-                      <h2>Code Examples
-                      </h2>
-                      <p>In HTML, use &amp;lt;tag&amp;gt; syntax (shown escaped).
-                      </p>
-                      <p>Copyright © 2025 - All rights reserved
-                      </p>
+                      <h2>Code Examples</h2>
+                      <p>In HTML, use &amp;lt;tag&amp;gt; syntax (shown escaped).</p>
+                      <p>Copyright © 2025 - All rights reserved</p>
                     </article>
                   </body>
                 </html>
@@ -1130,8 +1075,8 @@ import WHATWG_HTML
                   <body>
                     <form method="post">
                       <fieldset>
-                        <legend>Contact Form
-                        </legend><label>Name:</label><br><input type="text" name="name"><br><br><label>Email:</label><br><input type="email" name="email">
+                        <legend>Contact Form</legend>
+                        <label>Name:</label><br><input type="text" name="name"><br><br><label>Email:</label><br><input type="email" name="email">
                       </fieldset>
                     </form>
                   </body>
@@ -1168,24 +1113,19 @@ import WHATWG_HTML
                 <!doctype html>
                 <html>
                   <head>
-                    <title>Integration Test
-                    </title>
+                    <title>Integration Test</title>
                   </head>
                   <body>
                     <header>
-                      <h1>Welcome
-                      </h1>
+                      <h1>Welcome</h1>
                     </header>
                     <main>
                       <article>
-                        <h2>Article Title
-                        </h2>
-                        <p>Article content here.
-                        </p>
+                        <h2>Article Title</h2>
+                        <p>Article content here.</p>
                       </article>
                     </main>
-                    <footer>Footer
-                    </footer>
+                    <footer>Footer</footer>
                   </body>
                 </html>
                 """
@@ -1223,12 +1163,9 @@ import WHATWG_HTML
                   </head>
                   <body>
                     <ul>
-                      <li>First
-                      </li>
-                      <li>Third
-                      </li>
-                      <li>Fourth
-                      </li>
+                      <li>First</li>
+                      <li>Third</li>
+                      <li>Fourth</li>
                     </ul>
                   </body>
                 </html>
@@ -1254,8 +1191,7 @@ import WHATWG_HTML
                     </style>
                   </head>
                   <body>
-                    <div class="align-content-0">
-                    </div>
+                    <div class="align-content-0"></div>
                   </body>
                 </html>
                 """
@@ -1280,8 +1216,7 @@ import WHATWG_HTML
                     </style>
                   </head>
                   <body>
-                    <div class="align-content-0">
-                    </div>
+                    <div class="align-content-0"></div>
                   </body>
                 </html>
                 """
@@ -1308,14 +1243,10 @@ import WHATWG_HTML
                   </head>
                   <body>
                     <article>
-                      <h1>Welcome 欢迎 مرحبا
-                      </h1>
-                      <p>This is English.
-                      </p>
-                      <p>これは日本語です。
-                      </p>
-                      <p>هذه اللغة العربية.
-                      </p>
+                      <h1>Welcome 欢迎 مرحبا</h1>
+                      <p>This is English.</p>
+                      <p>これは日本語です。</p>
+                      <p>هذه اللغة العربية.</p>
                     </article>
                   </body>
                 </html>
@@ -1366,27 +1297,21 @@ import WHATWG_HTML
                 <!doctype html>
                 <html>
                   <head>
-                    <title>My Website
-                    </title>
+                    <title>My Website</title>
                     <meta charset="utf-8">
                     <meta name="viewport" content="width=device-width, initial-scale=1">
                   </head>
                   <body>
                     <main>
                       <section>
-                        <h1>Welcome to Our Site
-                        </h1>
-                        <p>This is a complete HTML document with proper structure.
-                        </p>
+                        <h1>Welcome to Our Site</h1>
+                        <p>This is a complete HTML document with proper structure.</p>
                       </section>
                       <aside>
-                        <h2>Sidebar
-                        </h2>
+                        <h2>Sidebar</h2>
                         <ul>
-                          <li>Link 1
-                          </li>
-                          <li>Link 2
-                          </li>
+                          <li>Link 1</li>
+                          <li>Link 2</li>
                         </ul>
                       </aside>
                     </main>
@@ -1428,8 +1353,7 @@ import WHATWG_HTML
                     </style>
                   </head>
                   <body>
-                    <div class="font-size-0 color-1">Mobile content
-                    </div>
+                    <div class="font-size-0 color-1">Mobile content</div>
                   </body>
                 </html>
                 """
@@ -1460,8 +1384,7 @@ import WHATWG_HTML
                     </style>
                   </head>
                   <body>
-                    <div class="color-0 display-1">Print content
-                    </div>
+                    <div class="color-0 display-1">Print content</div>
                   </body>
                 </html>
                 """
@@ -1525,10 +1448,8 @@ import WHATWG_HTML
                   </head>
                   <body>
                     <div>
-                      <h1 class="font-size-0 font-size-1">Responsive Title
-                      </h1>
-                      <p class="display-2 margin-3 margin-4">This paragraph adapts to different screen sizes
-                      </p>
+                      <h1 class="font-size-0 font-size-1">Responsive Title</h1>
+                      <p class="display-2 margin-3 margin-4">This paragraph adapts to different screen sizes</p>
                     </div>
                   </body>
                 </html>
@@ -1558,8 +1479,7 @@ import WHATWG_HTML
                     </style>
                   </head>
                   <body>
-                    <div class="padding-0 color-1">Regular content without media queries
-                    </div>
+                    <div class="padding-0 color-1">Regular content without media queries</div>
                   </body>
                 </html>
                 """
@@ -1588,10 +1508,8 @@ import WHATWG_HTML
                   </head>
                   <body>
                     <main>
-                      <h1>Byte Array Test
-                      </h1>
-                      <p>Testing [Byte] rendering path
-                      </p>
+                      <h1>Byte Array Test</h1>
+                      <p>Testing [Byte] rendering path</p>
                     </main>
                   </body>
                 </html>
@@ -1624,12 +1542,9 @@ import WHATWG_HTML
                   </head>
                   <body>
                     <ul class="nav-menu">
-                      <li><a href="/home">Home</a>
-                      </li>
-                      <li><a href="/about">About</a>
-                      </li>
-                      <li><a href="/contact">Contact</a>
-                      </li>
+                      <li><a href="/home">Home</a></li>
+                      <li><a href="/about">About</a></li>
+                      <li><a href="/contact">Contact</a></li>
                     </ul>
                   </body>
                 </html>
@@ -1690,10 +1605,9 @@ import WHATWG_HTML
                   </head>
                   <body>
                     <form method="post" action="/submit">
-                      <div class="form-group"><label for="name">Name:</label><input type="text" id="name" name="name" placeholder="Enter your name" required>
-                      </div>
-                      <div class="form-group"><label for="email">Email:</label><input type="email" id="email" name="email" placeholder="Enter your email" required>
-                      </div><button type="submit" class="btn-primary">Submit</button>
+                      <div class="form-group"><label for="name">Name:</label><input type="text" id="name" name="name" placeholder="Enter your name" required></div>
+                      <div class="form-group"><label for="email">Email:</label><input type="email" id="email" name="email" placeholder="Enter your email" required></div>
+                      <button type="submit" class="btn-primary">Submit</button>
                     </form>
                   </body>
                 </html>
@@ -1735,7 +1649,8 @@ import WHATWG_HTML
                   </head>
                   <body>
                     <div class="media-container"><img src="/images/hero.jpg" alt="Hero image" width="800" height="600" loading="lazy"><video controls width="640" height="480" poster="/images/video-poster.jpg">
-                      <source src="/videos/demo.mp4" type="video/mp4">Your browser does not support the video tag.</video>
+                      <source src="/videos/demo.mp4" type="video/mp4">
+                      Your browser does not support the video tag.</video>
                     </div>
                   </body>
                 </html>
@@ -1782,8 +1697,7 @@ import WHATWG_HTML
                   </head>
                   <body>
                     <header>
-                      <nav><span>Welcome, User!</span><a href="/logout">Logout</a>
-                      </nav>
+                      <nav><span>Welcome, User!</span><a href="/logout">Logout</a></nav>
                     </header>
                   </body>
                 </html>
@@ -1820,15 +1734,12 @@ import WHATWG_HTML
                   </head>
                   <body>
                     <header>
-                      <h1>My Website
-                      </h1>
+                      <h1>My Website</h1>
                     </header>
                     <main>
-                      <p>Welcome to my site.
-                      </p>
+                      <p>Welcome to my site.</p>
                     </main>
-                    <footer><small>© 2025</small>
-                    </footer>
+                    <footer><small>© 2025</small></footer>
                   </body>
                 </html>
                 """
@@ -1857,8 +1768,7 @@ import WHATWG_HTML
                     </style>
                   </head>
                   <body>
-                    <div class="font-size-0 color-1">Styled content
-                    </div>
+                    <div class="font-size-0 color-1">Styled content</div>
                   </body>
                 </html>
                 """
@@ -1901,10 +1811,8 @@ import WHATWG_HTML
                   </head>
                   <body>
                     <div class="container">
-                      <h1 class="font-family-0 color-1">Welcome
-                      </h1>
-                      <p class="background-color-2 padding-3 color-4">This paragraph has styling.
-                      </p>
+                      <h1 class="font-family-0 color-1">Welcome</h1>
+                      <p class="background-color-2 padding-3 color-4">This paragraph has styling.</p>
                     </div>
                   </body>
                 </html>
@@ -1939,8 +1847,7 @@ import WHATWG_HTML
                     </style>
                   </head>
                   <body>
-                    <div class="padding-0"><a class="text-decoration-1 color-2" href="https://example.com">Styled link</a>
-                    </div>
+                    <div class="padding-0"><a class="text-decoration-1 color-2" href="https://example.com">Styled link</a></div>
                   </body>
                 </html>
                 """

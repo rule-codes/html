@@ -23,8 +23,7 @@ import WHATWG_HTML
         let text = String(decoding: bytes.map(\.bitPattern), as: UTF8.self)
         #expect(
             text == """
-                <div>test
-                </div>
+                <div>test</div>
                 """
         )
     }

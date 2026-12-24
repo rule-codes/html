@@ -1,6 +1,7 @@
 import Byte
 import Dictionary_Ordered
 import HTML
+import Renderer_Document
 import Testing
 import WHATWG_HTML
 
@@ -125,5 +126,112 @@ import WHATWG_HTML
 
         let distinct = Swift.Set((0..<200).map { _ in render() })
         #expect(distinct.count == 1)
+    }
+}
+
+extension `HTML.Context Tests` {
+    private func pretty(@HTML.Builder _ content: () -> some HTML.View) throws -> String {
+        try { () throws(HTML.Render.Configuration.Error) in try String(content(), configuration: .pretty) }()
+    }
+
+    @Test func `a block that holds only text closes on its own line's end`() throws {
+        #expect(try pretty { tag("p") { "Hello" } } == "<p>Hello</p>")
+        #expect(try pretty { tag("p") {} } == "<p></p>")
+        #expect(try pretty { tag("title") { "Page" } } == "<title>Page</title>")
+    }
+
+    @Test func `a block that holds a block closes on a line of its own`() throws {
+        let html = try pretty {
+            tag("div") {
+                tag("p") { "a" }
+                tag("p") { "b" }
+            }
+        }
+        #expect(
+            html == """
+                <div>
+                  <p>a</p>
+                  <p>b</p>
+                </div>
+                """
+        )
+    }
+
+    @Test func `text and inline elements after a block start a line, and stay together on it`() throws {
+        let html = try pretty {
+            tag("div") {
+                tag("p") { "a" }
+                tag("b") { "bold" }
+                tag("i") { "italic" }
+                " text"
+            }
+        }
+        #expect(
+            html == """
+                <div>
+                  <p>a</p>
+                  <b>bold</b><i>italic</i> text
+                </div>
+                """
+        )
+    }
+
+    @Test func `an inline element that holds a block passes its lines to the block around it`() throws {
+        let html = try pretty { tag("div") { tag("a") { tag("p") { "a" } } } }
+        #expect(
+            html == """
+                <div><a>
+                  <p>a</p></a>
+                </div>
+                """
+        )
+    }
+
+    @Test func `no whitespace is added inside preformatted text`() throws {
+        let html = try pretty {
+            tag("div") {
+                tag("pre") {
+                    "a\n  b"
+                    tag("div") { "c" }
+                    "d"
+                }
+            }
+        }
+        #expect(
+            html == """
+                <div>
+                  <pre>a
+                  b<div>c</div>d</pre>
+                </div>
+                """
+        )
+    }
+
+    @Test func `an apostrophe in a quoted attribute value stays as it is`() throws {
+        #expect(try String(tag("p") { "it's" }.attribute("title", "it's \"5 < 6\"")) == #"<p title="it's &quot;5 &lt; 6&quot;">it's</p>"#)
+    }
+
+    @Test func `an element is opened and closed by name, with the attributes set before it`() {
+        var context = HTML.Context(.pretty)
+        context.set(attribute: "id", "a")
+        context.open(tagName: "div", display: .block)
+        context.open(tagName: "hr", display: .block, kind: .void)
+        context.close()
+        context.open(tagName: "pre", display: .block, whitespace: .preserved)
+        context.open(tagName: "b", display: .inline)
+        context.text("x\n")
+        context.close()
+        context.close()
+        context.close()
+        context.close()
+        #expect(
+            String(decoding: context.bytes, as: UTF8.self) == """
+                <div id="a">
+                  <hr>
+                  <pre><b>x
+                </b></pre>
+                </div>
+                """
+        )
     }
 }

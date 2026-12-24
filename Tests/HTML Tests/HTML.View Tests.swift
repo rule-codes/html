@@ -402,12 +402,12 @@ import WHATWG_HTML
 
     @Test func `quotes and brackets in a value are written as entities`() throws {
         let html = try String(tag("div").attribute("data-value", "value\" onclick=\"alert('XSS')"))
-        #expect(html == #"<div data-value="value&quot; onclick=&quot;alert(&#39;XSS&#39;)"></div>"#)
+        #expect(html == #"<div data-value="value&quot; onclick=&quot;alert('XSS')"></div>"#)
     }
 
     @Test func `a value of markup is written as entities`() throws {
         let html = try String(tag("div").attribute("data-value", "<tag attr=\"value\" & 'quotes'> x<10 y>5"))
-        #expect(html == #"<div data-value="&lt;tag attr=&quot;value&quot; &amp; &#39;quotes&#39;&gt; x&lt;10 y&gt;5"></div>"#)
+        #expect(html == #"<div data-value="&lt;tag attr=&quot;value&quot; &amp; 'quotes'&gt; x&lt;10 y&gt;5"></div>"#)
     }
 
     @Test func `a value keeps its line breaks and other scripts`() throws {
@@ -502,7 +502,7 @@ import WHATWG_HTML
     func `an attribute value escapes quotes as well`() throws {
         let html = tag("b").attribute("title", "a&b<c>d\"e'f é")
 
-        #expect(try String(html) == "<b title=\"a&amp;b&lt;c&gt;d&quot;e&#39;f é\"></b>")
+        #expect(try String(html) == "<b title=\"a&amp;b&lt;c&gt;d&quot;e'f é\"></b>")
     }
 
     @Test

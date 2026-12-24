@@ -45,8 +45,7 @@ import WHATWG_HTML
                   </style>
                  </head>
                  <body>
-                  <div class="color-0">x
-                  </div>
+                  <div class="color-0">x</div>
                  </body>
                 </html>
                 """

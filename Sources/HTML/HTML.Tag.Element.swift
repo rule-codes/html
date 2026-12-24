@@ -179,7 +179,7 @@ extension HTML.Tag.Element where Content: HTML.View {
             self.isVoid = elementType.content.model == WHATWG.HTML.Content.Model.nothing
         } else {
             self.isBlock = true
-            self.isVoid = false
+            self.isVoid = tag == "param"
         }
         self.name = tag
         self.isPreElement = tag == "pre"

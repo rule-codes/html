@@ -7,8 +7,8 @@ extension HTML.Context {
         let tag: String
         let isVoid: Bool
         let isBlock: Bool
-        let isPreElement: Bool
         let savedAttributes: HTML.Context.Attributes
         let savedIndentation: [Byte]
+        let savedLayout: Layout
     }
 }
