@@ -2,7 +2,7 @@
     public import HTML
     public import SwiftUI
     public import WebKit
-    public import WHATWG_HTML
+    import WHATWG_HTML
 
     extension HTML.Document {
         @MainActor

@@ -220,7 +220,7 @@
         @Test
         func `A member`() {
             let exit = HTML.Site.Person.Exit("Sign out", action: "/sign-out")
-            Self.record("HTML.Site.Person.Member.init(name:account:exit:)", expected: 0) {
+            Self.record("HTML.Site.Person.Member.init(name:picture:account:exit:)", expected: 0) {
                 Benchmark.consume(HTML.Site.Person.Member(name: "Ada", account: Self.byHandLink, exit: exit))
             }
         }

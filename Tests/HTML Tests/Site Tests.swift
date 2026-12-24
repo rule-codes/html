@@ -114,6 +114,23 @@
         }
 
         @Test
+        func `The account button shows a member's picture, else the initial, and a guest's icon`() throws {
+            var member = HTML.Site.Person.Member(
+                name: "ada",
+                account: .init("Account", to: "https://id.example/account"),
+                exit: .init("Sign out", action: "https://id.example/sign-out")
+            )
+            var frame = `Site Tests`.frame
+            #expect(try String(HTML.Site.Frame.View(frame) { HTML.Empty() }).contains(#"<span class="site-avatar" aria-hidden="true"><svg"#))
+            frame.sidebar.person = .member(member)
+            #expect(try String(HTML.Site.Frame.View(frame) { HTML.Empty() }).contains(#"<span class="site-avatar" aria-hidden="true">A</span>"#))
+            member.picture = "https://pictures.example/ada.png"
+            frame.sidebar.person = .member(member)
+            let page = try String(HTML.Site.Frame.View(frame) { HTML.Empty() })
+            #expect(page.contains(#"<img src="https://pictures.example/ada.png" alt referrerpolicy="no-referrer">"#))
+        }
+
+        @Test
         func `Chips mark the link the reader is on`() throws {
             let chips = try String(HTML.Site.Chips([.init("Packages", to: "/packages"), .init("Status", to: "/status")], current: "/status"))
             #expect(chips == #"<nav class="site-chips"><a href="/packages">Packages</a><a aria-current="page" href="/status">Status</a></nav>"#)

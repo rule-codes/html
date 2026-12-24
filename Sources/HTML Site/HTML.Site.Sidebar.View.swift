@@ -80,7 +80,11 @@
                 .class(HTML.Site.Class.rows)
                 if let person = sidebar.person {
                     HTML.Site.Sidebar.Foot(name: name, note: note, label: ([name] + (note.map { [$0] } ?? []) + [sidebar.labels.account]).joined(separator: ", ")) {
-                        HTML.Site.Glyph.person
+                        if case .member(let member) = person {
+                            HTML.Site.Person.Member.Portrait(member)
+                        } else {
+                            HTML.Site.Glyph.person
+                        }
                     } aside: {
                         if case .guest(let entrance) = person {
                             HTML.a(href: .init(value: entrance.address)) { entrance.label }
