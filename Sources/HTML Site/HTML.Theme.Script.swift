@@ -43,15 +43,15 @@
                 switch byte {
                 case 0x22: text += [0x5C, 0x22]
                 case 0x5C: text += [0x5C, 0x5C]
-                case 0x3C, 0x00...0x1F: text += Array(unicodeEscape(UInt16(byte)).utf8)
+                case 0x3C, 0x00...0x1F: text += unicodeEscape(UInt16(byte)).utf8
 
                 case 0xE2 where rest.starts(with: [0x80, 0xA8]):
                     rest.removeFirst(2)
-                    text += Array(unicodeEscape(0x2028).utf8)
+                    text += unicodeEscape(0x2028).utf8
 
                 case 0xE2 where rest.starts(with: [0x80, 0xA9]):
                     rest.removeFirst(2)
-                    text += Array(unicodeEscape(0x2029).utf8)
+                    text += unicodeEscape(0x2029).utf8
 
                 default: text.append(byte)
                 }
