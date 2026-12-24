@@ -32,6 +32,10 @@ extension HTML {
         var scope: String
 
         var stateStack: [State]
+
+        var continues: Bool
+
+        var sheeted: Int?
     }
 }
 
@@ -46,6 +50,8 @@ extension HTML.Context {
         self.styleCounter = 0
         self.scope = ""
         self.stateStack = []
+        self.continues = false
+        self.sheeted = nil
         self.bytes.reserveCapacity(configuration.reservedCapacity)
     }
 }
@@ -53,6 +59,20 @@ extension HTML.Context {
 extension HTML.Context {
 
     private static let unstyled = Styles()
+
+    private var isAtStart: Bool { bytes.isEmpty && !continues }
+
+    init(beside context: Self) {
+        self.init(context.configuration)
+        styles = context.styles
+        styleCounter = context.styleCounter
+        scope = context.scope
+    }
+
+    mutating func adopt(stylesOf context: Self) {
+        styles = context.styles
+        styleCounter = context.styleCounter
+    }
 }
 
 extension HTML.Context {
@@ -70,7 +90,7 @@ extension HTML.Context {
         let isPrettyPrinting = !context.configuration.newline.isEmpty
 
         if isPrettyPrinting {
-            if !context.bytes.isEmpty {
+            if !context.isAtStart {
                 context.bytes.append(contentsOf: context.configuration.newline)
             }
             context.bytes.append(contentsOf: context.currentIndentation)
@@ -149,7 +169,7 @@ extension HTML.Context {
         let isPrettyPrinting = !context.configuration.newline.isEmpty
 
         if isPrettyPrinting {
-            if !context.bytes.isEmpty {
+            if !context.isAtStart {
                 context.bytes.append(contentsOf: context.configuration.newline)
             }
             context.bytes.append(contentsOf: context.currentIndentation)
@@ -185,7 +205,7 @@ extension HTML.Context {
         let isPrettyPrinting = !context.configuration.newline.isEmpty
 
         if isPrettyPrinting {
-            if !context.bytes.isEmpty {
+            if !context.isAtStart {
                 context.bytes.append(contentsOf: context.configuration.newline)
             }
             context.bytes.append(contentsOf: context.currentIndentation)
@@ -220,7 +240,7 @@ extension HTML.Context {
     public mutating func `break`(_ kind: Renderer.Document.Action.Break) {
         let isPrettyPrinting = !configuration.newline.isEmpty
         if isPrettyPrinting {
-            if !bytes.isEmpty {
+            if !isAtStart {
                 bytes.append(contentsOf: configuration.newline)
             }
             bytes.append(contentsOf: currentIndentation)
@@ -235,7 +255,7 @@ extension HTML.Context {
     public mutating func image(source: String, alt: String) {
         let isPrettyPrinting = !configuration.newline.isEmpty
         if isPrettyPrinting {
-            if !bytes.isEmpty {
+            if !isAtStart {
                 bytes.append(contentsOf: configuration.newline)
             }
             bytes.append(contentsOf: currentIndentation)
@@ -280,6 +300,7 @@ extension HTML.Context {
 extension HTML.Context {
 
     mutating func writeOpeningTag(_ tag: String) {
+        if let sheeted, sheeted < Int(clamping: styles.count) { writeStyle(from: sheeted) }
         bytes.append(.ascii.lessThanSign)
         write(utf8: tag)
 
@@ -295,6 +316,14 @@ extension HTML.Context {
             }
         }
         bytes.append(.ascii.greaterThanSign)
+    }
+
+    private mutating func writeStyle(from first: Int) {
+        bytes.append(contentsOf: [Byte].html.tag.open("style"))
+        bytes.append(contentsOf: stylesheet(from: first, baseIndentation: []))
+        bytes.append(contentsOf: configuration.newline)
+        bytes.append(contentsOf: [Byte].html.tag.close("style"))
+        sheeted = Int(clamping: styles.count)
     }
 
     mutating func writeClosingTag(_ tag: String) {
@@ -433,7 +462,7 @@ extension HTML.Context {
         let htmlIsBlock = isPrettyPrinting && isBlock
 
         if htmlIsBlock {
-            if !context.bytes.isEmpty {
+            if !context.isAtStart {
                 context.bytes.append(contentsOf: context.configuration.newline)
             }
             context.bytes.append(contentsOf: context.currentIndentation)
@@ -526,10 +555,17 @@ extension HTML.Context {
 extension HTML.Context {
 
     public func stylesheet(baseIndentation: [Byte] = []) -> ContiguousArray<Byte> {
+        stylesheet(from: 0, baseIndentation: baseIndentation)
+    }
 
+    func stylesheet(from first: Int, baseIndentation: [Byte]) -> ContiguousArray<Byte> {
+
+        var index = 0
         var grouped: [HTML.Style.Rule.At?: [(style: HTML.Style.Rule, className: String)]] = [:]
         var groupOrder: [HTML.Style.Rule.At?] = []
         styles.forEach { style, className in
+            defer { index += 1 }
+            guard index >= first else { return }
             if grouped[style.enclosing] == nil {
                 groupOrder.append(style.enclosing)
             }
@@ -589,6 +625,65 @@ extension HTML.Context {
 
     public var stylesheet: String {
         String(decoding: stylesheet(baseIndentation: []), as: UTF8.self)
+    }
+}
+
+extension HTML.Context {
+
+    mutating func writeStart(head: borrowing Self, margin: [Byte]) {
+        let indent = configuration.indentation
+        let newline = configuration.newline
+
+        bytes.append(contentsOf: [Byte].html.tag.doctype)
+
+        bytes.append(contentsOf: newline)
+        bytes.append(contentsOf: [Byte].html.tag.open)
+
+        bytes.append(contentsOf: newline)
+        bytes.append(contentsOf: indent)
+        bytes.append(contentsOf: [Byte].html.tag.open("head"))
+
+        if head.bytes.starts(with: margin) {
+            bytes.append(contentsOf: newline)
+        }
+        bytes.append(contentsOf: head.bytes)
+
+        let stylesheet = head.stylesheet(baseIndentation: margin + indent)
+        if !head.styles.isEmpty {
+            bytes.append(contentsOf: newline)
+            bytes.append(contentsOf: indent)
+            bytes.append(contentsOf: indent)
+            bytes.append(contentsOf: [Byte].html.tag.open("style"))
+            bytes.append(contentsOf: stylesheet)
+            bytes.append(contentsOf: newline)
+            bytes.append(contentsOf: indent)
+            bytes.append(contentsOf: indent)
+            bytes.append(contentsOf: [Byte].html.tag.close("style"))
+        }
+
+        bytes.append(contentsOf: newline)
+        bytes.append(contentsOf: indent)
+        bytes.append(contentsOf: [Byte].html.tag.close("head"))
+
+        bytes.append(contentsOf: newline)
+        bytes.append(contentsOf: indent)
+        bytes.append(contentsOf: [Byte].html.tag.open("body"))
+    }
+
+    mutating func write(body: ContiguousArray<Byte>, margin: [Byte]) {
+        if body.starts(with: margin) {
+            bytes.append(contentsOf: configuration.newline)
+        }
+        bytes.append(contentsOf: body)
+    }
+
+    mutating func writeEnd() {
+        bytes.append(contentsOf: configuration.newline)
+        bytes.append(contentsOf: configuration.indentation)
+        bytes.append(contentsOf: [Byte].html.tag.close("body"))
+
+        bytes.append(contentsOf: configuration.newline)
+        bytes.append(contentsOf: [Byte].html.tag.close)
     }
 }
 

@@ -289,6 +289,15 @@ extension HTML {
     public typealias ForEach = Renderer.Document.ForEach
 }
 
+#if !hasFeature(Embedded)
+    extension HTML {
+
+        public typealias Awaited = Renderer.Document.Awaited
+
+        public typealias Arriving = Renderer.Document.Arriving
+    }
+#endif
+
 extension HTML {
     public typealias Builder = Renderer.Document.Builder
 }

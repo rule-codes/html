@@ -37,73 +37,25 @@ extension HTML.__DocumentProtocol {
         context: inout HTML.Context
     ) {
         let configuration = context.configuration
-        let indent = configuration.indentation
+        let margin = configuration.indentation + configuration.indentation
 
         let bodyState = Ownership.Mutable(HTML.Context(configuration))
-        bodyState.value.currentIndentation = indent + indent
+        bodyState.value.currentIndentation = margin
         var bodyRenderCtx = Renderer.Document.Context.html(state: bodyState)
         bodyRenderCtx.render(html.body)
         let bodyBytes = bodyState.value.bytes
 
-        let newline = configuration.newline
-
-        let contentIndent = indent + indent
-
-        context.bytes.append(contentsOf: [Byte].html.tag.doctype)
-
-        context.bytes.append(contentsOf: newline)
-        context.bytes.append(contentsOf: [Byte].html.tag.open)
-
-        context.bytes.append(contentsOf: newline)
-        context.bytes.append(contentsOf: indent)
-        context.bytes.append(contentsOf: [Byte].html.tag.open("head"))
-
         bodyState.value.bytes = ContiguousArray<Byte>()
-        bodyState.value.currentIndentation = indent + indent
+        bodyState.value.currentIndentation = margin
         var headRenderCtx = Renderer.Document.Context.html(state: bodyState)
         headRenderCtx.render(html.head)
-        let headBytes = bodyState.value.bytes
-        if headBytes.starts(with: contentIndent) {
-            context.bytes.append(contentsOf: newline)
-        }
-        context.bytes.append(contentsOf: headBytes)
         bodyState.value.styles.forEach { key, value in
             context.styles[key] = value
         }
 
-        let styleContentIndent = indent + indent + indent
-        let stylesheetBytes = bodyState.value.stylesheet(baseIndentation: styleContentIndent)
-        if !bodyState.value.styles.isEmpty {
-            context.bytes.append(contentsOf: newline)
-            context.bytes.append(contentsOf: indent)
-            context.bytes.append(contentsOf: indent)
-            context.bytes.append(contentsOf: [Byte].html.tag.open("style"))
-            context.bytes.append(contentsOf: stylesheetBytes)
-            context.bytes.append(contentsOf: newline)
-            context.bytes.append(contentsOf: indent)
-            context.bytes.append(contentsOf: indent)
-            context.bytes.append(contentsOf: [Byte].html.tag.close("style"))
-        }
-
-        context.bytes.append(contentsOf: newline)
-        context.bytes.append(contentsOf: indent)
-        context.bytes.append(contentsOf: [Byte].html.tag.close("head"))
-
-        context.bytes.append(contentsOf: newline)
-        context.bytes.append(contentsOf: indent)
-        context.bytes.append(contentsOf: [Byte].html.tag.open("body"))
-
-        if bodyBytes.starts(with: contentIndent) {
-            context.bytes.append(contentsOf: newline)
-        }
-        context.bytes.append(contentsOf: bodyBytes)
-
-        context.bytes.append(contentsOf: newline)
-        context.bytes.append(contentsOf: indent)
-        context.bytes.append(contentsOf: [Byte].html.tag.close("body"))
-
-        context.bytes.append(contentsOf: newline)
-        context.bytes.append(contentsOf: [Byte].html.tag.close)
+        context.writeStart(head: bodyState.value, margin: margin)
+        context.write(body: bodyBytes, margin: margin)
+        context.writeEnd()
     }
 }
 
