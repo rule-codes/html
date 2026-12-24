@@ -64,9 +64,9 @@ extension HTML.Context.Attributes {
         }
     }
 
-    public mutating func removeAll() {
+    public mutating func removeAll(keepingCapacity: Bool = false) {
         first = nil
-        rest.removeAll()
+        rest.removeAll(keepingCapacity: keepingCapacity)
     }
 
     public func forEach<Failure: Swift.Error>(

@@ -103,18 +103,22 @@ extension HTML.Context {
         kind: Renderer.Document.Element.Kind = .normal,
         whitespace: Renderer.Document.Element.Whitespace = .collapsed
     ) {
-        Self._pushElement(
-            &self,
-            tagName: tagName,
+        if display == .block { startLine() } else { leaveBlock() }
+        writeOpeningTag(tagName)
+        attributes.removeAll(keepingCapacity: true)
+        enter(
+            tag: tagName,
             isBlock: display == .block,
             isVoid: kind == .void,
-            isPreElement: whitespace == .preserved
+            isPreElement: whitespace == .preserved,
+            outer: Attributes()
         )
     }
 
     public mutating func close() {
-        Self._popElement(&self)
-        attributes.removeAll()
+        guard let state = stateStack.popLast() else { return }
+        leave(state)
+        attributes.removeAll(keepingCapacity: true)
     }
 
     public static func _pushBlock(
@@ -184,7 +188,9 @@ extension HTML.Context {
         context.write(utf8: "<a href=\"")
         context.escapeAttributeValue(copy)
         context.write(utf8: "\">")
-        context.enter(tag: "a", isBlock: false, isVoid: false, isPreElement: false)
+        let outer = context.attributes
+        context.attributes.removeAll()
+        context.enter(tag: "a", isBlock: false, isVoid: false, isPreElement: false, outer: outer)
     }
 
     public static func _popLink(_ context: inout Self) {
@@ -199,18 +205,21 @@ extension HTML.Context {
         bytes.append(.ascii.lessThanSign)
         write(utf8: tag)
 
-        let currentAttributes = attributes
-        currentAttributes.forEach { name, value in
-            bytes.append(.ascii.space)
-            write(utf8: name)
-            if !value.isEmpty {
-                bytes.append(.ascii.equalsSign)
-                bytes.append(.ascii.dquote)
-                escapeAttributeValue(value)
-                bytes.append(.ascii.dquote)
-            }
+        if let first = attributes.first { write(attribute: first.name, first.value) }
+        for index in attributes.rest.indices {
+            write(attribute: attributes.rest[index].name, attributes.rest[index].value)
         }
         bytes.append(.ascii.greaterThanSign)
+    }
+
+    private mutating func write(attribute name: String, _ value: String) {
+        bytes.append(.ascii.space)
+        write(utf8: name)
+        guard !value.isEmpty else { return }
+        bytes.append(.ascii.equalsSign)
+        bytes.append(.ascii.dquote)
+        escapeAttributeValue(value)
+        bytes.append(.ascii.dquote)
     }
 
     private mutating func writeStyle(from first: Int) {
@@ -356,37 +365,40 @@ extension HTML.Context {
     ) {
         if isBlock { context.startLine() } else { context.leaveBlock() }
         context.writeOpeningTag(tagName)
-        context.enter(tag: tagName, isBlock: isBlock, isVoid: isVoid, isPreElement: isPreElement)
+        let outer = context.attributes
+        context.attributes.removeAll()
+        context.enter(tag: tagName, isBlock: isBlock, isVoid: isVoid, isPreElement: isPreElement, outer: outer)
     }
 
-    private mutating func enter(tag: String, isBlock: Bool, isVoid: Bool, isPreElement: Bool) {
+    private mutating func enter(tag: String, isBlock: Bool, isVoid: Bool, isPreElement: Bool, outer: Attributes) {
         stateStack.append(
             State(
                 tag: tag,
                 isVoid: isVoid,
                 isBlock: isBlock,
-                savedAttributes: attributes,
+                savedAttributes: outer,
                 savedIndentation: currentIndentation,
                 savedLayout: layout
             )
         )
-        attributes.removeAll()
         if isBlock && !isVoid && !isPreElement { currentIndentation += configuration.indentation }
         layout = Layout(isPreserved: layout.isPreserved || isPreElement)
     }
 
     static func _popElement(_ context: inout Self) {
         guard let state = context.stateStack.popLast() else { return }
-        let hasLines = context.layout.hasLines
-
+        context.leave(state)
         context.attributes = state.savedAttributes
-        context.currentIndentation = state.savedIndentation
-        if state.isBlock && hasLines { context.startLine() }
+    }
 
-        context.layout = state.savedLayout
-        context.layout.hasLines = context.layout.hasLines || hasLines
-        context.layout.followsBlock = state.isBlock
-        if !state.isVoid { context.writeClosingTag(state.tag) }
+    private mutating func leave(_ state: State) {
+        let hasLines = layout.hasLines
+        currentIndentation = state.savedIndentation
+        if state.isBlock && hasLines { startLine() }
+        layout = state.savedLayout
+        layout.hasLines = layout.hasLines || hasLines
+        layout.followsBlock = state.isBlock
+        if !state.isVoid { writeClosingTag(state.tag) }
     }
 
     public mutating func register(
