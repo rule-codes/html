@@ -1,6 +1,6 @@
 #if Markdown
-    import CSS_HTML_Render
-    import WHATWG_HTML_Render
+    import HTML
+    import HTML_CSS
     import Ownership
     import Renderer
     import Renderer_Document
@@ -13,7 +13,7 @@
 
             public let suffix: [Action]
 
-            public init<V: WHATWG.HTML.View>(@WHATWG.HTML.Builder _ content: () -> V) {
+            public init<V: HTML.View>(@HTML.Builder _ content: () -> V) {
                 let buffer = Ownership.Mutable<[Action]>([])
                 let split = Ownership.Mutable<Int?>(nil)
                 var context = Renderer::Renderer.Document.Context.capturing(into: buffer) { actions in

@@ -1,6 +1,6 @@
 #if Site
-    public import CSS_HTML_Render
     import HTML
+    public import HTML_CSS
 
     extension HTML.Theme {
         public struct Head: Sendable {
@@ -15,11 +15,11 @@
     extension HTML.Theme.Head: HTML.View {
         public var body: some HTML.View {
             HTML.meta(name: "color-scheme", content: "light dark")
-            HTML.Meta.Element.theme(
+            WHATWG.HTML.Meta.Element.theme(
                 light: .init(value: theme.palette.page.light.description),
                 dark: .init(value: theme.palette.page.dark.description)
             )
-            HTML.Script.Element.js()
+            WHATWG.HTML.Script.Element.js()
             if let stored = HTML.Theme.Script.stored(theme) {
                 HTML.script { stored }
             }

@@ -1,6 +1,6 @@
 #if Site
-    public import CSS_HTML_Render
     import HTML
+    public import HTML_CSS
 
     extension HTML.Theme {
         public struct Switching: Sendable {

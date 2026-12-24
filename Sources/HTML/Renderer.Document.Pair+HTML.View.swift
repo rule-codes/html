@@ -1,0 +1,5 @@
+import Renderer
+public import Renderer_Document
+import WHATWG_HTML
+
+extension Renderer.Document.Pair: HTML.View where First: HTML.View, Second: HTML.View {}

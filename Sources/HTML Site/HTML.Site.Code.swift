@@ -1,7 +1,7 @@
 #if Site
     import CSS
-    public import HTML
     public import Highlighting
+    public import HTML
 
     extension HTML.Site {
         public struct Code: Sendable, Hashable {

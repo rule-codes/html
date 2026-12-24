@@ -1,7 +1,7 @@
 #if Markdown
-    import CSS_HTML_Render
     import CSS_Theming
-    import WHATWG_HTML_Render
+    import HTML
+    import HTML_CSS
     import Ownership
     public import Renderer
     public import Renderer_Document
@@ -90,8 +90,8 @@
 
     extension Markdown.HTML.Render.Rendering {
 
-        static func capture<V: WHATWG.HTML.View>(
-            @WHATWG.HTML.Builder _ content: () -> V
+        static func capture<V: HTML.View>(
+            @HTML.Builder _ content: () -> V
         ) -> [Action] {
             let buffer = Ownership.Mutable<[Renderer::Renderer.Document.Action]>([])
             var ctx = Renderer::Renderer.Document.Context.capturing(into: buffer)

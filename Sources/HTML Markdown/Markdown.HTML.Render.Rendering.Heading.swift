@@ -1,7 +1,7 @@
 #if Markdown
-    import CSS_HTML_Render
     import CSS_Theming
-    import WHATWG_HTML_Render
+    import HTML
+    import HTML_CSS
 
     extension Markdown.HTML.Render.Rendering {
         public struct Heading: Sendable {
@@ -57,7 +57,7 @@
         private static let headingColorTemplate: [Renderer.Document.Action] = {
 
             Markdown.HTML.Render.Rendering.capture {
-                WHATWG.HTML.H1.Element { WHATWG.HTML.Empty() }
+                WHATWG.HTML.H1.Element { HTML.Empty() }
                     .css
                     .color(CSS.Color.off.black)
             }.filter {

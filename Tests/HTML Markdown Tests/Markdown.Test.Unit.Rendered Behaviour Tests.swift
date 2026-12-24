@@ -1,12 +1,13 @@
 #if Markdown
     import CommonMark
     import GitHub_GFM
+    import HTML
     import HTML_Markdown
     import Renderer
     import Renderer_Document
     import Testing
 
-    private struct Events: WHATWG.HTML.View {
+    private struct Events: HTML.View {
         var body: Never { fatalError("rendering is performed by _render") }
 
         static func _render(
@@ -59,7 +60,7 @@
 
             static var emitting: Markdown.HTML.Render.Configuration {
                 var configuration = Markdown.HTML.Render.Configuration.default
-                configuration.directives = .init { _ in .rendered(WHATWG.HTML.Erased { Events() }) }
+                configuration.directives = .init { _ in .rendered(HTML.Erased { Events() }) }
                 return configuration
             }
 

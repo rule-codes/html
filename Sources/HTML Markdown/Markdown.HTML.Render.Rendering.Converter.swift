@@ -1,12 +1,12 @@
 #if Markdown
     import Apple
     import Apple_DocC
-    import CSS_HTML_Render
-    import CSS_Theming
     import Cardinal
     import CommonMark
+    import CSS_Theming
     import GitHub_GFM
-    import WHATWG_HTML_Render
+    import HTML
+    import HTML_CSS
     import Renderer
     import Renderer_Document
     import Standard_Library_Extensions
@@ -242,7 +242,7 @@
             let childActions = copy.render(directive.blocks)
             self = copy
 
-            let childrenView = WHATWG.HTML.Erased { Markdown.HTML.Render.Rendering.Replay(actions: childActions) }
+            let childrenView = HTML.Erased { Markdown.HTML.Render.Rendering.Replay(actions: childActions) }
             let handled = Markdown.HTML.Render.Configuration.Directives.Directive(
                 name: directive.name,
                 rawArguments: directive.arguments.joined(separator: " "),

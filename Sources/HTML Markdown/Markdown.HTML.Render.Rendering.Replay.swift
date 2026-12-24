@@ -1,11 +1,11 @@
 #if Markdown
-    import WHATWG_HTML_Render
+    import HTML
     import Renderer
     import Renderer_Document
 
     extension Markdown.HTML.Render.Rendering {
 
-        struct Replay: WHATWG.HTML.View, Sendable {
+        struct Replay: HTML.View, Sendable {
             let actions: [Renderer::Renderer.Document.Action]
         }
     }

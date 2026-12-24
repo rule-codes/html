@@ -1,8 +1,8 @@
 #if Site
     import HTML
     import HTML_CSS
-    import HTML_SVG
     import HTML_Site
+    import HTML_SVG
     import SVG
     import Testing
     import W3C_SVG
@@ -18,7 +18,7 @@
     extension `View Tests`.Test.Unit {
         @Test
         func `a submit button has the submit type`() throws {
-            let button = try String(HTML.Button.Element.submit { "Send" })
+            let button = try String(WHATWG.HTML.Button.Element.submit { "Send" })
             #expect(button.contains(#"type="submit""#))
             #expect(button.contains("Send"))
         }

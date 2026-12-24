@@ -1,9 +1,9 @@
 #if Markdown
     import CSS
-    import CSS_HTML_Render
-    import CSS_Layout
     import CSS_Theming
-    import WHATWG_HTML_Render
+    import HTML
+    import HTML_CSS
+    import HTML_Layout
     import Layout
 
     extension Markdown.HTML.Render.Configuration {
@@ -27,8 +27,8 @@
                 switch directive.name {
                 case "Button":
                     .rendered(
-                        WHATWG.HTML.Erased {
-                            CSS::CSS.Layout.vertical(alignment: .center) {
+                        HTML.Erased {
+                            HTML.Layout.vertical(alignment: .center) {
                                 WHATWG.HTML.Anchor.Element(href: .init(directive.rawArguments)) {
                                     directive.children
                                 }
@@ -43,7 +43,7 @@
 
                 case "Video":
                     .rendered(
-                        WHATWG.HTML.Erased {
+                        HTML.Erased {
                             WHATWG.HTML.Video.Element {
                                 WHATWG.HTML.Source.Element(
                                     src: directive.arguments["source"].map(WHATWG.HTML.Src.Attribute.init)

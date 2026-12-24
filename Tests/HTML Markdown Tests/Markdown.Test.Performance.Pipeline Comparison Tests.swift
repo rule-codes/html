@@ -1,7 +1,8 @@
 #if Markdown
     import GitHub_GFM
-    import WHATWG_HTML_Render_Test_Support
+    import HTML
     import HTML_Markdown
+    import HTML_Test_Support
     import Renderer
     import Renderer_Document
     import Testing
@@ -73,7 +74,7 @@
 
             @Test
             func `full action pipeline - 100 sections`() {
-                let state = Ownership.Mutable(WHATWG.HTML.Context())
+                let state = Ownership.Mutable(HTML.Context())
                 var context = Renderer.Document.Context.html(state: state)
                 let view = Markdown.HTML.Render { bookChapter }
                 Markdown.HTML.Render._render(view, context: &context)
@@ -94,7 +95,7 @@
             @Test
             func `full action pipeline - 500 sections`() {
                 let content = generateBook(sections: 500)
-                let state = Ownership.Mutable(WHATWG.HTML.Context())
+                let state = Ownership.Mutable(HTML.Context())
                 var context = Renderer.Document.Context.html(state: state)
                 let view = Markdown.HTML.Render { content }
                 Markdown.HTML.Render._render(view, context: &context)

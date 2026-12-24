@@ -1,9 +1,9 @@
 #if Markdown
     import CSS
-    import CSS_HTML_Render
-    import CSS_Layout
     import CSS_Theming
-    public import WHATWG_HTML_Render
+    public import HTML
+    import HTML_CSS
+    import HTML_Layout
     import Layout
 
     extension Markdown.HTML.Render {
@@ -17,11 +17,11 @@
     }
 
     extension Markdown.HTML.Render.Diagnostic {
-        public func callAsFunction<Message: WHATWG.HTML.View>(
-            @WHATWG.HTML.Builder _ message: () -> Message
-        ) -> some WHATWG.HTML.View {
+        public func callAsFunction<Message: HTML.View>(
+            @HTML.Builder _ message: () -> Message
+        ) -> some HTML.View {
             WHATWG.HTML.ContentDivision.Element {
-                CSS::CSS.Layout.horizontal(spacing: 0) {
+                HTML.Layout.horizontal(spacing: 0) {
                     WHATWG.HTML.ContentDivision.Element {
                         WHATWG.HTML.ContentDivision.Element {
                             self.level.icon
@@ -44,7 +44,7 @@
                     .padding(W3C.CSS.Padding.sides(top: .px(8), right: .px(8), bottom: .px(7), left: .px(8)))
 
                     WHATWG.HTML.ContentDivision.Element {
-                        CSS::CSS.Layout.vertical(spacing: 0.5.rem) {
+                        HTML.Layout.vertical(spacing: 0.5.rem) {
                             message()
                         }
                         .class("diagnostic")

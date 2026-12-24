@@ -1,279 +1,345 @@
+public import Byte
+public import Renderer
+public import Renderer_Document
 public import WHATWG_HTML
+
+@frozen public enum HTML {}
 
 extension HTML {
 
-    public typealias a = HTML.Anchor.Element
+    public typealias Class = WHATWG.HTML.Class
 
-    public typealias abbr = HTML.Abbreviation.Element
+    public typealias a = WHATWG.HTML.Anchor.Element
 
-    public typealias address = HTML.Address.Element
+    public typealias abbr = WHATWG.HTML.Abbreviation.Element
 
-    public typealias area = HTML.Area.Element
+    public typealias address = WHATWG.HTML.Address.Element
 
-    public typealias article = HTML.Article.Element
+    public typealias area = WHATWG.HTML.Area.Element
 
-    public typealias aside = HTML.Aside.Element
+    public typealias article = WHATWG.HTML.Article.Element
 
-    public typealias audio = HTML.Audio.Element
+    public typealias aside = WHATWG.HTML.Aside.Element
 
-    public typealias b = HTML.B.Element
+    public typealias audio = WHATWG.HTML.Audio.Element
 
-    public typealias base = HTML.Base.Element
+    public typealias b = WHATWG.HTML.B.Element
 
-    public typealias body = HTML.Body.Element
+    public typealias base = WHATWG.HTML.Base.Element
 
-    public typealias bdi = HTML.BidirectionalIsolate.Element
+    public typealias body = WHATWG.HTML.Body.Element
 
-    public typealias bdo = HTML.BidirectionalTextOverride.Element
+    public typealias bdi = WHATWG.HTML.BidirectionalIsolate.Element
+
+    public typealias bdo = WHATWG.HTML.BidirectionalTextOverride.Element
 
     @available(*, deprecated, message: "Use CSS for styling instead")
-    public typealias big = HTML.Big.Element
+    public typealias big = WHATWG.HTML.Big.Element
 
-    public typealias blockquote = HTML.BlockQuote.Element
+    public typealias blockquote = WHATWG.HTML.BlockQuote.Element
 
-    public typealias br = HTML.BR.Element
+    public typealias br = WHATWG.HTML.BR.Element
 
-    public typealias button = HTML.Button.Element
+    public typealias button = WHATWG.HTML.Button.Element
 
-    public typealias canvas = HTML.Canvas.Element
+    public typealias canvas = WHATWG.HTML.Canvas.Element
 
-    public typealias caption = HTML.Caption.Element
+    public typealias caption = WHATWG.HTML.Caption.Element
 
-    public typealias center = HTML.Center.Element
+    public typealias center = WHATWG.HTML.Center.Element
 
-    public typealias cite = HTML.Cite.Element
+    public typealias cite = WHATWG.HTML.Cite.Element
 
-    public typealias code = HTML.Code.Element
+    public typealias code = WHATWG.HTML.Code.Element
 
-    public typealias col = HTML.TableColumn.Element
+    public typealias col = WHATWG.HTML.TableColumn.Element
 
-    public typealias colgroup = HTML.TableColumnGroup.Element
+    public typealias colgroup = WHATWG.HTML.TableColumnGroup.Element
 
-    public typealias data = HTML.Data.Element
+    public typealias data = WHATWG.HTML.Data.Element
 
-    public typealias datalist = HTML.DataList.Element
+    public typealias datalist = WHATWG.HTML.DataList.Element
 
-    public typealias dd = HTML.DescriptionDetails.Element
+    public typealias dd = WHATWG.HTML.DescriptionDetails.Element
 
-    public typealias del = HTML.Del.Element
+    public typealias del = WHATWG.HTML.Del.Element
 
-    public typealias details = HTML.Details.Element
+    public typealias details = WHATWG.HTML.Details.Element
 
-    public typealias dfn = HTML.Definition.Element
+    public typealias dfn = WHATWG.HTML.Definition.Element
 
-    public typealias dialog = HTML.Dialog.Element
+    public typealias dialog = WHATWG.HTML.Dialog.Element
 
     @available(*, deprecated, message: "Use <ul> instead.")
-    public typealias dir = HTML.Directory.Element
+    public typealias dir = WHATWG.HTML.Directory.Element
 
-    public typealias div = HTML.ContentDivision.Element
+    public typealias div = WHATWG.HTML.ContentDivision.Element
 
-    public typealias dl = HTML.DescriptionList.Element
+    public typealias dl = WHATWG.HTML.DescriptionList.Element
 
-    public typealias dt = HTML.DescriptionTerm.Element
+    public typealias dt = WHATWG.HTML.DescriptionTerm.Element
 
-    public typealias em = HTML.Emphasis.Element
+    public typealias em = WHATWG.HTML.Emphasis.Element
 
-    public typealias embed = HTML.Embed.Element
+    public typealias embed = WHATWG.HTML.Embed.Element
 
-    public typealias fieldset = HTML.FieldSet.Element
+    public typealias fieldset = WHATWG.HTML.FieldSet.Element
 
-    public typealias figcaption = HTML.FigureCaption.Element
+    public typealias figcaption = WHATWG.HTML.FigureCaption.Element
 
-    public typealias figure = HTML.Figure.Element
+    public typealias figure = WHATWG.HTML.Figure.Element
 
     @available(*, deprecated, message: "Use CSS for font styling instead.")
-    public typealias font = HTML.Font.Element
+    public typealias font = WHATWG.HTML.Font.Element
 
-    public typealias footer = HTML.Footer.Element
+    public typealias footer = WHATWG.HTML.Footer.Element
 
-    public typealias form = HTML.Form.Element
+    public typealias form = WHATWG.HTML.Form.Element
 
-    public typealias frame = HTML.Frame.Element
+    public typealias frame = WHATWG.HTML.Frame.Element
 
     @available(*, deprecated, message: "Use <iframe> and modern CSS layout instead.")
-    public typealias frameset = HTML.Frameset.Element
+    public typealias frameset = WHATWG.HTML.Frameset.Element
 
-    public typealias h1 = HTML.H1.Element
+    public typealias h1 = WHATWG.HTML.H1.Element
 
-    public typealias h2 = HTML.H2.Element
+    public typealias h2 = WHATWG.HTML.H2.Element
 
-    public typealias h3 = HTML.H3.Element
+    public typealias h3 = WHATWG.HTML.H3.Element
 
-    public typealias h4 = HTML.H4.Element
+    public typealias h4 = WHATWG.HTML.H4.Element
 
-    public typealias h5 = HTML.H5.Element
+    public typealias h5 = WHATWG.HTML.H5.Element
 
-    public typealias h6 = HTML.H6.Element
+    public typealias h6 = WHATWG.HTML.H6.Element
 
-    public typealias head = HTML.Head.Element
+    public typealias head = WHATWG.HTML.Head.Element
 
-    public typealias header = HTML.Header.Element
+    public typealias header = WHATWG.HTML.Header.Element
 
-    public typealias hgroup = HTML.HeadingGroup.Element
+    public typealias hgroup = WHATWG.HTML.HeadingGroup.Element
 
-    public typealias hr = HTML.ThematicBreak.Element
+    public typealias hr = WHATWG.HTML.ThematicBreak.Element
 
-    public typealias html = HTML.HtmlRoot.Element
+    public typealias html = WHATWG.HTML.HtmlRoot.Element
 
-    public typealias i = HTML.IdiomaticText.Element
+    public typealias i = WHATWG.HTML.IdiomaticText.Element
 
-    public typealias iframe = HTML.InlineFrame.Element
+    public typealias iframe = WHATWG.HTML.InlineFrame.Element
 
-    public typealias img = HTML.Image.Element
+    public typealias img = WHATWG.HTML.Image.Element
 
-    public typealias input = HTML.Input.Element
+    public typealias input = WHATWG.HTML.Input.Element
 
-    public typealias ins = HTML.InsertedText.Element
+    public typealias ins = WHATWG.HTML.InsertedText.Element
 
-    public typealias kbd = HTML.KeyboardInput.Element
+    public typealias kbd = WHATWG.HTML.KeyboardInput.Element
 
-    public typealias label = HTML.Label.Element
+    public typealias label = WHATWG.HTML.Label.Element
 
-    public typealias legend = HTML.Legend.Element
+    public typealias legend = WHATWG.HTML.Legend.Element
 
-    public typealias li = HTML.ListItem.Element
+    public typealias li = WHATWG.HTML.ListItem.Element
 
-    public typealias link = HTML.Link.Element
+    public typealias link = WHATWG.HTML.Link.Element
 
-    public typealias main = HTML.Main.Element
+    public typealias main = WHATWG.HTML.Main.Element
 
-    public typealias map = HTML.Map.Element
+    public typealias map = WHATWG.HTML.Map.Element
 
-    public typealias mark = HTML.Mark.Element
+    public typealias mark = WHATWG.HTML.Mark.Element
 
     @available(*, deprecated, message: "Use CSS animations instead.")
-    public typealias marquee = HTML.Marquee.Element
+    public typealias marquee = WHATWG.HTML.Marquee.Element
 
-    public typealias menu = HTML.Menu.Element
+    public typealias menu = WHATWG.HTML.Menu.Element
 
-    public typealias meta = HTML.Meta.Element
+    public typealias meta = WHATWG.HTML.Meta.Element
 
-    public typealias meter = HTML.Meter.Element
+    public typealias meter = WHATWG.HTML.Meter.Element
 
-    public typealias nav = HTML.NavigationSection.Element
+    public typealias nav = WHATWG.HTML.NavigationSection.Element
 
     @available(*, deprecated, message: "Use CSS property 'white-space: nowrap' instead.")
-    public typealias nobr = HTML.NoBr.Element
+    public typealias nobr = WHATWG.HTML.NoBr.Element
 
     @available(*, deprecated, message: "The <noembed> element is deprecated. Modern browsers support <embed>.")
-    public typealias noembed = HTML.EmbedFallback.Element
+    public typealias noembed = WHATWG.HTML.EmbedFallback.Element
 
     @available(
         *,
         deprecated,
         message: "The noframes element is obsolete and shouldn't be used in modern web development"
     )
-    public typealias noframes = HTML.FrameFallback.Element
+    public typealias noframes = WHATWG.HTML.FrameFallback.Element
 
-    public typealias noscript = HTML.Noscript.Element
+    public typealias noscript = WHATWG.HTML.Noscript.Element
 
-    public typealias object = HTML.ExternalObject.Element
+    public typealias object = WHATWG.HTML.ExternalObject.Element
 
-    public typealias ol = HTML.OrderedList.Element
+    public typealias ol = WHATWG.HTML.OrderedList.Element
 
-    public typealias optgroup = HTML.OptionGroup.Element
+    public typealias optgroup = WHATWG.HTML.OptionGroup.Element
 
-    public typealias option = HTML.Option.Element
+    public typealias option = WHATWG.HTML.Option.Element
 
-    public typealias output = HTML.Output.Element
+    public typealias output = WHATWG.HTML.Output.Element
 
-    public typealias p = HTML.Paragraph.Element
+    public typealias p = WHATWG.HTML.Paragraph.Element
 
     @available(*, deprecated, message: "Plugin-based content is deprecated. Use modern web standards instead.")
-    public typealias param = HTML.Param.Element
+    public typealias param = WHATWG.HTML.Param.Element
 
-    public typealias picture = HTML.Picture.Element
+    public typealias picture = WHATWG.HTML.Picture.Element
 
     @available(
         *,
         deprecated,
         message: "The <plaintext> element is deprecated. Use <pre> or <code> instead."
     )
-    public typealias plaintext = HTML.PlainText.Element
+    public typealias plaintext = WHATWG.HTML.PlainText.Element
 
-    public typealias pre = HTML.PreformattedText.Element
+    public typealias pre = WHATWG.HTML.PreformattedText.Element
 
-    public typealias progress = HTML.ProgressIndicator.Element
+    public typealias progress = WHATWG.HTML.ProgressIndicator.Element
 
-    public typealias q = HTML.InlineQuotation.Element
+    public typealias q = WHATWG.HTML.InlineQuotation.Element
 
-    public typealias rb = HTML.RubyBase.Element
+    public typealias rb = WHATWG.HTML.RubyBase.Element
 
-    public typealias rp = HTML.RubyParenthesis.Element
+    public typealias rp = WHATWG.HTML.RubyParenthesis.Element
 
-    public typealias rt = HTML.RubyText.Element
+    public typealias rt = WHATWG.HTML.RubyText.Element
 
-    public typealias rtc = HTML.RubyTextContainer.Element
+    public typealias rtc = WHATWG.HTML.RubyTextContainer.Element
 
-    public typealias ruby = HTML.Ruby.Element
+    public typealias ruby = WHATWG.HTML.Ruby.Element
 
-    public typealias s = HTML.Strikethrough.Element
+    public typealias s = WHATWG.HTML.Strikethrough.Element
 
-    public typealias samp = HTML.Samp.Element
+    public typealias samp = WHATWG.HTML.Samp.Element
 
-    public typealias script = HTML.Script.Element
+    public typealias script = WHATWG.HTML.Script.Element
 
-    public typealias search = HTML.Search.Element
+    public typealias search = WHATWG.HTML.Search.Element
 
-    public typealias section = HTML.Section.Element
+    public typealias section = WHATWG.HTML.Section.Element
 
-    public typealias select = HTML.Select.Element
+    public typealias select = WHATWG.HTML.Select.Element
 
-    public typealias slot = HTML.WebComponentSlot.Element
+    public typealias slot = WHATWG.HTML.WebComponentSlot.Element
 
-    public typealias small = HTML.Small.Element
+    public typealias small = WHATWG.HTML.Small.Element
 
-    public typealias source = HTML.Source.Element
+    public typealias source = WHATWG.HTML.Source.Element
 
-    public typealias span = HTML.ContentSpan.Element
+    public typealias span = WHATWG.HTML.ContentSpan.Element
 
     @available(*, deprecated, message: "Use <s> for generic strikethrough or <del> for deleted text.")
-    public typealias strike = HTML.Strike.Element
+    public typealias strike = WHATWG.HTML.Strike.Element
 
-    public typealias strong = HTML.StrongImportance.Element
+    public typealias strong = WHATWG.HTML.StrongImportance.Element
 
-    public typealias style = HTML.Style.Element
+    public typealias style = WHATWG.HTML.Style.Element
 
-    public typealias sub = HTML.Subscript.Element
+    public typealias sub = WHATWG.HTML.Subscript.Element
 
-    public typealias summary = HTML.DisclosureSummary.Element
+    public typealias summary = WHATWG.HTML.DisclosureSummary.Element
 
-    public typealias sup = HTML.Superscript.Element
+    public typealias sup = WHATWG.HTML.Superscript.Element
 
-    public typealias table = HTML.Table.Element
+    public typealias table = WHATWG.HTML.Table.Element
 
-    public typealias tbody = HTML.TableBody.Element
+    public typealias tbody = WHATWG.HTML.TableBody.Element
 
-    public typealias td = HTML.TableDataCell.Element
+    public typealias td = WHATWG.HTML.TableDataCell.Element
 
-    public typealias template = HTML.ContentTemplate.Element
+    public typealias template = WHATWG.HTML.ContentTemplate.Element
 
-    public typealias textarea = HTML.Textarea.Element
+    public typealias textarea = WHATWG.HTML.Textarea.Element
 
-    public typealias tfoot = HTML.TableFoot.Element
+    public typealias tfoot = WHATWG.HTML.TableFoot.Element
 
-    public typealias th = HTML.TableHeader.Element
+    public typealias th = WHATWG.HTML.TableHeader.Element
 
-    public typealias thead = HTML.TableHead.Element
+    public typealias thead = WHATWG.HTML.TableHead.Element
 
-    public typealias time = HTML.Time.Element
+    public typealias time = WHATWG.HTML.Time.Element
 
-    public typealias title = HTML.Title.Element
+    public typealias title = WHATWG.HTML.Title.Element
 
-    public typealias tr = HTML.TableRow.Element
+    public typealias tr = WHATWG.HTML.TableRow.Element
 
-    public typealias track = HTML.Track.Element
+    public typealias track = WHATWG.HTML.Track.Element
 
-    public typealias tt = HTML.TeletypeText.Element
+    public typealias tt = WHATWG.HTML.TeletypeText.Element
 
-    public typealias u = HTML.UnarticulatedAnnotation.Element
+    public typealias u = WHATWG.HTML.UnarticulatedAnnotation.Element
 
-    public typealias ul = HTML.UnorderedList.Element
+    public typealias ul = WHATWG.HTML.UnorderedList.Element
 
-    public typealias `var` = HTML.Variable.Element
+    public typealias `var` = WHATWG.HTML.Variable.Element
 
-    public typealias video = HTML.Video.Element
+    public typealias video = WHATWG.HTML.Video.Element
 
-    public typealias wbr = HTML.LineBreakOpportunity.Element
+    public typealias wbr = WHATWG.HTML.LineBreakOpportunity.Element
+}
+
+extension HTML {
+    public typealias ForEach = Renderer.Document.ForEach
+}
+
+extension HTML {
+    public typealias Builder = Renderer.Document.Builder
+}
+
+extension HTML {
+
+    public typealias Empty = Renderer.Document.Empty
+}
+
+extension HTML {
+    public typealias Group = Renderer.Document.Group
+}
+
+extension HTML {
+
+    public static let doubleQuotationMark: [Byte] = [
+        .ascii.ampersand,
+        .ascii.q,
+        .ascii.u,
+        .ascii.o,
+        .ascii.t,
+        .ascii.semicolon,
+    ]
+
+    public static let apostrophe: [Byte] = [
+        .ascii.ampersand,
+        .ascii.numberSign,
+        .ascii.3,
+        .ascii.9,
+        .ascii.semicolon,
+    ]
+
+    public static let ampersand: [Byte] = [
+        .ascii.ampersand,
+        .ascii.a,
+        .ascii.m,
+        .ascii.p,
+        .ascii.semicolon,
+    ]
+
+    public static let lt: [Byte] = [
+        .ascii.ampersand,
+        .ascii.l,
+        .ascii.t,
+        .ascii.semicolon,
+    ]
+
+    public static let gt: [Byte] = [
+        .ascii.ampersand,
+        .ascii.g,
+        .ascii.t,
+        .ascii.semicolon,
+    ]
 }

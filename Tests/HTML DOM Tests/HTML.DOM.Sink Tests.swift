@@ -12,16 +12,16 @@
         @Suite
         struct `A sink records document events as virtual nodes` {
             init() {
-                unsafe WHATWG.HTML.DOM.Runtime.shared.unmount()
+                unsafe HTML.DOM.Runtime.shared.unmount()
             }
         }
     }
 
     extension `HTML.DOM Tests`.`A sink records document events as virtual nodes` {
 
-        private func outline(_ nodes: [WHATWG.HTML.DOM.Virtual]) -> String {
+        private func outline(_ nodes: [HTML.DOM.Virtual]) -> String {
             nodes.map { node in
-                if node.name == WHATWG.HTML.DOM.Virtual.text { return node.data }
+                if node.name == HTML.DOM.Virtual.text { return node.data }
                 let attributes = node.attributes.map { " \($0.name)=\($0.value)" }.joined()
                 return "<\(node.name)\(attributes)>\(outline(node.children))</\(node.name)>"
             }.joined()
@@ -29,7 +29,7 @@
 
         @Test
         func `text, breaks and images are leaves`() {
-            let sink = WHATWG.HTML.DOM.Sink(style: { _ in "" })
+            let sink = HTML.DOM.Sink(style: { _ in "" })
             let context = sink.context
             context.text("a")
             context.break.line()
@@ -41,7 +41,7 @@
 
         @Test
         func `each block and inline role takes its element name`() {
-            let sink = WHATWG.HTML.DOM.Sink(style: { _ in "" })
+            let sink = HTML.DOM.Sink(style: { _ in "" })
             let context = sink.context
             let blocks: [Renderer.Document.Semantic.Block?] = [
                 .heading(level: 2), .paragraph, .blockquote, .section, .pre, .table, .row,
@@ -63,7 +63,7 @@
 
         @Test
         func `lists, items, links and elements nest what is pushed inside them`() {
-            let sink = WHATWG.HTML.DOM.Sink(style: { _ in "" })
+            let sink = HTML.DOM.Sink(style: { _ in "" })
             let context = sink.context
             context.push.list(kind: .ordered)
             context.push.item()
@@ -81,7 +81,7 @@
 
         @Test
         func `attributes and classes apply to the next element only and are restored`() {
-            let sink = WHATWG.HTML.DOM.Sink(style: { _ in "" })
+            let sink = HTML.DOM.Sink(style: { _ in "" })
             let context = sink.context
             context.push.attributes()
             context.set(attribute: "id", "one")
@@ -101,7 +101,7 @@
 
         @Test
         func `a restore or a pop with nothing saved leaves no attributes`() {
-            let sink = WHATWG.HTML.DOM.Sink(style: { _ in "" })
+            let sink = HTML.DOM.Sink(style: { _ in "" })
             let context = sink.context
             context.pop.attributes()
             context.pop.block()
@@ -113,7 +113,7 @@
 
         @Test
         func `an identity keys its direct children in order`() {
-            let sink = WHATWG.HTML.DOM.Sink(style: { _ in "" })
+            let sink = HTML.DOM.Sink(style: { _ in "" })
             let context = sink.context
             context.push.identity(.init(1))
             context.text("a")
@@ -128,8 +128,8 @@
 
         @Test
         func `a registered style and a listener reach the sink`() {
-            var rules: [WHATWG.HTML.Style.Rule] = []
-            let sink = WHATWG.HTML.DOM.Sink(style: {
+            var rules: [HTML.Style.Rule] = []
+            let sink = HTML.DOM.Sink(style: {
                 rules.append($0)
                 return "named"
             })
@@ -148,7 +148,7 @@
         @Suite
         struct `A mount registers styles and the runtime reaches its host` {
             init() {
-                unsafe WHATWG.HTML.DOM.Runtime.shared.unmount()
+                unsafe HTML.DOM.Runtime.shared.unmount()
             }
         }
     }
@@ -157,8 +157,8 @@
 
         @Test
         func `a view's inline style becomes one rule in the page`() {
-            let memory = WHATWG.HTML.DOM.Memory()
-            WHATWG.HTML.DOM.mount(in: "#app", host: memory.host) {
+            let memory = HTML.DOM.Memory()
+            HTML.DOM.mount(in: "#app", host: memory.host) {
                 HTML.p { "a" }.css.inlineStyle("color", "red")
             }
             #expect(memory.rules.count == 1)
@@ -167,9 +167,9 @@
 
         @Test
         func `a rule is written once, with its selector, pseudo class and at-rule`() {
-            let memory = WHATWG.HTML.DOM.Memory()
-            let mount = WHATWG.HTML.DOM.mount(in: "#app", host: memory.host) { HTML.p { "a" } }
-            let rule = WHATWG.HTML.Style.Rule(
+            let memory = HTML.DOM.Memory()
+            let mount = HTML.DOM.mount(in: "#app", host: memory.host) { HTML.p { "a" } }
+            let rule = HTML.Style.Rule(
                 declaration: "color:red",
                 atRule: .init(rawValue: "@media print"),
                 selector: .init(rawValue: "main"),
@@ -183,9 +183,9 @@
 
         @Test
         func `a listener that a render drops is removed from the runtime`() {
-            let memory = WHATWG.HTML.DOM.Memory()
+            let memory = HTML.DOM.Memory()
             let model = Model()
-            let mount = WHATWG.HTML.DOM.mount(in: "#app", host: memory.host) {
+            let mount = HTML.DOM.mount(in: "#app", host: memory.host) {
                 HTML.div {
                     if model.done {
                         HTML.p { "gone" }
@@ -196,21 +196,21 @@
             }
             model.done = true
             mount.update()
-            #expect(unsafe WHATWG.HTML.DOM.Runtime.shared.listeners == 0)
+            #expect(unsafe HTML.DOM.Runtime.shared.listeners == 0)
         }
 
         @Test
         func `a mount the runtime no longer holds still renders`() {
-            let memory = WHATWG.HTML.DOM.Memory()
-            let mount = WHATWG.HTML.DOM.mount(in: "#app", host: memory.host) { HTML.p { "a" } }
-            unsafe WHATWG.HTML.DOM.Runtime.shared.unmount()
+            let memory = HTML.DOM.Memory()
+            let mount = HTML.DOM.mount(in: "#app", host: memory.host) { HTML.p { "a" } }
+            unsafe HTML.DOM.Runtime.shared.unmount()
             mount.update()
             #expect(mount.renders == 2)
         }
 
         @Test
         func `without a mount the runtime's host does nothing`() {
-            let runtime = unsafe WHATWG.HTML.DOM.Runtime.shared
+            let runtime = unsafe HTML.DOM.Runtime.shared
             let host = runtime.host
             host.flush([])
             host.schedule()

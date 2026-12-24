@@ -1,5 +1,6 @@
 #if Site
     public import CSS
+    public import HTML
 
     extension HTML.Theme {
         public enum Variable {}

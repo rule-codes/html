@@ -1,10 +1,10 @@
 #if Markdown
-    import CSS_HTML_Render
     import CSS_Theming
-    public import WHATWG_HTML_Render
+    public import HTML
+    import HTML_CSS
 
     extension Markdown.HTML.Render.Diagnostic {
-        public struct Icon: WHATWG.HTML.View, Sendable {
+        public struct Icon: HTML.View, Sendable {
             let rawSVG: String
 
             init(_ content: String) {
@@ -14,8 +14,8 @@
     }
 
     extension Markdown.HTML.Render.Diagnostic.Icon {
-        public var body: some WHATWG.HTML.View {
-            WHATWG.HTML.Raw(rawSVG)
+        public var body: some HTML.View {
+            HTML.Raw(rawSVG)
         }
     }
 

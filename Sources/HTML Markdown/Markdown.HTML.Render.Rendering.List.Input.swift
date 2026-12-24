@@ -1,7 +1,7 @@
 #if Markdown
-    import CSS_HTML_Render
     import CSS_Theming
-    import WHATWG_HTML_Render
+    import HTML
+    import HTML_CSS
 
     extension Markdown.HTML.Render.Rendering.List {
         public struct Input: Sendable {

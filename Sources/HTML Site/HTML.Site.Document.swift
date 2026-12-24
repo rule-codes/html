@@ -1,6 +1,6 @@
 #if Site
-    public import CSS_HTML_Render
     import HTML
+    public import HTML_CSS
     public import IETF_BCP_47
     import Unicode_CLDR
 
@@ -53,13 +53,13 @@
         public var body: some HTML.View {
             HTML.Doctype()
             HTML.html {
-                HTML.Tag.Element(for: HTML.Head.Element.self) {
+                HTML.Tag.Element(for: WHATWG.HTML.Head.Element.self) {
                     HTML.meta(charset: "utf-8")
                     HTML.meta(name: .viewport, content: .init(value: site.viewport))
                     if indexing == .noindex {
                         HTML.meta(name: .robots, content: "noindex")
                     }
-                    HTML.Title.Element { title }
+                    WHATWG.HTML.Title.Element { title }
                     if let description {
                         HTML.meta(name: "description", content: .init(value: description))
                     }
@@ -86,7 +86,7 @@
                         HTML.Raw("<style>" + text + "</style>")
                     }
                 }
-                HTML.Tag.Element(for: HTML.Body.Element.self) {
+                HTML.Tag.Element(for: WHATWG.HTML.Body.Element.self) {
                     content
                 }
             }

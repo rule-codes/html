@@ -1,6 +1,6 @@
 #if Site
-    public import HTML_CSS
     public import Highlighting
+    public import HTML_CSS
 
     extension HTML.Site.Slides {
         public struct Slide: Sendable, Hashable {

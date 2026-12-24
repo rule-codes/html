@@ -1,9 +1,9 @@
 #if Markdown
     import CSS
-    import CSS_HTML_Render
-    import CSS_Layout
     import CSS_Theming
-    import WHATWG_HTML_Render
+    import HTML
+    import HTML_CSS
+    import HTML_Layout
     import Layout
 
     extension Markdown.HTML.Render.Rendering {
@@ -21,7 +21,7 @@
             .init { input in
                 guard let source = input.source else { return [] }
                 return Markdown.HTML.Render.Rendering.capture {
-                    CSS::CSS.Layout.vertical(alignment: .center) {
+                    HTML.Layout.vertical(alignment: .center) {
                         WHATWG.HTML.Anchor.Element(href: .init(value: source)) {
                             WHATWG.HTML.Image.Element(
                                 src: .init(value: source),

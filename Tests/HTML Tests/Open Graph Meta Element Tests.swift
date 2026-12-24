@@ -43,7 +43,7 @@
         }
 
         static func pairs(_ markup: String) -> [OpenGraph.Pair] {
-            var tokenizer = HTML.Tokenizer(markup)
+            var tokenizer = WHATWG.HTML.Tokenizer(markup)
             var pairs: [OpenGraph.Pair] = []
             while let token = tokenizer.next() {
                 guard case .start(let tag) = token, tag.name == "meta" else { continue }
@@ -55,7 +55,7 @@
         }
 
         static func rendered(_ object: OpenGraph.Object) throws(HTML.Render.Configuration.Error) -> String {
-            try String(HTML.Head.Element { HTML.Meta.Element.ogp(object) })
+            try String(WHATWG.HTML.Head.Element { WHATWG.HTML.Meta.Element.ogp(object) })
         }
 
         static func reread(_ markup: String) throws(OpenGraph.Error) -> OpenGraph.Object {
@@ -66,7 +66,7 @@
     extension `Open Graph Meta Element Tests`.Test.Unit {
         @Test
         func `One pair`() throws {
-            let rendered = try String(HTML.Meta.Element.ogp(OpenGraph.Pair("og:title", "The Rock")))
+            let rendered = try String(WHATWG.HTML.Meta.Element.ogp(OpenGraph.Pair("og:title", "The Rock")))
             #expect(rendered == #"<meta property="og:title" content="The Rock">"#)
         }
 
@@ -76,7 +76,7 @@
                 locale: try OpenGraph.Locale("en_GB"),
                 alternates: [try OpenGraph.Locale("fr_FR"), try OpenGraph.Locale("es_ES")]
             )
-            let rendered = try String(HTML.Head.Element { HTML.Meta.Element.ogp(object) })
+            let rendered = try String(WHATWG.HTML.Head.Element { WHATWG.HTML.Meta.Element.ogp(object) })
             #expect(
                 rendered
                     == #"<head><meta property="og:title" content="The Rock"><meta property="og:type" content="website"><meta property="og:image" content="https://example.com/rock.jpg"><meta property="og:image:width" content="400"><meta property="og:image:height" content="300"><meta property="og:image:alt" content="A shiny red apple with a bite taken out"><meta property="og:url" content="https://www.imdb.com/title/tt0117500/"><meta property="og:locale" content="en_GB"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"></head>"#
@@ -146,7 +146,7 @@
         @Test
         func `A quotation mark and an ampersand are escaped in the content`() throws {
             let rendered = try String(
-                HTML.Meta.Element.ogp(OpenGraph.Pair("og:title", #"Tom & "Jerry""#))
+                WHATWG.HTML.Meta.Element.ogp(OpenGraph.Pair("og:title", #"Tom & "Jerry""#))
             )
             #expect(
                 rendered == #"<meta property="og:title" content="Tom &amp; &quot;Jerry&quot;">"#
@@ -155,7 +155,7 @@
 
         @Test
         func `A quotation mark and an ampersand are escaped in the property`() throws {
-            let rendered = try String(HTML.Meta.Element.ogp(OpenGraph.Pair(#"a&"b"#, "c")))
+            let rendered = try String(WHATWG.HTML.Meta.Element.ogp(OpenGraph.Pair(#"a&"b"#, "c")))
             #expect(rendered == #"<meta property="a&amp;&quot;b" content="c">"#)
         }
 

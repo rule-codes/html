@@ -1,19 +1,19 @@
 #if Markdown
     import Apple
     import Apple_DocC
-    import CSS
-    import CSS_HTML_Render
-    import CSS_Layout
-    import CSS_Theming
     public import CommonMark
+    import CSS
+    import CSS_Theming
     import GitHub_GFM
-    public import WHATWG_HTML_Render
+    public import HTML
+    import HTML_CSS
+    import HTML_Layout
     import Layout
     import Renderer
     import Renderer_Document
 
     extension Markdown.HTML {
-        public struct Render: WHATWG_HTML_Render::WHATWG.HTML.View {
+        public struct Render: HTML::HTML.View {
             let markdownString: String
             let configuration: Configuration
             let rendering: Rendering
@@ -38,7 +38,7 @@
 
         private static let outerFrame = Rendering.Frame {
             WHATWG.HTML.ContentDivision.Element {
-                CSS::CSS.Layout.vertical(spacing: .rem(0.5)) {
+                HTML.Layout.vertical(spacing: .rem(0.5)) {
                     Rendering.Frame.Placeholder()
                 }
             }
@@ -48,7 +48,7 @@
 
         private static let outerFramePreview = Rendering.Frame {
             WHATWG.HTML.ContentDivision.Element {
-                CSS::CSS.Layout.vertical(spacing: .rem(0.5)) {
+                HTML.Layout.vertical(spacing: .rem(0.5)) {
                     Rendering.Frame.Placeholder()
                 }
                 .css

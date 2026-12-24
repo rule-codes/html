@@ -1,13 +1,13 @@
 #if Markdown
     #if canImport(SwiftUI) && (os(macOS) || os(iOS))
-        import SwiftUI
-        import WHATWG_HTML_Render
-        import WHATWG_HTML_Render_SwiftUI_WebKit
-        import CSS_HTML_Render
+        import HTML
+        import HTML_CSS
         @testable import HTML_Markdown
+        import HTML_SwiftUI_WebKit
+        import SwiftUI
 
         #Preview("Custom Slug - Prefixed") {
-            WHATWG.HTML.Document {
+            HTML.Document {
                 Markdown.HTML.Render(
                     configuration: {
                         var c = Markdown.HTML.Render.Configuration.default

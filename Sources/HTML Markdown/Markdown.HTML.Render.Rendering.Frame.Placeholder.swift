@@ -1,13 +1,13 @@
 #if Markdown
-    import CSS_HTML_Render
-    import WHATWG_HTML_Render
+    import HTML
+    import HTML_CSS
     import Ownership
     import Renderer
     import Renderer_Document
 
     extension Markdown.HTML.Render.Rendering.Frame {
 
-        public struct Placeholder: WHATWG.HTML.View, Sendable {
+        public struct Placeholder: HTML.View, Sendable {
             public init() {}
         }
     }

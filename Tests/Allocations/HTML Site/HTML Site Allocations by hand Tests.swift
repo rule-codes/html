@@ -3,8 +3,8 @@
     import CSS
     import HTML
     import HTML_CSS
-    import HTML_SVG
     import HTML_Site
+    import HTML_SVG
     import IETF_BCP_47
     import SVG
     import Testing
@@ -569,8 +569,8 @@
         @Test
         func `A hreflang of a language tag`() {
             let tag = IETF.BCP.`47`.Tag.nl
-            Self.record("HTML.Hreflang.Attribute.init(language:)", expected: 0) {
-                Benchmark.consume(HTML.Hreflang.Attribute(language: tag))
+            Self.record("WHATWG.HTML.Hreflang.Attribute.init(language:)", expected: 0) {
+                Benchmark.consume(WHATWG.HTML.Hreflang.Attribute(language: tag))
             }
         }
 

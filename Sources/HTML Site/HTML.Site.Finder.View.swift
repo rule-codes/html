@@ -17,7 +17,7 @@
             HTML.dialog {
                 HTML.form {
                     HTML.Site.Glyph.glass
-                    HTML.Tag.Element(for: HTML.Input.Element.self) { HTML.Empty() }
+                    HTML.Tag.Element(for: WHATWG.HTML.Input.Element.self) { HTML.Empty() }
                         .attribute("type", "search")
                         .attribute("name", finder.field)
                         .attribute("role", "combobox")

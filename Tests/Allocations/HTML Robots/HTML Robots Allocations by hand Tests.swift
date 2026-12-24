@@ -10,8 +10,8 @@
         func `A robots meta element`() {
             let tag = Google.RobotsMetaTag([.noindex, .nofollow])
             // CEILING: the meta element and its content text.
-            Self.record("HTML.Meta.Element.robots(_:)", expected: 2) {
-                Benchmark.consume(HTML.Meta.Element.robots(tag))
+            Self.record("WHATWG.HTML.Meta.Element.robots(_:)", expected: 2) {
+                Benchmark.consume(WHATWG.HTML.Meta.Element.robots(tag))
             }
         }
     }

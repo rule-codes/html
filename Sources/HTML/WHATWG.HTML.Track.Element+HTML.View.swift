@@ -1,0 +1,12 @@
+import WHATWG_HTML
+
+extension WHATWG.HTML.Track.Element: HTML.View, @retroactive Renderer.Document.View {
+    public var body: some HTML.View {
+        HTML.Tag.Element(for: Self.self) { HTML.Empty() }
+            .default(self.default)
+            .kind(self.kind)
+            .label(self.label)
+            .src(self.src)
+            .srcLang(self.srclang)
+    }
+}

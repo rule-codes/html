@@ -1,6 +1,6 @@
 #if Markdown
-    import CSS_HTML_Render
-    import WHATWG_HTML_Render
+    import HTML
+    import HTML_CSS
 
     extension Markdown.HTML.Render.Rendering.Link {
         public struct Input: Sendable {

@@ -1,12 +1,11 @@
 #if SVG
     import Byte
-    public import WHATWG_HTML_Render
     public import HTML
     import IETF_RFC_4648
     public import SVG
     import W3C_SVG
-    import WHATWG_URL_Form_Encoding
     import WHATWG_HTML
+    import WHATWG_URL_Form_Encoding
 
     extension HTML {
         public struct Drawing: HTML.View, Sendable, Hashable {
@@ -28,14 +27,14 @@
         }
     }
 
-    extension HTML.Image.Element {
+    extension WHATWG.HTML.Image.Element {
         public init<Content: SVG.View>(
             svg: Content,
-            alt: HTML.Alt.Attribute?,
+            alt: WHATWG.HTML.Alt.Attribute?,
             encoding: HTML.Image.Encoding = .base64,
-            loading: HTML.Loading.Attribute? = .eager
+            loading: WHATWG.HTML.Loading.Attribute? = .eager
         ) {
-            var src: HTML.Src.Attribute {
+            var src: WHATWG.HTML.Src.Attribute {
                 switch encoding {
                 case .percent:
                     return

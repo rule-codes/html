@@ -51,7 +51,7 @@
 
         @Test
         func `A source is the SHA-256 hash of the script's text, and the directive appends the site's own sources`() throws {
-            let source = HTML.Site.Baseline.source(HTML.Script.Element.marking)
+            let source = HTML.Site.Baseline.source(WHATWG.HTML.Script.Element.marking)
             #expect(source.serialized == "'sha256-qOhFsq0QMV2REqNwk5hGH5bZE9SkX6gt6yeyKdYPv+U='")
             let baseline = HTML.Site.Baseline(HTML.Site(theme: .plain, style: .inline("")))
             let directive = baseline.script(appending: [.self]).serialized

@@ -2,11 +2,11 @@
     import HTML
     import HTML_CSS
     import HTML_SVG
-    import WHATWG_HTML_Render_Test_Support
+    import HTML_Test_Support
     import IETF_RFC_4648
     import SVG
-    import W3C_SVG
     import Testing
+    import W3C_SVG
 
     enum `HTML.Drawing Tests` {}
 
@@ -247,14 +247,14 @@
         func `multiple SVG elements coexist in a single document`() throws {
             let document = HTML.Document {
                 HTML.div {
-                    WHATWG.HTML.Drawing {
+                    HTML.Drawing {
                         svg(width: 50, height: 50) {
                             SVG.circle(cx: 25, cy: 25, r: 20)
                                 .fill(.named("red"))
                         }
                     }
 
-                    WHATWG.HTML.Drawing {
+                    HTML.Drawing {
                         svg(width: 50, height: 50) {
                             SVG.rect(x: .quantized(5), y: .quantized(5), width: .quantized(40), height: .quantized(40))
                                 .fill(.named("green"))

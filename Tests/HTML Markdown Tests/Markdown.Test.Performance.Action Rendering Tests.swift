@@ -1,6 +1,7 @@
 #if Markdown
-    import WHATWG_HTML_Render_Test_Support
+    import HTML
     import HTML_Markdown
+    import HTML_Test_Support
     import Renderer
     import Renderer_Document
     import Testing
@@ -67,7 +68,7 @@
         struct `Action Rendering` {
             @Test
             func `action path - simple document`() {
-                let state = Ownership.Mutable(WHATWG.HTML.Context())
+                let state = Ownership.Mutable(HTML.Context())
                 var context = Renderer.Document.Context.html(state: state)
                 let view = Markdown.HTML.Render { simpleMarkdown }
                 Markdown.HTML.Render._render(view, context: &context)
@@ -81,7 +82,7 @@
 
             @Test
             func `action path - medium document`() {
-                let state = Ownership.Mutable(WHATWG.HTML.Context())
+                let state = Ownership.Mutable(HTML.Context())
                 var context = Renderer.Document.Context.html(state: state)
                 let view = Markdown.HTML.Render { mediumMarkdown }
                 Markdown.HTML.Render._render(view, context: &context)
@@ -95,7 +96,7 @@
 
             @Test
             func `action path - large document`() {
-                let state = Ownership.Mutable(WHATWG.HTML.Context())
+                let state = Ownership.Mutable(HTML.Context())
                 var context = Renderer.Document.Context.html(state: state)
                 let view = Markdown.HTML.Render { largeMarkdown }
                 Markdown.HTML.Render._render(view, context: &context)
@@ -114,7 +115,7 @@
 
             @Test
             func `action path - extreme 100 sections`() {
-                let state = Ownership.Mutable(WHATWG.HTML.Context())
+                let state = Ownership.Mutable(HTML.Context())
                 var context = Renderer.Document.Context.html(state: state)
                 let view = Markdown.HTML.Render { extremeMarkdown }
                 Markdown.HTML.Render._render(view, context: &context)
@@ -123,7 +124,7 @@
             @Test
             func `action path - extreme 1000 sections does not crash`() {
                 let content = generateMarkdown(sections: 1000)
-                let state = Ownership.Mutable(WHATWG.HTML.Context())
+                let state = Ownership.Mutable(HTML.Context())
                 var context = Renderer.Document.Context.html(state: state)
                 let view = Markdown.HTML.Render { content }
                 Markdown.HTML.Render._render(view, context: &context)

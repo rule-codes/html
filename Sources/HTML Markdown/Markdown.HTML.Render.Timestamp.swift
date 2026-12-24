@@ -1,6 +1,6 @@
 #if Markdown
     extension Markdown.HTML.Render {
-        public struct Timestamp: WHATWG.HTML.View {
+        public struct Timestamp: HTML.View {
             public var hour: Int
             public var minute: Int
             public var second: Int
@@ -47,11 +47,11 @@
             return formatted
         }
 
-        public var body: some WHATWG.HTML.View {
+        public var body: some HTML.View {
             WHATWG.HTML.ContentDivision.Element {
                 if let speaker {
                     WHATWG.HTML.StrongImportance.Element {
-                        WHATWG.HTML.Text(speaker)
+                        HTML.Text(speaker)
                     }
                     .css
                     .color(CSS.Color.gray500)
@@ -68,7 +68,7 @@
                 WHATWG.HTML.ContentDivision.Element {
                     WHATWG.HTML.ContentDivision.Element {
                         WHATWG.HTML.Anchor.Element(href: .init(value: anchor)) {
-                            WHATWG.HTML.Text(formatted())
+                            HTML.Text(formatted())
                         }
                         .attribute(hook.name, "\(duration)")
                         .css

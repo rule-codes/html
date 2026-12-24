@@ -1,6 +1,7 @@
 #if Site
-    import CSS
     public import Cardinal
+    import CSS
+    public import HTML
 
     extension HTML.Site {
         public struct Link: Sendable, Hashable {

@@ -1,8 +1,8 @@
 #if Markdown
     import CSS
-    import CSS_HTML_Render
-    import CSS_Layout
-    import WHATWG_HTML_Render
+    import HTML
+    import HTML_CSS
+    import HTML_Layout
     import Layout
 
     extension Markdown.HTML.Render.Rendering.List.Item {

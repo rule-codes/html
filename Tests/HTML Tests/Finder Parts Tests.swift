@@ -1,11 +1,11 @@
 #if Site
     import HTML
     import HTML_CSS
+    import HTML_Site
     import HTML_SVG
     import SVG
-    import W3C_SVG
-    import HTML_Site
     import Testing
+    import W3C_SVG
 
     enum `Finder Parts Tests` {}
 

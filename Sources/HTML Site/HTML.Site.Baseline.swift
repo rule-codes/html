@@ -9,7 +9,7 @@
             public let scripts: [WHATWG.HTML.Script.Text]
 
             public init(_ site: HTML.Site) {
-                var scripts: [WHATWG.HTML.Script.Text] = [HTML.Script.Element.marking]
+                var scripts: [WHATWG.HTML.Script.Text] = [WHATWG.HTML.Script.Element.marking]
                 if let stored = HTML.Theme.Script.stored(site.theme) {
                     scripts.append(stored)
                 }

@@ -13,7 +13,7 @@
 
     extension HTML.Site.Copy.View: HTML.View {
         public var body: some HTML.View {
-            HTML.Tag.Element(for: HTML.Input.Element.self) { HTML.Empty() }
+            HTML.Tag.Element(for: WHATWG.HTML.Input.Element.self) { HTML.Empty() }
                 .attribute("type", "text")
                 .attribute("id", copy.id)
                 .attribute("value", copy.text)

@@ -1,12 +1,12 @@
 #if Markdown
     #if canImport(SwiftUI) && (os(macOS) || os(iOS))
-        import SwiftUI
-        import WHATWG_HTML_Render
-        import WHATWG_HTML_Render_SwiftUI_WebKit
+        import HTML
         @testable import HTML_Markdown
+        import HTML_SwiftUI_WebKit
+        import SwiftUI
 
         #Preview("Heading") {
-            WHATWG.HTML.Document {
+            HTML.Document {
                 Markdown.HTML.Render {
                     "# Hello World"
                 }
@@ -14,7 +14,7 @@
         }
 
         #Preview("Paragraph") {
-            WHATWG.HTML.Document {
+            HTML.Document {
                 Markdown.HTML.Render {
                     "This is a paragraph with some text."
                 }
@@ -22,7 +22,7 @@
         }
 
         #Preview("Code Block") {
-            WHATWG.HTML.Document {
+            HTML.Document {
                 Markdown.HTML.Render {
                     """
                     ```swift
@@ -35,7 +35,7 @@
         }
 
         #Preview("Blockquote") {
-            WHATWG.HTML.Document {
+            HTML.Document {
                 Markdown.HTML.Render {
                     "> This is a quote"
                 }
@@ -43,7 +43,7 @@
         }
 
         #Preview("Link") {
-            WHATWG.HTML.Document {
+            HTML.Document {
                 Markdown.HTML.Render {
                     "[Link to Example](https://example.com)"
                 }
@@ -51,7 +51,7 @@
         }
 
         #Preview("Ordered List") {
-            WHATWG.HTML.Document {
+            HTML.Document {
                 Markdown.HTML.Render {
                     """
                     1. First item
@@ -63,7 +63,7 @@
         }
 
         #Preview("Unordered List") {
-            WHATWG.HTML.Document {
+            HTML.Document {
                 Markdown.HTML.Render {
                     """
                     - Apple
@@ -75,7 +75,7 @@
         }
 
         #Preview("Table") {
-            WHATWG.HTML.Document {
+            HTML.Document {
                 Markdown.HTML.Render {
                     """
                     | Header 1 | Header 2 |
@@ -88,7 +88,7 @@
         }
 
         #Preview("Emphasis") {
-            WHATWG.HTML.Document {
+            HTML.Document {
                 Markdown.HTML.Render {
                     "*italic* and **bold** and ***both***"
                 }
@@ -96,7 +96,7 @@
         }
 
         #Preview("Inline Code") {
-            WHATWG.HTML.Document {
+            HTML.Document {
                 Markdown.HTML.Render {
                     "Use `print()` to output text"
                 }
@@ -104,7 +104,7 @@
         }
 
         #Preview("Image") {
-            WHATWG.HTML.Document {
+            HTML.Document {
                 Markdown.HTML.Render {
                     "![Alt text](https://via.placeholder.com/150)"
                 }
@@ -112,7 +112,7 @@
         }
 
         #Preview("Thematic Break") {
-            WHATWG.HTML.Document {
+            HTML.Document {
                 Markdown.HTML.Render {
                     """
                     Before the break
@@ -126,7 +126,7 @@
         }
 
         #Preview("Complex Document") {
-            WHATWG.HTML.Document {
+            HTML.Document {
                 Markdown.HTML.Render {
                     """
                     # Welcome
@@ -157,7 +157,7 @@
         }
 
         #Preview("Diagnostic Error") {
-            WHATWG.HTML.Document {
+            HTML.Document {
                 Markdown.HTML.Render.Diagnostic(level: .error) {
                     Markdown.HTML.Render {
                         "This is an **error** message"
@@ -167,7 +167,7 @@
         }
 
         #Preview("Diagnostic Warning") {
-            WHATWG.HTML.Document {
+            HTML.Document {
                 Markdown.HTML.Render.Diagnostic(level: .warning) {
                     Markdown.HTML.Render {
                         "This is a **warning** message"
@@ -177,7 +177,7 @@
         }
 
         #Preview("Timestamp") {
-            WHATWG.HTML.Document {
+            HTML.Document {
                 Markdown.HTML.Render {
                     """
                     # Episode 1

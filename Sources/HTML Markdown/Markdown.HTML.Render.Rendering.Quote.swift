@@ -1,9 +1,9 @@
 #if Markdown
     import CSS
-    import CSS_HTML_Render
-    import CSS_Layout
     import CSS_Theming
-    import WHATWG_HTML_Render
+    import HTML
+    import HTML_CSS
+    import HTML_Layout
     import Layout
 
     extension Markdown.HTML.Render.Rendering {
@@ -23,9 +23,9 @@
                     let style = input.style.style(input.kind)
                     return Markdown.HTML.Render.Rendering.capture {
                         WHATWG.HTML.BlockQuote.Element {
-                            CSS::CSS.Layout.vertical(spacing: .rem(0.5)) {
+                            HTML.Layout.vertical(spacing: .rem(0.5)) {
                                 WHATWG.HTML.StrongImportance.Element {
-                                    WHATWG.HTML.Text(input.kind)
+                                    HTML.Text(input.kind)
                                 }
                                 .css
                                 .color(style.borderColor)

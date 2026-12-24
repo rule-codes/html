@@ -1,6 +1,6 @@
 #if Site
     public import CSS
-    import CSS_HTML_Render
+    import HTML_CSS
 
     extension W3C.CSS.Stylesheet {
         public init(_ theme: HTML.Theme) {

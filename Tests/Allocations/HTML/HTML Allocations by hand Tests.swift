@@ -8,25 +8,25 @@
         func `A submit button`() {
             // CEILING: the whatwg-html button element it builds, with its content.
             Self.record(
-                "HTML.Button.Element.submit(disabled:form:name:value:autofocus:formaction:formenctype:formmethod:formnovalidate:formtarget:popovertarget:popovertargetaction:content:)",
+                "WHATWG.HTML.Button.Element.submit(disabled:form:name:value:autofocus:formaction:formenctype:formmethod:formnovalidate:formtarget:popovertarget:popovertargetaction:content:)",
                 expected: 14
             ) {
-                Benchmark.consume(HTML.Button.Element.submit { "Send" })
+                Benchmark.consume(WHATWG.HTML.Button.Element.submit { "Send" })
             }
         }
 
         @Test
         func `A theme colour for light and dark`() {
             // CEILING: the group of its two meta elements.
-            Self.record("HTML.Meta.Element.theme(light:dark:)", expected: 1) {
-                Benchmark.consume(HTML.Meta.Element.theme(light: "#ffffff", dark: "#000000"))
+            Self.record("WHATWG.HTML.Meta.Element.theme(light:dark:)", expected: 1) {
+                Benchmark.consume(WHATWG.HTML.Meta.Element.theme(light: "#ffffff", dark: "#000000"))
             }
         }
 
         @Test
         func `A theme colour`() {
-            Self.record("HTML.Meta.Element.theme(_:media:)", expected: 0) {
-                Benchmark.consume(HTML.Meta.Element.theme("#ffffff", media: "print"))
+            Self.record("WHATWG.HTML.Meta.Element.theme(_:media:)", expected: 0) {
+                Benchmark.consume(WHATWG.HTML.Meta.Element.theme("#ffffff", media: "print"))
             }
         }
 
@@ -48,15 +48,15 @@
 
         @Test
         func `A canonical link`() {
-            Self.record("HTML.Link.Element.canonical(_:)", expected: 0) {
-                Benchmark.consume(HTML.Link.Element.canonical("/en/home"))
+            Self.record("WHATWG.HTML.Link.Element.canonical(_:)", expected: 0) {
+                Benchmark.consume(WHATWG.HTML.Link.Element.canonical("/en/home"))
             }
         }
 
         @Test
         func `An alternate link in another language`() {
-            Self.record("HTML.Link.Element.alternate(hreflang:href:)", expected: 0) {
-                Benchmark.consume(HTML.Link.Element.alternate(hreflang: "nl", href: "/nl/home"))
+            Self.record("WHATWG.HTML.Link.Element.alternate(hreflang:href:)", expected: 0) {
+                Benchmark.consume(WHATWG.HTML.Link.Element.alternate(hreflang: "nl", href: "/nl/home"))
             }
         }
     }

@@ -1,7 +1,7 @@
 #if Memory
     public import HTML_DOM
 
-    extension WHATWG.HTML.DOM.Memory {
+    extension HTML.DOM.Memory {
 
         public struct Reader {
 
@@ -16,16 +16,16 @@
         }
     }
 
-    extension WHATWG.HTML.DOM.Memory.Reader {
+    extension HTML.DOM.Memory.Reader {
 
         public mutating func byte() -> Byte {
             defer { at += 1 }
             return bytes[at]
         }
 
-        public mutating func operation() -> WHATWG.HTML.DOM.Operation? {
+        public mutating func operation() -> HTML.DOM.Operation? {
             guard at < bytes.count else { return nil }
-            return WHATWG.HTML.DOM.Operation(byte())
+            return HTML.DOM.Operation(byte())
         }
 
         public mutating func int() -> Int32 {

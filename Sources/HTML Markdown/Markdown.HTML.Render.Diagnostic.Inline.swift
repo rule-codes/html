@@ -1,13 +1,13 @@
 #if Markdown
     import CSS
-    import CSS_HTML_Render
-    import CSS_Layout
     import CSS_Theming
-    import WHATWG_HTML_Render
+    import HTML
+    import HTML_CSS
+    import HTML_Layout
     import Layout
 
     extension Markdown.HTML.Render.Diagnostic {
-        public struct Inline: WHATWG.HTML.View {
+        public struct Inline: HTML.View {
             public let level: Markdown.HTML.Render.Diagnostic.Level
             public let message: String
 
@@ -19,9 +19,9 @@
     }
 
     extension Markdown.HTML.Render.Diagnostic.Inline {
-        public var body: some WHATWG.HTML.View {
-            CSS::CSS.Layout.vertical(alignment: .fill) {
-                CSS::CSS.Layout.horizontal(spacing: 0.05.rem) {
+        public var body: some HTML.View {
+            HTML.Layout.vertical(alignment: .fill) {
+                HTML.Layout.horizontal(spacing: 0.05.rem) {
                     WHATWG.HTML.ContentDivision.Element {
                         WHATWG.HTML.ContentDivision.Element {
                             level.icon
@@ -46,7 +46,7 @@
                     )
 
                     WHATWG.HTML.ContentDivision.Element {
-                        WHATWG.HTML.Text(message)
+                        HTML.Text(message)
                     }
                     .css
                     .backgroundColor(level.backgroundColor)

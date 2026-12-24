@@ -13,9 +13,9 @@
             do { url = try IETF.RFC.`3986`.URI("https://example.com/") } catch { return }
             let object = OpenGraph.Object(title: "The Rock", kind: .website, images: [], url: url)
             // CEILING: the meta element and its content text.
-            Self.record("HTML.Meta.Element.ogp(_:)", expected: 6) {
-                Benchmark.consume(HTML.Meta.Element.ogp(pair))
-                Benchmark.consume(HTML.Meta.Element.ogp(object))
+            Self.record("WHATWG.HTML.Meta.Element.ogp(_:)", expected: 6) {
+                Benchmark.consume(WHATWG.HTML.Meta.Element.ogp(pair))
+                Benchmark.consume(WHATWG.HTML.Meta.Element.ogp(object))
             }
         }
     }

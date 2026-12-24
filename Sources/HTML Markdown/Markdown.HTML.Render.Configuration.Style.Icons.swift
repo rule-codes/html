@@ -1,17 +1,17 @@
 #if Markdown
-    import CSS_HTML_Render
     import CSS_Theming
-    import WHATWG_HTML_Render
+    import HTML
+    import HTML_CSS
 
     extension Markdown.HTML.Render.Configuration.Style {
 
         public struct Icons: Sendable {
-            public var link: @Sendable () -> WHATWG.HTML.Erased
-            public var diagnostic: @Sendable (Markdown.HTML.Render.Diagnostic.Icon.Kind) -> WHATWG.HTML.Erased
+            public var link: @Sendable () -> HTML.Erased
+            public var diagnostic: @Sendable (Markdown.HTML.Render.Diagnostic.Icon.Kind) -> HTML.Erased
 
             public init(
-                link: @escaping @Sendable () -> WHATWG.HTML.Erased,
-                diagnostic: @escaping @Sendable (Markdown.HTML.Render.Diagnostic.Icon.Kind) -> WHATWG.HTML.Erased
+                link: @escaping @Sendable () -> HTML.Erased,
+                diagnostic: @escaping @Sendable (Markdown.HTML.Render.Diagnostic.Icon.Kind) -> HTML.Erased
             ) {
                 self.link = link
                 self.diagnostic = diagnostic
@@ -24,12 +24,12 @@
         public static var `default`: Self {
             .init(
                 link: {
-                    WHATWG.HTML.Erased {
+                    HTML.Erased {
                         Markdown.HTML.Render.Rendering.Link.Icon()
                     }
                 },
                 diagnostic: { kind in
-                    WHATWG.HTML.Erased {
+                    HTML.Erased {
                         switch kind {
                         case .error:
                             Markdown.HTML.Render.Diagnostic.Icon.error

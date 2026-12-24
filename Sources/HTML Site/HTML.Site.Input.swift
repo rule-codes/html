@@ -41,7 +41,7 @@
     extension HTML.Site.Input: HTML.View {
         public var body: some HTML.View {
             HTML.div {
-                HTML.Tag.Element(for: HTML.Label.Element.self) { label }
+                HTML.Tag.Element(for: WHATWG.HTML.Label.Element.self) { label }
                     .attribute("for", id)
                 if let hint {
                     HTML.p { hint }.class(HTML.Site.Class.hint).attribute("id", id + "-hint")
@@ -57,7 +57,7 @@
                 }
                 switch kind {
                 case .paragraph(let limit):
-                    HTML.Tag.Element(for: HTML.Textarea.Element.self) { value }
+                    HTML.Tag.Element(for: WHATWG.HTML.Textarea.Element.self) { value }
                         .class(HTML.Site.Class.entry)
                         .attribute("id", id)
                         .attribute("name", name)
@@ -69,7 +69,7 @@
                         .attribute("autofocus", focus == .taken || problem != nil ? "autofocus" : nil)
 
                 default:
-                    HTML.Tag.Element(for: HTML.Input.Element.self) { HTML.Empty() }
+                    HTML.Tag.Element(for: WHATWG.HTML.Input.Element.self) { HTML.Empty() }
                         .class(look)
                         .attribute("id", id)
                         .attribute("name", name)

@@ -1,4 +1,5 @@
 #if Markdown
+    import HTML
     import HTML_Markdown
     import Testing
 
@@ -13,7 +14,7 @@
                         name: "Comment",
                         rawArguments: "",
                         arguments: [:],
-                        children: WHATWG.HTML.Erased { WHATWG.HTML.Empty() }
+                        children: HTML.Erased { HTML.Empty() }
                     )
                 )
                 if case .suppress = result {
@@ -30,7 +31,7 @@
                         name: "UnknownDirective",
                         rawArguments: "",
                         arguments: [:],
-                        children: WHATWG.HTML.Erased { WHATWG.HTML.Empty() }
+                        children: HTML.Erased { HTML.Empty() }
                     )
                 )
                 if case .useDefault = result {
@@ -47,7 +48,7 @@
                         name: "Button",
                         rawArguments: "https://example.com",
                         arguments: [:],
-                        children: WHATWG.HTML.Erased { WHATWG.HTML.Text("Click me") }
+                        children: HTML.Erased { HTML.Text("Click me") }
                     )
                 )
                 if case .rendered = result {
@@ -64,7 +65,7 @@
                         name: "Video",
                         rawArguments: "",
                         arguments: ["source": "video.mp4"],
-                        children: WHATWG.HTML.Erased { WHATWG.HTML.Empty() }
+                        children: HTML.Erased { HTML.Empty() }
                     )
                 )
                 if case .rendered = result {
@@ -88,7 +89,7 @@
                         name: "Comment",
                         rawArguments: "",
                         arguments: [:],
-                        children: WHATWG.HTML.Erased { WHATWG.HTML.Empty() }
+                        children: HTML.Erased { HTML.Empty() }
                     )
                 )
                 if case .suppress = commentResult {
@@ -101,7 +102,7 @@
                         name: "Custom",
                         rawArguments: "",
                         arguments: [:],
-                        children: WHATWG.HTML.Erased { WHATWG.HTML.Empty() }
+                        children: HTML.Erased { HTML.Empty() }
                     )
                 )
                 if case .suppress = customResult {

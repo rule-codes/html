@@ -1,9 +1,9 @@
 #if Markdown
     import CSS
-    import CSS_HTML_Render
-    import CSS_Layout
     import CSS_Theming
-    import WHATWG_HTML_Render
+    import HTML
+    import HTML_CSS
+    import HTML_Layout
     import Layout
 
     extension Markdown.HTML.Render.Configuration.Directives {
@@ -12,13 +12,13 @@
             public let name: String
             public let rawArguments: String
             public let arguments: [String: String]
-            public let children: WHATWG.HTML.Erased
+            public let children: HTML.Erased
 
             public init(
                 name: String,
                 rawArguments: String,
                 arguments: [String: String],
-                children: WHATWG.HTML.Erased
+                children: HTML.Erased
             ) {
                 self.name = name
                 self.rawArguments = rawArguments

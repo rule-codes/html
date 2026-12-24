@@ -18,7 +18,7 @@
 
     extension HTML.Site.Submit: HTML.View {
         public var body: some HTML.View {
-            HTML.Tag.Element(for: HTML.Button.Element.self) { label }
+            HTML.Tag.Element(for: WHATWG.HTML.Button.Element.self) { label }
                 .attribute("type", "submit")
                 .attribute("name", name)
                 .attribute("value", value)

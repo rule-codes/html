@@ -1,10 +1,10 @@
 #if Markdown
     #if (os(macOS) || os(Linux)) && !DEBUG
         import Benchmark
-        import CSS
         import CommonMark
-        import Markdown
+        import CSS
         import HTML_Markdown
+        import Markdown
         import Testing
 
         extension Allocations {

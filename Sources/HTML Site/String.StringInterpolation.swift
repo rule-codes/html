@@ -1,6 +1,6 @@
 #if Site
     import ECMA_262
-    import WHATWG_HTML_Render
+    import HTML
 
     extension String.StringInterpolation {
         public mutating func appendInterpolation(html value: some HTML.View) {

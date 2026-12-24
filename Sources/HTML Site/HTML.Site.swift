@@ -1,5 +1,5 @@
 #if Site
-    public import CSS_HTML_Render
+    public import HTML_CSS
 
     extension HTML {
         public struct Site: Sendable, Hashable {

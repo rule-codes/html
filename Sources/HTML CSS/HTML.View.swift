@@ -1,11 +1,11 @@
 #if CSS
     public import CSS
     import CSS_Theming
-    import WHATWG_HTML_Render
+    public import HTML
 
     extension HTML.View {
         @discardableResult
-        public func style<Declarations: W3C.CSS.HTML.Render.Declared>(
+        public func style<Declarations: HTML.Declared>(
             _ declarations: (HTML.CSS<HTML.Empty>) -> Declarations
         ) -> HTML._Attributes<Self> {
             attribute("style", declarations(HTML.Empty().css).declared.filter(\.isContextFree).map(\.declaration.description).joined(separator: ";"))
@@ -49,6 +49,26 @@
                         "linear-gradient(0deg, \(bottom.dark.description) 0%, \(middle.dark.description) 50%, \(top.dark.description) 100%);"
                     )
                 }
+        }
+    }
+
+    extension HTML.View {
+
+        @discardableResult
+        public func inlineStyle<PropertyType: W3C.CSS.Property>(
+            _: PropertyType.Type,
+            _ global: W3C.CSS.Global
+        ) -> HTML.Styled<Self, HTML.Style.Global<PropertyType>> {
+            let wrapper = HTML.Style.Global<PropertyType>(global)
+            return self.inline(style: wrapper)
+        }
+    }
+
+    extension HTML.View {
+
+        @inlinable
+        public var css: HTML.CSS<Self> {
+            HTML.CSS(base: self)
         }
     }
 #endif

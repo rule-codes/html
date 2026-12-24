@@ -1,6 +1,7 @@
 #if Site
     public import CSS
     public import Domain
+    public import HTML
     public import Theme
 
     extension HTML {

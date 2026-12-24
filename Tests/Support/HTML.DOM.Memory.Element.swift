@@ -1,7 +1,7 @@
 #if Memory
     public import HTML_DOM
 
-    extension WHATWG.HTML.DOM.Memory {
+    extension HTML.DOM.Memory {
 
         public final class Element {
 
@@ -15,9 +15,9 @@
 
             public var checkedness: WHATWG.DOM.Checkedness
 
-            public var children: [WHATWG.HTML.DOM.Memory.Element]
+            public var children: [HTML.DOM.Memory.Element]
 
-            public weak var parent: WHATWG.HTML.DOM.Memory.Element?
+            public weak var parent: HTML.DOM.Memory.Element?
 
             public var listeners: [(event: String, listener: Int32)]
 
@@ -33,7 +33,7 @@
         }
     }
 
-    extension WHATWG.HTML.DOM.Memory.Element {
+    extension HTML.DOM.Memory.Element {
 
         public var html: String {
             if name == "#text" { return data }
@@ -46,7 +46,7 @@
             return text + ">" + children.map(\.html).joined() + "</" + name + ">"
         }
 
-        public func first(_ name: String) -> WHATWG.HTML.DOM.Memory.Element? {
+        public func first(_ name: String) -> HTML.DOM.Memory.Element? {
             for child in children {
                 if child.name == name { return child }
                 if let found = child.first(name) { return found }
@@ -59,7 +59,7 @@
             parent = nil
         }
 
-        func insert(_ child: WHATWG.HTML.DOM.Memory.Element, before anchor: WHATWG.HTML.DOM.Memory.Element?) {
+        func insert(_ child: HTML.DOM.Memory.Element, before anchor: HTML.DOM.Memory.Element?) {
             child.detach()
             if let anchor, let index = children.firstIndex(where: { $0 === anchor }) {
                 children.insert(child, at: index)

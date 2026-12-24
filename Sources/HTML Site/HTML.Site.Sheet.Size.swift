@@ -1,5 +1,6 @@
 #if Site
     import CSS
+    public import HTML
 
     extension HTML.Site.Sheet {
         public enum Size {

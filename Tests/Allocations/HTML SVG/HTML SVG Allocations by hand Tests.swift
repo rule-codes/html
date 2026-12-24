@@ -26,8 +26,8 @@
         func `An image of a drawing`() {
             let path = SVG.path(d: "M9 4v16")
             // CEILING: the SVG it renders to bytes.
-            Self.record("HTML.Image.Element.init(svg:alt:encoding:loading:)", expected: 34) {
-                Benchmark.consume(HTML.Image.Element(svg: path, alt: "A line"))
+            Self.record("WHATWG.HTML.Image.Element.init(svg:alt:encoding:loading:)", expected: 34) {
+                Benchmark.consume(WHATWG.HTML.Image.Element(svg: path, alt: "A line"))
             }
         }
 
