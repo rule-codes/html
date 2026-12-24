@@ -32,6 +32,7 @@ import WHATWG_HTML
     @Test func `a void element writes no closing tag`() throws {
         let html = try String(tag("img").attribute("src", "a.png").attribute("alt", "A"))
         #expect(html == #"<img src="a.png" alt="A">"#)
+        #expect(try String(tag("param").attribute("name", "a")) == #"<param name="a">"#)
     }
 
     @Test func `fifty levels nest and close in order`() throws {

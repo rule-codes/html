@@ -40,7 +40,7 @@ extension Renderer.Document.Context {
                 item: { HTML.Context._popItem(&state.value) },
                 link: { HTML.Context._popLink(&state.value) },
                 attributes: { HTML.Context._popAttributes(&state.value) },
-                element: { HTML.Context._popElement(&state.value, isBlock: $0) },
+                element: { _ in HTML.Context._popElement(&state.value) },
                 style: { HTML.Context._popAttributes(&state.value) }
             ),
             setAttribute: { state.value.set(attribute: $0, $1) },

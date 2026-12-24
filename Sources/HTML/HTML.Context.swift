@@ -33,6 +33,8 @@ extension HTML {
 
         var stateStack: [State]
 
+        var layout: Layout
+
         var continues: Bool
 
         var sheeted: Int?
@@ -50,6 +52,7 @@ extension HTML.Context {
         self.styleCounter = 0
         self.scope = ""
         self.stateStack = []
+        self.layout = Layout()
         self.continues = false
         self.sheeted = nil
         self.bytes.reserveCapacity(configuration.reservedCapacity)
@@ -61,6 +64,18 @@ extension HTML.Context {
     private static let unstyled = Styles()
 
     private var isAtStart: Bool { bytes.isEmpty && !continues }
+
+    private mutating func startLine() {
+        guard !configuration.newline.isEmpty, !layout.isPreserved else { return }
+        if !isAtStart { bytes.append(contentsOf: configuration.newline) }
+        bytes.append(contentsOf: currentIndentation)
+        layout.hasLines = true
+        layout.followsBlock = false
+    }
+
+    private mutating func leaveBlock() {
+        if layout.followsBlock { startLine() }
+    }
 
     init(beside context: Self) {
         self.init(context.configuration)
@@ -77,7 +92,29 @@ extension HTML.Context {
 
 extension HTML.Context {
     public mutating func text(_ content: borrowing String) {
+        guard !content.isEmpty else { return }
+        leaveBlock()
         write(escaping: copy content, quotes: false)
+    }
+
+    public mutating func open(
+        tagName: String,
+        display: Renderer.Document.Element.Display,
+        kind: Renderer.Document.Element.Kind = .normal,
+        whitespace: Renderer.Document.Element.Whitespace = .collapsed
+    ) {
+        Self._pushElement(
+            &self,
+            tagName: tagName,
+            isBlock: display == .block,
+            isVoid: kind == .void,
+            isPreElement: whitespace == .preserved
+        )
+    }
+
+    public mutating func close() {
+        Self._popElement(&self)
+        attributes.removeAll()
     }
 
     public static func _pushBlock(
@@ -86,50 +123,11 @@ extension HTML.Context {
         style: Renderer.Document.Style
     ) {
         let tag = tagName(forBlock: role)
-        let isPreElement = tag == "pre"
-        let isPrettyPrinting = !context.configuration.newline.isEmpty
-
-        if isPrettyPrinting {
-            if !context.isAtStart {
-                context.bytes.append(contentsOf: context.configuration.newline)
-            }
-            context.bytes.append(contentsOf: context.currentIndentation)
-        }
-
-        context.writeOpeningTag(tag)
-
-        let savedAttributes = context.attributes
-        let savedIndentation = context.currentIndentation
-        context.attributes.removeAll()
-
-        if isPrettyPrinting && !isPreElement {
-            context.currentIndentation += context.configuration.indentation
-        }
-
-        context.stateStack.append(
-            State(
-                tag: tag,
-                isVoid: false,
-                isBlock: true,
-                isPreElement: isPreElement,
-                savedAttributes: savedAttributes,
-                savedIndentation: savedIndentation
-            )
-        )
+        _pushElement(&context, tagName: tag, isBlock: true, isVoid: false, isPreElement: tag == "pre")
     }
 
     public static func _popBlock(_ context: inout Self) {
-        guard let state = context.stateStack.popLast() else { return }
-        let isPrettyPrinting = !context.configuration.newline.isEmpty
-
-        context.attributes = state.savedAttributes
-        context.currentIndentation = state.savedIndentation
-
-        if isPrettyPrinting && !state.isPreElement {
-            context.bytes.append(contentsOf: context.configuration.newline)
-            context.bytes.append(contentsOf: context.currentIndentation)
-        }
-        context.writeClosingTag(state.tag)
+        _popElement(&context)
     }
 
     public static func _pushInline(
@@ -137,64 +135,16 @@ extension HTML.Context {
         role: Renderer.Document.Semantic.Inline?,
         style: Renderer.Document.Style
     ) {
-        let tag = tagName(forInline: role)
-
-        context.writeOpeningTag(tag)
-
-        let savedAttributes = context.attributes
-        let savedIndentation = context.currentIndentation
-        context.attributes.removeAll()
-
-        context.stateStack.append(
-            State(
-                tag: tag,
-                isVoid: false,
-                isBlock: false,
-                isPreElement: false,
-                savedAttributes: savedAttributes,
-                savedIndentation: savedIndentation
-            )
-        )
+        _pushElement(&context, tagName: tagName(forInline: role), isBlock: false, isVoid: false, isPreElement: false)
     }
 
     public static func _popInline(_ context: inout Self) {
-        guard let state = context.stateStack.popLast() else { return }
-        context.attributes = state.savedAttributes
-        context.currentIndentation = state.savedIndentation
-        context.writeClosingTag(state.tag)
+        _popElement(&context)
     }
 
     static func _pushList(_ context: inout Self, kind: Renderer.Document.Semantic.List, start: Int?) {
         let tag = kind == .ordered ? "ol" : "ul"
-        let isPrettyPrinting = !context.configuration.newline.isEmpty
-
-        if isPrettyPrinting {
-            if !context.isAtStart {
-                context.bytes.append(contentsOf: context.configuration.newline)
-            }
-            context.bytes.append(contentsOf: context.currentIndentation)
-        }
-
-        context.writeOpeningTag(tag)
-
-        let savedAttributes = context.attributes
-        let savedIndentation = context.currentIndentation
-        context.attributes.removeAll()
-
-        if isPrettyPrinting {
-            context.currentIndentation += context.configuration.indentation
-        }
-
-        context.stateStack.append(
-            State(
-                tag: tag,
-                isVoid: false,
-                isBlock: true,
-                isPreElement: false,
-                savedAttributes: savedAttributes,
-                savedIndentation: savedIndentation
-            )
-        )
+        _pushElement(&context, tagName: tag, isBlock: true, isVoid: false, isPreElement: false)
     }
 
     public static func _popList(_ context: inout Self) {
@@ -202,35 +152,7 @@ extension HTML.Context {
     }
 
     public static func _pushItem(_ context: inout Self) {
-        let isPrettyPrinting = !context.configuration.newline.isEmpty
-
-        if isPrettyPrinting {
-            if !context.isAtStart {
-                context.bytes.append(contentsOf: context.configuration.newline)
-            }
-            context.bytes.append(contentsOf: context.currentIndentation)
-        }
-
-        context.writeOpeningTag("li")
-
-        let savedAttributes = context.attributes
-        let savedIndentation = context.currentIndentation
-        context.attributes.removeAll()
-
-        if isPrettyPrinting {
-            context.currentIndentation += context.configuration.indentation
-        }
-
-        context.stateStack.append(
-            State(
-                tag: "li",
-                isVoid: false,
-                isBlock: true,
-                isPreElement: false,
-                savedAttributes: savedAttributes,
-                savedIndentation: savedIndentation
-            )
-        )
+        _pushElement(&context, tagName: "li", isBlock: true, isVoid: false, isPreElement: false)
     }
 
     public static func _popItem(_ context: inout Self) {
@@ -238,28 +160,17 @@ extension HTML.Context {
     }
 
     public mutating func `break`(_ kind: Renderer.Document.Action.Break) {
-        let isPrettyPrinting = !configuration.newline.isEmpty
-        if isPrettyPrinting {
-            if !isAtStart {
-                bytes.append(contentsOf: configuration.newline)
-            }
-            bytes.append(contentsOf: currentIndentation)
-        }
+        startLine()
         switch kind {
         case .line: write(utf8: "<br>")
         case .thematic: write(utf8: "<hr>")
         case .page: write(utf8: "<div style=\"page-break-after:always\"></div>")
         }
+        layout.followsBlock = true
     }
 
     public mutating func image(source: String, alt: String) {
-        let isPrettyPrinting = !configuration.newline.isEmpty
-        if isPrettyPrinting {
-            if !isAtStart {
-                bytes.append(contentsOf: configuration.newline)
-            }
-            bytes.append(contentsOf: currentIndentation)
-        }
+        startLine()
         write(utf8: "<img src=\"")
         escapeAttributeValue(source)
         write(utf8: "\" alt=\"")
@@ -269,31 +180,15 @@ extension HTML.Context {
 
     public static func _pushLink(_ context: inout Self, destination: borrowing String) {
         let copy = copy destination
+        context.leaveBlock()
         context.write(utf8: "<a href=\"")
         context.escapeAttributeValue(copy)
         context.write(utf8: "\">")
-
-        let savedAttributes = context.attributes
-        let savedIndentation = context.currentIndentation
-        context.attributes.removeAll()
-
-        context.stateStack.append(
-            State(
-                tag: "a",
-                isVoid: false,
-                isBlock: false,
-                isPreElement: false,
-                savedAttributes: savedAttributes,
-                savedIndentation: savedIndentation
-            )
-        )
+        context.enter(tag: "a", isBlock: false, isVoid: false, isPreElement: false)
     }
 
     public static func _popLink(_ context: inout Self) {
-        guard let state = context.stateStack.popLast() else { return }
-        context.attributes = state.savedAttributes
-        context.currentIndentation = state.savedIndentation
-        context.writeClosingTag("a")
+        _popElement(&context)
     }
 }
 
@@ -368,7 +263,6 @@ extension HTML.Context {
                 case 0x3C: entity = .html.lt
                 case 0x3E: entity = .html.gt
                 case 0x22 where quotes: entity = .html.doubleQuotationMark
-                case 0x27 where quotes: entity = .html.apostrophe
 
                 default:
                     index += 1
@@ -435,9 +329,9 @@ extension HTML.Context {
                 tag: "",
                 isVoid: false,
                 isBlock: false,
-                isPreElement: false,
                 savedAttributes: context.attributes,
-                savedIndentation: context.currentIndentation
+                savedIndentation: context.currentIndentation,
+                savedLayout: context.layout
             )
         )
     }
@@ -448,6 +342,8 @@ extension HTML.Context {
     }
 
     public mutating func write(raw bytes: [Byte]) {
+        guard !bytes.isEmpty else { return }
+        leaveBlock()
         self.bytes.append(contentsOf: bytes)
     }
 
@@ -458,67 +354,39 @@ extension HTML.Context {
         isVoid: Bool,
         isPreElement: Bool
     ) {
-        let isPrettyPrinting = !context.configuration.newline.isEmpty
-        let htmlIsBlock = isPrettyPrinting && isBlock
-
-        if htmlIsBlock {
-            if !context.isAtStart {
-                context.bytes.append(contentsOf: context.configuration.newline)
-            }
-            context.bytes.append(contentsOf: context.currentIndentation)
-        }
-
+        if isBlock { context.startLine() } else { context.leaveBlock() }
         context.writeOpeningTag(tagName)
-
-        let savedAttributes = context.attributes
-        let savedIndentation = context.currentIndentation
-        context.attributes.removeAll()
-
-        if isVoid {
-
-            context.stateStack.append(
-                State(
-                    tag: tagName,
-                    isVoid: true,
-                    isBlock: isBlock,
-                    isPreElement: isPreElement,
-                    savedAttributes: savedAttributes,
-                    savedIndentation: savedIndentation
-                )
-            )
-            return
-        }
-
-        if htmlIsBlock && !isPreElement {
-            context.currentIndentation += context.configuration.indentation
-        }
-
-        context.stateStack.append(
-            State(
-                tag: tagName,
-                isVoid: false,
-                isBlock: isBlock,
-                isPreElement: isPreElement,
-                savedAttributes: savedAttributes,
-                savedIndentation: savedIndentation
-            )
-        )
+        context.enter(tag: tagName, isBlock: isBlock, isVoid: isVoid, isPreElement: isPreElement)
     }
 
-    static func _popElement(_ context: inout Self, isBlock: Bool) {
+    private mutating func enter(tag: String, isBlock: Bool, isVoid: Bool, isPreElement: Bool) {
+        stateStack.append(
+            State(
+                tag: tag,
+                isVoid: isVoid,
+                isBlock: isBlock,
+                savedAttributes: attributes,
+                savedIndentation: currentIndentation,
+                savedLayout: layout
+            )
+        )
+        attributes.removeAll()
+        if isBlock && !isVoid && !isPreElement { currentIndentation += configuration.indentation }
+        layout = Layout(isPreserved: layout.isPreserved || isPreElement)
+    }
+
+    static func _popElement(_ context: inout Self) {
         guard let state = context.stateStack.popLast() else { return }
+        let hasLines = context.layout.hasLines
 
         context.attributes = state.savedAttributes
         context.currentIndentation = state.savedIndentation
+        if state.isBlock && hasLines { context.startLine() }
 
-        if state.isVoid { return }
-
-        let isPrettyPrinting = !context.configuration.newline.isEmpty
-        if isPrettyPrinting && state.isBlock && !state.isPreElement {
-            context.bytes.append(contentsOf: context.configuration.newline)
-            context.bytes.append(contentsOf: context.currentIndentation)
-        }
-        context.writeClosingTag(state.tag)
+        context.layout = state.savedLayout
+        context.layout.hasLines = context.layout.hasLines || hasLines
+        context.layout.followsBlock = state.isBlock
+        if !state.isVoid { context.writeClosingTag(state.tag) }
     }
 
     public mutating func register(
