@@ -1,4 +1,4 @@
-#if Fetch && WhatwgUrl
+#if Fetch
     public import HTML
     public import HTML_Page
     public import IETF_RFC_3986

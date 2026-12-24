@@ -99,8 +99,8 @@
                 title: "Open Graph in Swift",
                 kind: .article(
                     OpenGraph.Article(
-                        publishedTime: try ISO.`8601`.DateTime("2026-11-30T09:15:00Z"),
-                        modifiedTime: try ISO.`8601`.DateTime("2026-12-01T10:00:00Z"),
+                        publishedTime: try ISO.`8601`.`1`.DateTime("2026-11-30T09:15:00Z"),
+                        modifiedTime: try ISO.`8601`.`1`.DateTime("2026-12-01T10:00:00Z"),
                         authors: [try uri("https://example.com/authors/a")],
                         section: "Technology",
                         tags: ["swift", "html"]

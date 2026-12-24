@@ -61,7 +61,7 @@ let package = Package(
         ),
         .trait(
             name: "Fetch",
-            description: "HTML Page Fetch: a page read from its address over an HTTP client, with WhatwgUrl"
+            description: "HTML Page Fetch: a page read from its address over an HTTP client, with HTML Page and its WHATWG URL parser"
         ),
         .trait(
             name: "Markdown",
@@ -91,7 +91,7 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/svg", branch: "main"),
         .package(url: "https://github.com/rule-codes/ecma-262", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-4648", branch: "main"),
-        .package(url: "https://github.com/rule-codes/w3c-csp3", branch: "main"),
+        .package(url: "https://github.com/rule-codes/w3c-csp", branch: "main"),
         .package(url: "https://github.com/rule-codes/whatwg-url", branch: "main"),
         .package(url: "https://github.com/rule-codes/color", branch: "main", traits: ["W3cCss"]),
         .package(
@@ -291,7 +291,7 @@ let package = Package(
                 .product(name: "Cardinal", package: "cardinal", condition: .when(traits: ["Site"])),
                 .product(name: "Highlighting", package: "highlighting", condition: .when(traits: ["Site"])),
                 .product(name: "IETF BCP 47", package: "ietf-bcp-47", condition: .when(traits: ["Site"])),
-                .product(name: "W3C CSP3", package: "w3c-csp3", condition: .when(traits: ["Site"])),
+                .product(name: "W3C CSP", package: "w3c-csp", condition: .when(traits: ["Site"])),
             ]
         ),
         .target(
@@ -326,10 +326,10 @@ let package = Package(
             name: "HTML Page",
             dependencies: [
                 .target(name: "HTML"),
-                .product(name: "WHATWG HTML", package: "whatwg-html", condition: .when(traits: ["WhatwgUrl"])),
-                .product(name: "WHATWG HTML Tokenizer", package: "whatwg-html", condition: .when(traits: ["WhatwgUrl"])),
-                .product(name: "WHATWG URL", package: "whatwg-url", condition: .when(traits: ["WhatwgUrl"])),
-                .product(name: "Ordinal", package: "ordinal", condition: .when(traits: ["WhatwgUrl"])),
+                .product(name: "WHATWG HTML", package: "whatwg-html", condition: .when(traits: ["WhatwgUrl", "Fetch"])),
+                .product(name: "WHATWG HTML Tokenizer", package: "whatwg-html", condition: .when(traits: ["WhatwgUrl", "Fetch"])),
+                .product(name: "WHATWG URL", package: "whatwg-url", condition: .when(traits: ["WhatwgUrl", "Fetch"])),
+                .product(name: "Ordinal", package: "ordinal", condition: .when(traits: ["WhatwgUrl", "Fetch"])),
             ]
         ),
         .target(
@@ -442,7 +442,7 @@ let package = Package(
                 .product(name: "WHATWG HTML Tokenizer", package: "whatwg-html", condition: .when(traits: ["OpenGraph"])),
                 .product(name: "IETF BCP 47", package: "ietf-bcp-47", condition: .when(traits: ["Site"])),
                 .product(name: "IETF RFC 4648", package: "ietf-rfc-4648", condition: .when(traits: ["SVG", "Site"])),
-                .product(name: "W3C CSP3", package: "w3c-csp3", condition: .when(traits: ["Site"])),
+                .product(name: "W3C CSP", package: "w3c-csp", condition: .when(traits: ["Site"])),
             ],
             path: "Tests/HTML Tests"
         ),

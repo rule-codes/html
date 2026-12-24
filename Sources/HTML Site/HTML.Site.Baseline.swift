@@ -1,7 +1,7 @@
 #if Site
     import HTML
     public import HTML_CSS
-    public import W3C_CSP3
+    public import W3C_CSP
     public import WHATWG_HTML
 
     extension HTML.Site {
@@ -29,15 +29,15 @@
     }
 
     extension HTML.Site.Baseline {
-        public var sources: [W3C.CSP3.Source] {
+        public var sources: [W3C.CSP.Source] {
             scripts.map(Self.source)
         }
 
-        public func script(appending own: [W3C.CSP3.Source] = []) -> W3C.CSP3.Directive {
+        public func script(appending own: [W3C.CSP.Source] = []) -> W3C.CSP.Directive {
             .init(.scriptSrc, sources: sources + own)
         }
 
-        public static func source(_ script: WHATWG.HTML.Script.Text) -> W3C.CSP3.Source {
+        public static func source(_ script: WHATWG.HTML.Script.Text) -> W3C.CSP.Source {
             .hash(.sha256, of: script.description)
         }
     }

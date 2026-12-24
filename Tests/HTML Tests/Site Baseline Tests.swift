@@ -5,7 +5,7 @@
     import HTML_Site
     import IETF_BCP_47
     import Testing
-    import W3C_CSP3
+    import W3C_CSP
     import WHATWG_HTML
 
     enum `Site Baseline Tests` {}
