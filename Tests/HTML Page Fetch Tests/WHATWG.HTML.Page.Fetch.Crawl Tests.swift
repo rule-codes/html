@@ -1,4 +1,4 @@
-#if Fetch && WhatwgUrl
+#if Fetch
     import Byte
     import HTML_Page
     import HTML_Page_Fetch

@@ -53,7 +53,7 @@ let package = Package(
         ),
         .trait(
             name: "Fetch",
-            description: "HTML Page Fetch: a page read from its address over an HTTP client, with WhatwgUrl"
+            description: "HTML Page Fetch: a page read from its address over an HTTP client, with HTML Page and its WHATWG URL parser"
         ),
         .trait(
             name: "Markdown",
@@ -226,10 +226,10 @@ let package = Package(
         .target(
             name: "HTML Page",
             dependencies: [
-                .product(name: "WHATWG HTML", package: "whatwg-html", condition: .when(traits: ["WhatwgUrl"])),
-                .product(name: "WHATWG HTML Tokenizer", package: "whatwg-html", condition: .when(traits: ["WhatwgUrl"])),
-                .product(name: "WHATWG URL", package: "whatwg-url", condition: .when(traits: ["WhatwgUrl"])),
-                .product(name: "Ordinal", package: "ordinal", condition: .when(traits: ["WhatwgUrl"])),
+                .product(name: "WHATWG HTML", package: "whatwg-html", condition: .when(traits: ["WhatwgUrl", "Fetch"])),
+                .product(name: "WHATWG HTML Tokenizer", package: "whatwg-html", condition: .when(traits: ["WhatwgUrl", "Fetch"])),
+                .product(name: "WHATWG URL", package: "whatwg-url", condition: .when(traits: ["WhatwgUrl", "Fetch"])),
+                .product(name: "Ordinal", package: "ordinal", condition: .when(traits: ["WhatwgUrl", "Fetch"])),
             ]
         ),
         .target(

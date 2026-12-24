@@ -1,4 +1,4 @@
-#if WhatwgUrl
+#if WhatwgUrl || Fetch
     public import WHATWG_HTML
     extension WHATWG.HTML.Page {
         public struct Script: Sendable, Hashable {

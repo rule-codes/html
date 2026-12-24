@@ -1,4 +1,4 @@
-#if WhatwgUrl
+#if WhatwgUrl || Fetch
     import Ordinal
     public import WHATWG_HTML
     public import WHATWG_URL

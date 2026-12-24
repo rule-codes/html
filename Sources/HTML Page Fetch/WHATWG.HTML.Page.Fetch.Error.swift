@@ -1,4 +1,4 @@
-#if Fetch && WhatwgUrl
+#if Fetch
     public import HTML_Page
     public import HTTP
     public import HTTP_Client
