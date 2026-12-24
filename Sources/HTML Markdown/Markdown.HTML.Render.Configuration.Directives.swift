@@ -1,4 +1,5 @@
 #if Markdown
+    import Apple_DocC
     import CSS
     import CSS_Theming
     import HTML
@@ -29,7 +30,7 @@
                     .rendered(
                         HTML.Erased {
                             HTML.Layout.vertical(alignment: .center) {
-                                WHATWG.HTML.Anchor.Element(href: .init(directive.rawArguments)) {
+                                WHATWG.HTML.Anchor.Element(href: .init(directive.arguments.first?.value ?? "")) {
                                     directive.children
                                 }
                                 .css
@@ -46,10 +47,10 @@
                         HTML.Erased {
                             WHATWG.HTML.Video.Element {
                                 WHATWG.HTML.Source.Element(
-                                    src: directive.arguments["source"].map(WHATWG.HTML.Src.Attribute.init)
+                                    src: directive["source"].map(WHATWG.HTML.Src.Attribute.init)
                                 )
                             }
-                            .attribute("poster", directive.arguments["poster"])
+                            .attribute("poster", directive["poster"])
                             .attribute("controls")
                             .attribute("playsinline")
                             .css

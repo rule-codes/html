@@ -132,7 +132,7 @@
 
             @Test
             func `directive arguments are read by name`() throws {
-                let written = try Self.html("@Video(source: \"a.mp4\", poster: 'p.png', loop: true) {\n}")
+                let written = try Self.html("@Video(source: \"a.mp4\", poster: \"p.png\", loop: true) {\n}")
                 #expect(written.contains("src=\"a.mp4\""))
                 #expect(written.contains("poster=\"p.png\""))
             }

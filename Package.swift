@@ -510,6 +510,7 @@ let package = Package(
             name: "HTML Markdown Tests",
             dependencies: [
                 .target(name: "HTML Markdown"),
+                .product(name: "Apple DocC", package: "apple-docc", condition: .when(traits: ["Markdown"])),
                 .product(name: "CommonMark", package: "commonmark", condition: .when(traits: ["Markdown"])),
                 .product(name: "GitHub GFM", package: "github-gfm", condition: .when(traits: ["Markdown"])),
                 .target(name: "HTML Test Support"),

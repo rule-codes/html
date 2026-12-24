@@ -216,11 +216,10 @@
     extension Markdown.HTML.Render.Rendering.Converter {
         mutating func render(_ directive: Apple.DocC.Directive) -> Actions {
             if directive.name == "T" {
-                let segments = directive.arguments.joined().split(separator: ", ")
-                guard let segment = segments.first else { return [] }
+                guard let time = directive.arguments.first else { return [] }
                 let timestamp = Markdown.HTML.Render.Timestamp(
-                    format: String(segment),
-                    speaker: segments.dropFirst().first.map { String($0) },
+                    format: time.value,
+                    speaker: directive.arguments.dropFirst().first?.value,
                     hook: configuration.timestamp
                 )
                 currentTimestamp = timestamp
@@ -245,8 +244,7 @@
             let childrenView = HTML.Erased { Markdown.HTML.Render.Rendering.Replay(actions: childActions) }
             let handled = Markdown.HTML.Render.Configuration.Directives.Directive(
                 name: directive.name,
-                rawArguments: directive.arguments.joined(separator: " "),
-                arguments: Self.arguments(directive.arguments.joined()),
+                arguments: directive.arguments,
                 children: childrenView
             )
 
@@ -268,47 +266,6 @@
             )
             existingSlugs.insert(slug)
             return slug
-        }
-
-        static func arguments(_ text: String) -> [String: String] {
-            var result: [String: String] = [:]
-            var remaining = Substring(text)
-            while !remaining.isEmpty {
-                remaining = remaining.drop { $0.isWhitespace || $0 == "," }
-                guard !remaining.isEmpty else { break }
-
-                guard let colonIndex = remaining.firstIndex(of: ":") else { break }
-                let key = String(
-                    remaining[..<colonIndex].trimming(where: { $0.isWhitespace && !$0.isNewline })
-                )
-                remaining = remaining[remaining.index(after: colonIndex)...]
-
-                remaining = remaining.drop { $0.isWhitespace }
-                guard let firstChar = remaining.first else { break }
-
-                if firstChar == "\"" || firstChar == "'" {
-                    let quote = firstChar
-                    remaining = remaining.dropFirst()
-                    var endQuote = remaining.startIndex
-                    while endQuote < remaining.endIndex, remaining[endQuote] != quote {
-                        endQuote = remaining.index(after: endQuote)
-                    }
-                    if endQuote < remaining.endIndex {
-                        result[key] = String(remaining[..<endQuote])
-                        remaining = remaining[remaining.index(after: endQuote)...]
-                    }
-                } else {
-                    var endIndex = remaining.startIndex
-                    while endIndex < remaining.endIndex,
-                        remaining[endIndex] != ",", !remaining[endIndex].isWhitespace
-                    {
-                        endIndex = remaining.index(after: endIndex)
-                    }
-                    result[key] = String(remaining[..<endIndex])
-                    remaining = remaining[endIndex...]
-                }
-            }
-            return result
         }
     }
 

@@ -1,4 +1,5 @@
 #if Markdown
+    import Apple_DocC
     import HTML
     import HTML_Markdown
     import Testing
@@ -12,8 +13,7 @@
                 let result = directives.handler(
                     .init(
                         name: "Comment",
-                        rawArguments: "",
-                        arguments: [:],
+                        arguments: [],
                         children: HTML.Erased { HTML.Empty() }
                     )
                 )
@@ -29,8 +29,7 @@
                 let result = directives.handler(
                     .init(
                         name: "UnknownDirective",
-                        rawArguments: "",
-                        arguments: [:],
+                        arguments: [],
                         children: HTML.Erased { HTML.Empty() }
                     )
                 )
@@ -46,8 +45,7 @@
                 let result = directives.handler(
                     .init(
                         name: "Button",
-                        rawArguments: "https://example.com",
-                        arguments: [:],
+                        arguments: [.init(value: "https://example.com")],
                         children: HTML.Erased { HTML.Text("Click me") }
                     )
                 )
@@ -63,8 +61,7 @@
                 let result = directives.handler(
                     .init(
                         name: "Video",
-                        rawArguments: "",
-                        arguments: ["source": "video.mp4"],
+                        arguments: [.init(name: "source", value: "video.mp4")],
                         children: HTML.Erased { HTML.Empty() }
                     )
                 )
@@ -87,8 +84,7 @@
                 let commentResult = combined.handler(
                     .init(
                         name: "Comment",
-                        rawArguments: "",
-                        arguments: [:],
+                        arguments: [],
                         children: HTML.Erased { HTML.Empty() }
                     )
                 )
@@ -100,8 +96,7 @@
                 let customResult = combined.handler(
                     .init(
                         name: "Custom",
-                        rawArguments: "",
-                        arguments: [:],
+                        arguments: [],
                         children: HTML.Erased { HTML.Empty() }
                     )
                 )

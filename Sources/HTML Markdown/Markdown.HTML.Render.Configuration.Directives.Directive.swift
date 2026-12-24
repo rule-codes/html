@@ -1,4 +1,6 @@
 #if Markdown
+    public import Apple
+    public import Apple_DocC
     import CSS
     import CSS_Theming
     import HTML
@@ -10,21 +12,24 @@
 
         public struct Directive: Sendable {
             public let name: String
-            public let rawArguments: String
-            public let arguments: [String: String]
+            public let arguments: [Apple.DocC.Directive.Argument]
             public let children: HTML.Erased
 
             public init(
                 name: String,
-                rawArguments: String,
-                arguments: [String: String],
+                arguments: [Apple.DocC.Directive.Argument],
                 children: HTML.Erased
             ) {
                 self.name = name
-                self.rawArguments = rawArguments
                 self.arguments = arguments
                 self.children = children
             }
+        }
+    }
+
+    extension Markdown.HTML.Render.Configuration.Directives.Directive {
+        public subscript(name: String) -> String? {
+            arguments.first(where: { $0.name == name })?.value
         }
     }
 #endif
