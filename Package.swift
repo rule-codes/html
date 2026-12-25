@@ -188,6 +188,15 @@ let package = Package(
             path: "Tests/HTML Test Support"
         ),
         .target(
+            name: "HTML Chunks Comparison",
+            dependencies: [
+                .target(name: "HTML"),
+                .product(name: "Byte", package: "byte"),
+                .product(name: "Renderer Document", package: "renderer"),
+            ],
+            path: "Tests/HTML Chunks Comparison"
+        ),
+        .target(
             name: "HTML Markdown",
             dependencies: [
                 .target(name: "HTML"),
@@ -411,6 +420,7 @@ let package = Package(
         .testTarget(
             name: "HTML Tests",
             dependencies: [
+                .target(name: "HTML Chunks Comparison"),
                 .product(name: "Byte", package: "byte"),
                 .product(name: "IETF RFC 2045", package: "ietf-rfc-2045"),
                 .product(name: "IETF RFC 6531", package: "ietf-rfc-6531"),
@@ -452,6 +462,7 @@ let package = Package(
         .testTarget(
             name: "HTML CSS Tests",
             dependencies: [
+                .target(name: "HTML Chunks Comparison"),
                 .target(name: "HTML"),
                 .target(name: "HTML CSS"),
                 .target(name: "HTML Test Support"),
@@ -497,6 +508,7 @@ let package = Package(
         .testTarget(
             name: "HTML Layout Tests",
             dependencies: [
+                .target(name: "HTML Chunks Comparison"),
                 .target(name: "HTML"),
                 .target(name: "HTML CSS"),
                 .target(name: "HTML Layout"),
@@ -509,6 +521,7 @@ let package = Package(
         .testTarget(
             name: "HTML Markdown Tests",
             dependencies: [
+                .target(name: "HTML Chunks Comparison"),
                 .target(name: "HTML Markdown"),
                 .product(name: "Apple DocC", package: "apple-docc", condition: .when(traits: ["Markdown"])),
                 .product(name: "CommonMark", package: "commonmark", condition: .when(traits: ["Markdown"])),

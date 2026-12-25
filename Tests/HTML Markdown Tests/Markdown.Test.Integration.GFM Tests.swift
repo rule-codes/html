@@ -6,13 +6,13 @@
     extension `Markdown Tests`.Test.Integration {
         @Suite
         struct GFM {
-            static func html(_ markdown: String) -> String {
-                String(decoding: [Byte](Markdown.HTML.Render { markdown }), as: UTF8.self)
+            static func html(_ markdown: String) throws(HTML.Render.Configuration.Error) -> String {
+                try String(Markdown.HTML.Render { markdown })
             }
 
             @Test
-            func `a table renders its head and body`() {
-                let html = Self.html("| a | b |\n| :- | -: |\n| 1 | 2 |")
+            func `a table renders its head and body`() throws {
+                let html = try Self.html("| a | b |\n| :- | -: |\n| 1 | 2 |")
                 #expect(html.contains("<table>"))
                 #expect(html.contains("<th align=\"left\">a</th>"))
                 #expect(html.contains("<th align=\"right\">b</th>"))
@@ -22,15 +22,15 @@
             }
 
             @Test
-            func `strikethrough renders as s`() {
-                let html = Self.html("~~gone~~ here")
+            func `strikethrough renders as s`() throws {
+                let html = try Self.html("~~gone~~ here")
                 #expect(html.contains("<s>gone</s>"))
                 #expect(!html.contains("~~"))
             }
 
             @Test
-            func `a task list item renders a disabled checkbox`() {
-                let html = Self.html("- [ ] open\n- [x] done")
+            func `a task list item renders a disabled checkbox`() throws {
+                let html = try Self.html("- [ ] open\n- [x] done")
                 #expect(html.contains("<input disabled type=\"checkbox\">"))
                 #expect(html.contains("<input checked disabled type=\"checkbox\">"))
                 #expect(!html.contains("[ ]"))
@@ -38,8 +38,8 @@
             }
 
             @Test
-            func `an extended autolink renders as a link`() {
-                let html = Self.html("Visit www.example.com or mail me@example.com.")
+            func `an extended autolink renders as a link`() throws {
+                let html = try Self.html("Visit www.example.com or mail me@example.com.")
                 #expect(html.contains("href=\"http://www.example.com\""))
                 #expect(html.contains("href=\"mailto:me@example.com\""))
             }

@@ -120,9 +120,10 @@ extension `HTML.Chunks Tests` {
         #expect(try await chunks.next() == nil)
     }
 
-    @Test func `a rendering at once writes the placeholder`() {
+    @Test func `the one intended difference is that a rendering at once writes the placeholder of awaited content and chunks write the content`() async throws {
         let view = tag("p") { HTML.Awaited(content: { "content" }, placeholder: { "soon" }) }
         #expect(atOnce(view) == "<p>soon</p>")
+        #expect(try await text(HTML.Chunks(view, of: 7)) == "<p>content</p>")
     }
 
     @Test func `chunks can be read twice`() async throws {
