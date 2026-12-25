@@ -3,7 +3,6 @@
     public import HTML
 
     extension HTML.Site {
-        /// Cards side by side, each with a piece of code where a video site shows a still.
         public struct Gallery: Sendable, Hashable {
             public let cards: [Card]
 

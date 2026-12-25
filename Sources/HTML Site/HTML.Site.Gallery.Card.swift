@@ -6,10 +6,8 @@
         public struct Card: Sendable, Hashable {
             public let title: String
             public let address: String
-            /// Short facts under the title, such as the owner and the number of users.
             public let facts: [String]
             public let text: String?
-            /// What the card shows where a video site shows a still.
             public let code: HTML.Site.Code?
 
             public init(_ title: String, to address: String, facts: [String] = [], text: String? = nil, code: HTML.Site.Code? = nil) {
