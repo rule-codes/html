@@ -73,7 +73,7 @@
         @Test
         func `a policy's note, a third level entry and an empty notice are drawn`() throws {
             let policy = try String(
-                HTML.Site.Legal("T", note: "Draft", version: "1", entries: [.init("Sub", text: "x", level: .third)])
+                HTML.Site.Legal("T", note: "Draft", versionLine: "1", entries: [.init("Sub", text: "x", level: .third)])
             )
             #expect(policy.contains("<p>Draft</p>"))
             #expect(policy.contains("<h3>Sub</h3>"))

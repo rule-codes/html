@@ -28,7 +28,7 @@
                 HTML.Site.Legal(
                     "Terms",
                     kicker: "Legal",
-                    version: "1 December 2026",
+                    versionLine: "1 December 2026",
                     other: .init("Nederlands", to: "/nl/terms"),
                     entries: [.init("Use", text: "Use it well.")]
                 )

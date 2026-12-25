@@ -445,7 +445,7 @@
 
         @Test
         func `A policy`() {
-            let legal = HTML.Site.Legal("Terms", version: "1 December 2026", entries: [.init("Use", text: "Use it well.")])
+            let legal = HTML.Site.Legal("Terms", versionLine: "1 December 2026", entries: [.init("Use", text: "Use it well.")])
             // CEILING: the elements, attributes and text html-render builds for this view.
             Self.record("HTML.Site.Legal.body", expected: 9) { Benchmark.consume(legal.body) }
         }

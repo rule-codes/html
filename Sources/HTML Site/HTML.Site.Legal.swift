@@ -7,9 +7,7 @@
             public var kicker: String?
             public var title: String
             public var note: String?
-            // swift-linter:disable:next raw concept
-            // REASON: the version line as the reader sees it, words and a date in the page's language; no version number is parsed or compared.
-            public var version: String
+            public var versionLine: String
             public var other: HTML.Site.Link?
             public var entries: [HTML.Site.Entry]
 
@@ -17,16 +15,14 @@
                 _ title: String,
                 kicker: String? = nil,
                 note: String? = nil,
-                // swift-linter:disable:next raw concept
-                // REASON: the version line as the reader sees it, words and a date in the page's language; no version number is parsed or compared.
-                version: String,
+                versionLine: String,
                 other: HTML.Site.Link? = nil,
                 entries: [HTML.Site.Entry]
             ) {
                 self.kicker = kicker
                 self.title = title
                 self.note = note
-                self.version = version
+                self.versionLine = versionLine
                 self.other = other
                 self.entries = entries
             }
@@ -44,7 +40,7 @@
                     HTML.div { HTML.p { note } }.class(HTML.Site.Class.note)
                 }
                 HTML.p {
-                    HTML.span { version }
+                    HTML.span { versionLine }
                     if let other {
                         HTML.a(href: .init(value: other.address)) { other.label }
                     }
