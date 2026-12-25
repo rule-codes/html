@@ -10,4 +10,6 @@
             }
         }
     }
+
+    extension Markdown.HTML.Render.Rendering.Strong.Input: Hashable {}
 #endif

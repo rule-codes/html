@@ -62,7 +62,7 @@
             self.init(
                 folder: folder,
                 pages: Swift.Dictionary(
-                    (written.page ?? [:]).map { (HTML.Page.Ledger.Path($0.key), $0.value.entry) },
+                    (written.page ?? [:]).sorted { $0.key < $1.key }.map { (HTML.Page.Ledger.Path($0.key), $0.value.entry) },
                     uniquingKeysWith: { first, _ in first }
                 ),
                 duties: (written.duty ?? []).map(\.duty),

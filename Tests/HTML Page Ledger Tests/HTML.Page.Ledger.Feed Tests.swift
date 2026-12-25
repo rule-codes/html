@@ -41,6 +41,23 @@
             )
         }
 
+        @Test func `each fault of a feed says what is wrong with which file`() {
+            let faults: [HTML.Page.Ledger.Feed.Fault] = [
+                .unreadable("/appcast.xml", "no root"),
+                .unbuilt("/appcast.xml", newest: "/A-2.zip"),
+                .missing("/A-latest.zip"),
+                .stale("/A-latest.zip", newest: "/A-2.zip"),
+            ]
+            #expect(
+                faults.map(\.description) == [
+                    "/appcast.xml: not well-formed XML: no root",
+                    "/appcast.xml: its newest item names /A-2.zip, which is not built",
+                    "/A-latest.zip: missing, though the feed beside it offers a release",
+                    "/A-latest.zip: differs from /A-2.zip, the feed's newest",
+                ]
+            )
+        }
+
         @Test func `a feed that is not XML fails`() {
             let problems = problems(current: "new", latest: "new", feed: "<rss>")
             #expect(problems.count == 1)

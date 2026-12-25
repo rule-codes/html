@@ -14,4 +14,6 @@
             }
         }
     }
+
+    extension Markdown.HTML.Render.Rendering.List.Input: Hashable {}
 #endif

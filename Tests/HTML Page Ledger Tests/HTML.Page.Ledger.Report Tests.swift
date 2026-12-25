@@ -29,6 +29,35 @@
             #expect(Fixture.problems(Fixture.site(pages), [ledger]).isEmpty)
         }
 
+        @Test func `the printed report lists the measures and then each problem`() {
+            let ledger = HTML.Page.Ledger(pages: ["/": HTML.Page.Ledger.Entry(words: 14, ease: 0)])
+            let report = HTML.Page.Ledger.Report(Fixture.site(), against: [ledger], at: Fixture.now)
+            #expect(
+                report.description
+                    == "/: 15 words (budget 14), reading ease 106 (floor 0)\nFAIL /: 15 words, over its budget of 14"
+            )
+        }
+
+        @Test func `the pages of a ledger are measured in the order of their paths`() {
+            let entry = HTML.Page.Ledger.Entry(words: 40, ease: 0)
+            let ledger = HTML.Page.Ledger(pages: ["/b/": entry, "/a/": entry])
+            let site = Fixture.site(["/a/": Fixture.page, "/b/": Fixture.page])
+            let report = HTML.Page.Ledger.Report(site, against: [ledger], at: Fixture.now)
+            #expect(report.measures.map(\.path) == ["/a/", "/b/"])
+        }
+
+        @Test func `markup inside a preformatted block fails`() {
+            let html = Fixture.body("<pre><b>bold</b></pre>")
+            let problems = Fixture.problems(Fixture.site(["/": html])).map(\.description)
+            #expect(problems.count == 1)
+            #expect(problems.first?.hasPrefix("/: markup inside <pre>, write it escaped: ") == true)
+        }
+
+        @Test func `a style whose comment never ends is read up to the comment`() {
+            let style = Fixture.style + " /* :root { --ink: #ffffff }"
+            #expect(Fixture.problems(Fixture.site(files: ["/style.css": style])).isEmpty)
+        }
+
         @Test func `a page over its budget and under its floor`() {
             let ledger = HTML.Page.Ledger(pages: ["/": HTML.Page.Ledger.Entry(words: 14, ease: 120)])
             let problems = Fixture.problems(Fixture.site(), [ledger]).map(\.description)

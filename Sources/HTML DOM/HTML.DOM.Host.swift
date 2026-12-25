@@ -1,11 +1,8 @@
 #if DOM
     public import Byte
     public import HTML
-    import Product_Macro
-
     extension HTML.DOM {
 
-        @Memberwise
         public struct Host {
 
             public var flush: ([Byte]) -> Void
@@ -14,9 +11,23 @@
 
             public var target: () -> HTML.DOM.Target
 
-            public var elapsed: () -> Duration = { .zero }
+            public var elapsed: () -> Duration
 
-            public var timer: (Duration, Int32) -> Void = { _, _ in }
+            public var timer: (Duration, Int32) -> Void
+
+            public init(
+                flush: @escaping ([Byte]) -> Void,
+                schedule: @escaping () -> Void,
+                target: @escaping () -> HTML.DOM.Target,
+                elapsed: @escaping () -> Duration = { .zero },
+                timer: @escaping (Duration, Int32) -> Void = { _, _ in }
+            ) {
+                self.flush = flush
+                self.schedule = schedule
+                self.target = target
+                self.elapsed = elapsed
+                self.timer = timer
+            }
         }
     }
 

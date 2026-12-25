@@ -10,4 +10,6 @@
             }
         }
     }
+
+    extension Markdown.HTML.Render.Rendering.Strikethrough.Input: Hashable {}
 #endif

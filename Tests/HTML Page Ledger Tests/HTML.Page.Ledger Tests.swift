@@ -65,6 +65,28 @@
             )
         }
 
+        @Test func `of two names for one page the first in order counts, and of two claims with one id the last`() throws {
+            let ledger = try HTML.Page.Ledger(
+                toml: """
+                    [page."/lantern/index.html"]
+                    words = 2
+                    ease = 60
+
+                    [page."/lantern/"]
+                    words = 1
+                    ease = 60
+                    """,
+                claims: "[[claim]]\nid = \"night\"\nsays = \"A lamp\"\n[[claim]]\nid = \"night\"\nsays = \"A light\"\n"
+            )
+            #expect(ledger.pages == ["/lantern/": HTML.Page.Ledger.Entry(words: 1, ease: 60)])
+            #expect(ledger.claims == ["night": "A light"])
+        }
+
+        @Test func `a wording is written as a ledger writes it`() {
+            let wordings: [HTML.Page.Ledger.Wording] = ["Terms", "{claim:night}", "{requirements}"]
+            #expect(wordings.map(\.description) == ["Terms", "{claim:night}", "{requirements}"])
+        }
+
         @Test func `a ledger without an entry's budget is refused`() {
             #expect(throws: DecodingError.self) { try HTML.Page.Ledger(toml: "[page.\"/\"]\nease = 60\n") }
         }

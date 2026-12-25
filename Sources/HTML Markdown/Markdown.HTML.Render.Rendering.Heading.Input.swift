@@ -23,4 +23,6 @@
             }
         }
     }
+
+    extension Markdown.HTML.Render.Rendering.Heading.Input: Hashable {}
 #endif

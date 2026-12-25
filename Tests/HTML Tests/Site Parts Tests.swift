@@ -1,4 +1,5 @@
 #if Site
+    import Highlighting
     import HTML
     import HTML_CSS
     import HTML_Site
@@ -47,6 +48,13 @@
             #expect(gallery.contains("select 1"))
             #expect(gallery.contains("a &amp; b"))
             #expect(gallery.contains("Typed."))
+        }
+
+        @Test
+        func `A card with highlighted code draws each token`() throws {
+            let code = HTML.Site.Code("a\nb", lines: [[.init(text: "a", role: .plain)], [.init(text: "b", role: .plain)]])
+            let card = try String(HTML.Site.Gallery.Card("sql", to: "/sql", code: code))
+            #expect(card.contains("<code>a\nb</code>"))
         }
 
         @Test

@@ -68,4 +68,6 @@
             return result
         }
     }
+
+    extension Markdown.HTML.Render.Rendering.Frame: Hashable {}
 #endif

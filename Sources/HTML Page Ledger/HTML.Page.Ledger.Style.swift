@@ -38,7 +38,7 @@
 
     extension HTML.Page.Ledger.Style {
         private static func uncommented(_ css: String) -> String {
-            var rest = css[...]
+            var rest = Substring(css)
             var text = ""
             while let start = rest.firstRange(of: "/*") {
                 text += rest[..<start.lowerBound]
@@ -71,4 +71,6 @@
             .map { .motion($0) }
         }
     }
+
+    extension HTML.Page.Ledger.Style: Sendable {}
 #endif

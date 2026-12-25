@@ -60,6 +60,18 @@ import WHATWG_HTML
         #expect(html.isEmpty)
     }
 
+    @Test func `a view and a document render into any string type`() throws {
+        #expect(try Substring(tag("p") { "Text" }) == "<p>Text</p>")
+        #expect(try Substring(HTML.Document { "Text" }) == "<!doctype html><html><head></head><body>Text</body></html>")
+    }
+
+    @Test func `the asynchronous forms render into any string type`() async {
+        let view = await Substring(tag("p") { "Text" })
+        let document = await Substring(HTML.Document { "Text" })
+        #expect(view == "<p>Text</p>")
+        #expect(document == "<!doctype html><html><head></head><body>Text</body></html>")
+    }
+
     @Test func `renders that run together stay apart`() async throws {
         let results = try await withThrowingTaskGroup(of: (Int, String).self) { group in
             for i in 0..<4 {

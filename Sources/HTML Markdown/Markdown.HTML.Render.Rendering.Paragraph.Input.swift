@@ -12,4 +12,6 @@
             }
         }
     }
+
+    extension Markdown.HTML.Render.Rendering.Paragraph.Input: Hashable {}
 #endif

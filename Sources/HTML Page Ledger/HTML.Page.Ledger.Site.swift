@@ -35,4 +35,6 @@
             files[path].map { String(decoding: $0, as: UTF8.self) }
         }
     }
+
+    extension HTML.Page.Ledger.Site: Hashable {}
 #endif
