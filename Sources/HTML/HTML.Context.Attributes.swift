@@ -1,3 +1,4 @@
+public import Buffer
 import WHATWG_HTML
 
 extension HTML.Context {
@@ -64,9 +65,9 @@ extension HTML.Context.Attributes {
         }
     }
 
-    public mutating func removeAll(keepingCapacity: Bool = false) {
+    public mutating func removeAll(capacity: Buffer.Retention = .released) {
         first = nil
-        rest.removeAll(keepingCapacity: keepingCapacity)
+        rest.removeAll(keepingCapacity: capacity == .kept)
     }
 
     public func forEach<Failure: Swift.Error>(

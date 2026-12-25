@@ -105,7 +105,7 @@ extension HTML.Context {
     ) {
         if display == .block { startLine() } else { leaveBlock() }
         writeOpeningTag(tagName)
-        attributes.removeAll(keepingCapacity: true)
+        attributes.removeAll(capacity: .kept)
         enter(
             tag: tagName,
             isBlock: display == .block,
@@ -118,7 +118,7 @@ extension HTML.Context {
     public mutating func close() {
         guard let state = stateStack.popLast() else { return }
         leave(state)
-        attributes.removeAll(keepingCapacity: true)
+        attributes.removeAll(capacity: .kept)
     }
 
     public static func _pushBlock(
