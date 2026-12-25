@@ -85,7 +85,7 @@ let package = Package(
     ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/css", branch: "main"),
-        .package(url: "https://github.com/rule-codes/apple", branch: "main"),
+        .package(url: "https://github.com/rule-codes/apple-publications", branch: "main"),
         .package(url: "https://github.com/rule-codes/apple-docc", branch: "main"),
         .package(url: "https://github.com/rule-codes/commonmark", branch: "main"),
         .package(url: "https://github.com/rule-codes/github-gfm", branch: "main"),
@@ -220,7 +220,7 @@ let package = Package(
                 .product(name: "CSS", package: "css", condition: .when(traits: ["Markdown"])),
                 .target(name: "HTML Layout"),
                 .product(name: "Layout", package: "layout", condition: .when(traits: ["Markdown"])),
-                .product(name: "Apple", package: "apple", condition: .when(traits: ["Markdown"])),
+                .product(name: "Apple", package: "apple-publications", condition: .when(traits: ["Markdown"])),
                 .product(name: "Apple DocC", package: "apple-docc", condition: .when(traits: ["Markdown"])),
                 .product(name: "Cardinal", package: "cardinal", condition: .when(traits: ["Markdown"])),
                 .product(name: "CommonMark", package: "commonmark", condition: .when(traits: ["Markdown"])),
