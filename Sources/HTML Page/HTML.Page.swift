@@ -1,5 +1,6 @@
-#if WhatwgUrl || Fetch
+#if WhatwgUrl || Fetch || Ledger
     public import HTML
+    public import IETF_RFC_5646
     import Ordinal
     import Product_Macro
     import WHATWG_HTML
@@ -17,6 +18,11 @@
             public var data: [String] = []
             public var scripts: [Script] = []
             public var text: String = ""
+            public var language: IETF.RFC.`5646`.Tag? = nil
+            public var headings: [Int] = []
+            public var loaded: [WHATWG.URL.Reference] = []
+            public var blocks: [String] = []
+            public var markup: [String] = []
         }
     }
 
@@ -26,7 +32,10 @@
             var plain: [UInt8] = []
             var open: (href: String, start: Int)?
             var inside: (tag: WHATWG.HTML.Token.Tag, depth: Int, body: String)?
-            for token in WHATWG.HTML.Tokenizer(html) {
+            var main = Main()
+            var preformatted = Preformatted()
+            var tokens = WHATWG.HTML.Tokenizer(html)
+            while let token = tokens.next() {
                 if let element = inside {
                     switch token {
                     case .text(let body):
@@ -48,12 +57,15 @@
                     }
                     continue
                 }
+                main.read(token)
+                preformatted.read(token, at: tokens.range, of: html)
                 switch token {
                 case .text(let words):
                     plain.append(contentsOf: words.utf8)
 
                 case .start(let tag):
                     sources.append(contentsOf: Self.sources(of: tag))
+                    describe(tag)
                     switch tag.name {
                     case "script", "style", "title", "noscript", "template":
                         inside = (tag, 0, "")
@@ -71,6 +83,7 @@
                         }
 
                     case "a":
+                        close(open, over: plain)
                         open = tag[attribute: "href"].map { ($0, plain.count) }
 
                     default:
@@ -79,10 +92,7 @@
 
                 case .end(let tag):
                     if tag.name == "a" {
-                        if let anchor = open {
-                            let words = Self.collapsed(String(decoding: plain[anchor.start...], as: UTF8.self))
-                            anchors.append(Anchor(href: .init(anchor.href), text: words))
-                        }
+                        close(open, over: plain)
                         open = nil
                     } else if Self.separates(tag) {
                         plain.append(UInt8(ascii: " "))
@@ -93,14 +103,47 @@
                 }
             }
             if let element = inside { Self.take(element.tag, body: element.body, into: &self) }
+            close(open, over: plain)
+            main.close()
+            blocks = main.blocks
+            preformatted.close(at: html.utf8.count, of: html)
+            markup = preformatted.markup
             text = Self.collapsed(String(decoding: plain, as: UTF8.self))
+        }
+
+        private mutating func close(_ anchor: (href: String, start: Int)?, over plain: [UInt8]) {
+            guard let anchor else { return }
+            let words = Self.collapsed(String(decoding: plain[anchor.start...], as: UTF8.self))
+            anchors.append(Anchor(href: .init(anchor.href), text: words))
+        }
+
+        private mutating func describe(_ tag: WHATWG.HTML.Token.Tag) {
+            switch tag.name {
+            case "html":
+                guard language == nil, let written = tag[attribute: "lang"] else { return }
+                do throws(IETF.RFC.`5646`.Error) {
+                    language = try IETF.RFC.`5646`.Tag(written)
+                } catch {
+                    language = nil
+                }
+
+            case "h1", "h2", "h3", "h4", "h5", "h6":
+                headings += tag.name.dropFirst().compactMap(\.wholeNumberValue)
+
+            default:
+                break
+            }
         }
 
         private static func take(_ tag: WHATWG.HTML.Token.Tag, body: String, into page: inout Self) {
             if tag.name == "script" {
                 let type = tag[attribute: "type"]?.lowercased() ?? ""
                 if type.contains("ld+json") { page.data.append(body) }
-                if tag[attribute: "src"] == nil { page.scripts.append(Script(type: type, body: body)) }
+                if let source = tag[attribute: "src"] {
+                    page.loaded.append(WHATWG.URL.Reference(source))
+                } else {
+                    page.scripts.append(Script(type: type, body: body))
+                }
             } else if tag.name == "title", page.title == nil {
                 let value = collapsed(body)
                 page.title = value.isEmpty ? nil : value

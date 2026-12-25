@@ -1,6 +1,7 @@
 #if WhatwgUrl
     import HTML
     import HTML_Page
+    import IETF_RFC_5646
     import Ordinal
     import Testing
     import WHATWG_HTML
@@ -128,6 +129,67 @@
                     let page = HTML.Page(html)
                     #expect(page.title == nil && page.meta.isEmpty && page.links.isEmpty && page.anchors.isEmpty && page.data.isEmpty, "\(html)")
                 }
+            }
+
+            static func body(_ main: String, language: String = "en") -> String {
+                "<!doctype html><html lang=\"\(language)\"><body><main><h1>Lantern</h1>\(main)</main>"
+                    + "<footer>1 Example Street</footer></body></html>"
+            }
+
+            @Test
+            func `inline tags neither split a word nor add a space, and blocks are those of main`() {
+                let page = HTML.Page(Self.body("<p>It’s <b>so</b>, “<i>here</i>”.</p>"))
+                #expect(page.text == "Lantern It’s so, “here”. 1 Example Street")
+                #expect(page.blocks == ["Lantern", "It’s so, “here”."])
+            }
+
+            @Test
+            func `the head and what a script or a style holds are not read`() {
+                let page = HTML.Page("<title>a</title><main><p>b</p><style>c</style><script>d</script></main>")
+                #expect(page.text == "b")
+                #expect(page.blocks == ["b"])
+            }
+
+            @Test
+            func `escaped text in pre passes`() {
+                #expect(HTML.Page("<pre class=x>Peters &lt;o@p.com&gt; &amp; co</pre>").markup.isEmpty)
+            }
+
+            @Test
+            func `a tag in pre is markup, to the end of its line`() {
+                #expect(HTML.Page("<pre>MIT\n<a href=\"https://x\">here</a></pre>").markup == ["<a href=\"https://x\">here</a>"])
+                #expect(HTML.Page("<p>é</p>\r\n<pre>MIT\r\n<b>x</b>\r\ny</pre>").markup == ["<b>x</b>"])
+            }
+
+            @Test
+            func `a closing tag in pre is markup`() {
+                #expect(HTML.Page("<PRE>text</b></PRE>").markup == ["</b>"])
+            }
+
+            @Test
+            func `markup outside pre is none`() {
+                #expect(HTML.Page("<p><a href=/>x</a></p><pre>plain</pre>").markup.isEmpty)
+            }
+
+            @Test
+            func `the language is that of the html element, if it is a tag`() {
+                #expect(HTML.Page("<html lang=nl>").language == .nl)
+                #expect(HTML.Page("<html lang='not a tag'>").language == nil)
+                #expect(HTML.Page("<p>x</p>").language == nil)
+            }
+
+            @Test
+            func `headings keep their order, a script with a source is loaded and an unclosed anchor is kept`() {
+                let page = HTML.Page("<h2>a</h2><h1>b</h1><script src=/a.js></script><a href=/none/>c")
+                #expect(page.headings == [2, 1])
+                #expect(page.loaded == [.init("/a.js")])
+                #expect(page.scripts.isEmpty)
+                #expect(page.anchors == [Anchor(href: .init("/none/"), text: "c")])
+            }
+
+            @Test
+            func `a new line in the source splits no block, and one in pre does`() {
+                #expect(HTML.Page("<main><p>a\nb</p><pre>c\nd</pre></main>").blocks == ["a b", "c", "d"])
             }
         }
     }

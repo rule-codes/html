@@ -1,4 +1,4 @@
-#if WhatwgUrl || Fetch
+#if WhatwgUrl || Fetch || Ledger
     public import HTML
     import Ordinal
     import WHATWG_HTML

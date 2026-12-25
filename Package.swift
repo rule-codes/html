@@ -23,6 +23,7 @@ let package = Package(
         .library(name: "HTML Open Graph", targets: ["HTML Open Graph"]),
         .library(name: "HTML Page", targets: ["HTML Page"]),
         .library(name: "HTML Page Fetch", targets: ["HTML Page Fetch"]),
+        .library(name: "HTML Page Ledger", targets: ["HTML Page Ledger"]),
         .library(name: "HTML DOM", targets: ["HTML DOM"]),
         .library(name: "HTML DOM Test Support", targets: ["HTML DOM Test Support"]),
         .library(name: "HTML Markdown", targets: ["HTML Markdown"]),
@@ -76,6 +77,10 @@ let package = Package(
             name: "Memory",
             description: "HTML DOM Test Support: an in-memory DOM that tests mount views into",
             enabledTraits: ["DOM"]
+        ),
+        .trait(
+            name: "Ledger",
+            description: "HTML Page Ledger: rendered pages checked against the ledger of what they must say"
         ),
     ],
     dependencies: [
@@ -143,6 +148,15 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/ietf-rfc-8259", branch: "main"),
         .package(url: "https://github.com/rule-codes/iso-8601-1", branch: "main"),
         .package(url: "https://github.com/rule-codes/product", branch: "main", traits: ["Macro"]),
+        .package(url: "https://github.com/rule-codes/iec", branch: "main"),
+        .package(url: "https://github.com/rule-codes/iec-61966", branch: "main"),
+        .package(url: "https://github.com/rule-codes/iec-61966-2-1", branch: "main"),
+        .package(url: "https://github.com/rule-codes/ietf-rfc-3339", branch: "main"),
+        .package(url: "https://github.com/rule-codes/ietf-rfc-9116", branch: "main"),
+        .package(url: "https://github.com/rule-codes/time", branch: "main"),
+        .package(url: "https://github.com/rule-codes/toml", branch: "main"),
+        .package(url: "https://github.com/rule-codes/w3c", branch: "main"),
+        .package(url: "https://github.com/rule-codes/w3c-xml", branch: "main"),
     ],
     targets: [
         .target(
@@ -340,11 +354,12 @@ let package = Package(
             name: "HTML Page",
             dependencies: [
                 .target(name: "HTML"),
-                .product(name: "WHATWG HTML", package: "whatwg-html", condition: .when(traits: ["WhatwgUrl", "Fetch"])),
-                .product(name: "WHATWG HTML Tokenizer", package: "whatwg-html", condition: .when(traits: ["WhatwgUrl", "Fetch"])),
-                .product(name: "WHATWG URL", package: "whatwg-url", condition: .when(traits: ["WhatwgUrl", "Fetch"])),
-                .product(name: "Ordinal", package: "ordinal", condition: .when(traits: ["WhatwgUrl", "Fetch"])),
-                .product(name: "Product Macro", package: "product", condition: .when(traits: ["WhatwgUrl", "Fetch"])),
+                .product(name: "WHATWG HTML", package: "whatwg-html", condition: .when(traits: ["WhatwgUrl", "Fetch", "Ledger"])),
+                .product(name: "WHATWG HTML Tokenizer", package: "whatwg-html", condition: .when(traits: ["WhatwgUrl", "Fetch", "Ledger"])),
+                .product(name: "WHATWG URL", package: "whatwg-url", condition: .when(traits: ["WhatwgUrl", "Fetch", "Ledger"])),
+                .product(name: "Ordinal", package: "ordinal", condition: .when(traits: ["WhatwgUrl", "Fetch", "Ledger"])),
+                .product(name: "IETF RFC 5646", package: "ietf-rfc-5646", condition: .when(traits: ["WhatwgUrl", "Fetch", "Ledger"])),
+                .product(name: "Product Macro", package: "product", condition: .when(traits: ["WhatwgUrl", "Fetch", "Ledger"])),
             ]
         ),
         .target(
@@ -358,6 +373,27 @@ let package = Package(
                 .product(name: "IETF RFC 9110", package: "ietf-rfc-9110", condition: .when(traits: ["Fetch"])),
                 .product(name: "Byte", package: "byte", condition: .when(traits: ["Fetch"])),
                 .product(name: "WHATWG URL", package: "whatwg-url", condition: .when(traits: ["Fetch"])),
+            ]
+        ),
+        .target(
+            name: "HTML Page Ledger",
+            dependencies: [
+                .target(name: "HTML"),
+                .target(name: "HTML Page"),
+                .product(name: "Cardinal", package: "cardinal", condition: .when(traits: ["Ledger"])),
+                .product(name: "Color", package: "color", condition: .when(traits: ["Ledger"])),
+                .product(name: "IEC", package: "iec", condition: .when(traits: ["Ledger"])),
+                .product(name: "IEC 61966", package: "iec-61966", condition: .when(traits: ["Ledger"])),
+                .product(name: "IEC 61966-2-1", package: "iec-61966-2-1", condition: .when(traits: ["Ledger"])),
+                .product(name: "IETF RFC 3339", package: "ietf-rfc-3339", condition: .when(traits: ["Ledger"])),
+                .product(name: "IETF RFC 5646", package: "ietf-rfc-5646", condition: .when(traits: ["Ledger"])),
+                .product(name: "IETF RFC 9116", package: "ietf-rfc-9116", condition: .when(traits: ["Ledger"])),
+                .product(name: "Time", package: "time", condition: .when(traits: ["Ledger"])),
+                .product(name: "TOML", package: "toml", condition: .when(traits: ["Ledger"])),
+                .product(name: "TOML Standard Library Integration", package: "toml", condition: .when(traits: ["Ledger"])),
+                .product(name: "W3C", package: "w3c", condition: .when(traits: ["Ledger"])),
+                .product(name: "W3C XML", package: "w3c-xml", condition: .when(traits: ["Ledger"])),
+                .product(name: "WHATWG URL", package: "whatwg-url", condition: .when(traits: ["Ledger"])),
             ]
         ),
         .target(
@@ -407,6 +443,18 @@ let package = Package(
                 .product(name: "WHATWG HTML", package: "whatwg-html", condition: .when(traits: ["WhatwgUrl"])),
                 .product(name: "WHATWG URL", package: "whatwg-url", condition: .when(traits: ["WhatwgUrl"])),
                 .product(name: "Ordinal", package: "ordinal", condition: .when(traits: ["WhatwgUrl"])),
+                .product(name: "IETF RFC 5646", package: "ietf-rfc-5646", condition: .when(traits: ["WhatwgUrl"])),
+            ]
+        ),
+        .testTarget(
+            name: "HTML Page Ledger Tests",
+            dependencies: [
+                .target(name: "HTML"),
+                .target(name: "HTML Page"),
+                .target(name: "HTML Page Ledger"),
+                .product(name: "Cardinal", package: "cardinal", condition: .when(traits: ["Ledger"])),
+                .product(name: "IETF RFC 5646", package: "ietf-rfc-5646", condition: .when(traits: ["Ledger"])),
+                .product(name: "Time", package: "time", condition: .when(traits: ["Ledger"])),
             ]
         ),
         .testTarget(

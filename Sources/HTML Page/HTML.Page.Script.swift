@@ -1,4 +1,4 @@
-#if WhatwgUrl || Fetch
+#if WhatwgUrl || Fetch || Ledger
     public import HTML
     import WHATWG_HTML
     extension HTML.Page {
