@@ -142,6 +142,7 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/ietf-rfc-6531", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-8259", branch: "main"),
         .package(url: "https://github.com/rule-codes/iso-8601-1", branch: "main"),
+        .package(url: "https://github.com/rule-codes/product", branch: "main", traits: ["Macro"]),
     ],
     targets: [
         .target(
@@ -215,6 +216,7 @@ let package = Package(
                 .product(name: "Renderer", package: "renderer", condition: .when(traits: ["Markdown"])),
                 .product(name: "Renderer Document", package: "renderer", condition: .when(traits: ["Markdown"])),
                 .product(name: "Standard Library Extensions", package: "standard-library-extensions", condition: .when(traits: ["Markdown"])),
+                .product(name: "Product Macro", package: "product", condition: .when(traits: ["Markdown"])),
             ]
         ),
         .target(
@@ -303,6 +305,7 @@ let package = Package(
                 .product(name: "Highlighting", package: "highlighting", condition: .when(traits: ["Site"])),
                 .product(name: "IETF BCP 47", package: "ietf-bcp-47", condition: .when(traits: ["Site"])),
                 .product(name: "W3C CSP", package: "w3c-csp", condition: .when(traits: ["Site"])),
+                .product(name: "Product Macro", package: "product", condition: .when(traits: ["Site"])),
             ]
         ),
         .target(
@@ -341,6 +344,7 @@ let package = Package(
                 .product(name: "WHATWG HTML Tokenizer", package: "whatwg-html", condition: .when(traits: ["WhatwgUrl", "Fetch"])),
                 .product(name: "WHATWG URL", package: "whatwg-url", condition: .when(traits: ["WhatwgUrl", "Fetch"])),
                 .product(name: "Ordinal", package: "ordinal", condition: .when(traits: ["WhatwgUrl", "Fetch"])),
+                .product(name: "Product Macro", package: "product", condition: .when(traits: ["WhatwgUrl", "Fetch"])),
             ]
         ),
         .target(
@@ -369,6 +373,7 @@ let package = Package(
                 .product(name: "Executor", package: "executor"),
                 .product(name: "Renderer", package: "renderer"),
                 .product(name: "Renderer Document", package: "renderer"),
+                .product(name: "Product Macro", package: "product", condition: .when(traits: ["DOM"])),
             ],
             swiftSettings: [
                 .enableExperimentalFeature("Extern")

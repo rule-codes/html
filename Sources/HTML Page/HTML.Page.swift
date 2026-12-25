@@ -1,40 +1,22 @@
 #if WhatwgUrl || Fetch
     public import HTML
     import Ordinal
+    import Product_Macro
     import WHATWG_HTML
     import WHATWG_HTML_Tokenizer
     public import WHATWG_URL
 
     extension HTML {
+        @Memberwise
         public struct Page: Sendable, Hashable {
             public var title: String?
-            public var meta: [String: String]
-            public var links: [Link]
-            public var anchors: [Anchor]
-            public var sources: [WHATWG.URL.Reference]
-            public var data: [String]
-            public var scripts: [Script]
-            public var text: String
-
-            public init(
-                title: String? = nil,
-                meta: [String: String] = [:],
-                links: [Link] = [],
-                anchors: [Anchor] = [],
-                sources: [WHATWG.URL.Reference] = [],
-                data: [String] = [],
-                scripts: [Script] = [],
-                text: String = ""
-            ) {
-                self.title = title
-                self.meta = meta
-                self.links = links
-                self.anchors = anchors
-                self.sources = sources
-                self.data = data
-                self.scripts = scripts
-                self.text = text
-            }
+            public var meta: [String: String] = [:]
+            public var links: [Link] = []
+            public var anchors: [Anchor] = []
+            public var sources: [WHATWG.URL.Reference] = []
+            public var data: [String] = []
+            public var scripts: [Script] = []
+            public var text: String = ""
         }
     }
 

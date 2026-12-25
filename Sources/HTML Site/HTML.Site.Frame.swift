@@ -1,27 +1,15 @@
 #if Site
     public import HTML_CSS
+    import Product_Macro
 
     extension HTML.Site {
+        @Memberwise
         public struct Frame: Sendable, Hashable {
             public var sidebar: HTML.Site.Sidebar
             public var bar: HTML.Site.Bar
             public var notice: String?
-            public var footer: [HTML.Site.Link]
+            public var footer: [HTML.Site.Link] = []
             public var finder: HTML.Site.Finder?
-
-            public init(
-                sidebar: HTML.Site.Sidebar,
-                bar: HTML.Site.Bar,
-                notice: String? = nil,
-                footer: [HTML.Site.Link] = [],
-                finder: HTML.Site.Finder? = nil
-            ) {
-                self.sidebar = sidebar
-                self.bar = bar
-                self.notice = notice
-                self.footer = footer
-                self.finder = finder
-            }
         }
     }
 

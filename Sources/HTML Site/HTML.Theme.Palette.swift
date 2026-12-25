@@ -1,9 +1,11 @@
 #if Site
     public import CSS
     import HTML
+    import Product_Macro
     public import Theme
 
     extension HTML.Theme {
+        @Memberwise
         public struct Palette: Sendable, Hashable {
             public var page: CSS.Color
             public var surface: CSS.Color
@@ -19,41 +21,7 @@
             public var ok: CSS.Color
             public var warn: CSS.Color
             public var danger: CSS.Color
-            public var syntax: Syntax
-
-            public init(
-                page: CSS.Color,
-                surface: CSS.Color,
-                deep: CSS.Color,
-                raised: CSS.Color,
-                ink: CSS.Color,
-                soft: CSS.Color,
-                faint: CSS.Color,
-                line: CSS.Color,
-                onInk: CSS.Color,
-                accent: CSS.Color,
-                focus: CSS.Color,
-                ok: CSS.Color,
-                warn: CSS.Color,
-                danger: CSS.Color,
-                syntax: Syntax = .xcode
-            ) {
-                self.page = page
-                self.surface = surface
-                self.deep = deep
-                self.raised = raised
-                self.ink = ink
-                self.soft = soft
-                self.faint = faint
-                self.line = line
-                self.onInk = onInk
-                self.accent = accent
-                self.focus = focus
-                self.ok = ok
-                self.warn = warn
-                self.danger = danger
-                self.syntax = syntax
-            }
+            public var syntax: Syntax = .xcode
         }
     }
 

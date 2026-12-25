@@ -5,28 +5,17 @@
     import HTML_CSS
     import HTML_Layout
     import Layout
+    import Product_Macro
 
     extension Markdown.HTML.Render.Rendering.Quote {
+        @Memberwise
         public struct Input: Sendable {
             public let kind: String
             public let children: [Markdown.HTML.Render.Rendering.Action]
             public let isDiagnostic: Bool
             public let diagnosticLevel: Markdown.HTML.Render.Diagnostic.Level?
+            @Default(Markdown.HTML.Render.Configuration.Style.Quote.default)
             public let style: Markdown.HTML.Render.Configuration.Style.Quote
-
-            public init(
-                kind: String,
-                children: [Markdown.HTML.Render.Rendering.Action],
-                isDiagnostic: Bool,
-                diagnosticLevel: Markdown.HTML.Render.Diagnostic.Level?,
-                style: Markdown.HTML.Render.Configuration.Style.Quote = .default
-            ) {
-                self.kind = kind
-                self.children = children
-                self.isDiagnostic = isDiagnostic
-                self.diagnosticLevel = diagnosticLevel
-                self.style = style
-            }
         }
     }
 #endif

@@ -1,8 +1,10 @@
 #if Site
     public import CSS
     import HTML
+    import Product_Macro
 
     extension HTML.Theme.Palette {
+        @Memberwise
         public struct Syntax: Sendable, Hashable {
             public var keyword: CSS.Color
             public var string: CSS.Color
@@ -11,24 +13,6 @@
             public var declaration: CSS.Color
             public var type: CSS.Color
             public var member: CSS.Color
-
-            public init(
-                keyword: CSS.Color,
-                string: CSS.Color,
-                number: CSS.Color,
-                comment: CSS.Color,
-                declaration: CSS.Color,
-                type: CSS.Color,
-                member: CSS.Color
-            ) {
-                self.keyword = keyword
-                self.string = string
-                self.number = number
-                self.comment = comment
-                self.declaration = declaration
-                self.type = type
-                self.member = member
-            }
         }
     }
 

@@ -3,61 +3,29 @@
     import HTML
     import HTML_CSS
     import Ownership
+    import Product_Macro
     public import Renderer
     public import Renderer_Document
 
     extension Markdown.HTML.Render {
 
+        @Memberwise
         public struct Rendering: Sendable {
-            public var heading: Heading
-            public var paragraph: Paragraph
-            public var codeBlock: Code.Block
-            public var blockQuote: Quote
-            public var emphasis: Emphasis
-            public var strong: Strong
-            public var strikethrough: Strikethrough
-            public var inlineCode: Code.Inline
-            public var link: Link
-            public var image: Image
-            public var list: List
-            public var table: Table
-            public var task: Task
-            public var text: Text
-            public var `break`: Break
-
-            public init(
-                heading: Heading = .default,
-                paragraph: Paragraph = .default,
-                codeBlock: Code.Block = .default,
-                blockQuote: Quote = .default,
-                emphasis: Emphasis = .default,
-                strong: Strong = .default,
-                strikethrough: Strikethrough = .default,
-                inlineCode: Code.Inline = .default,
-                link: Link = .default,
-                image: Image = .default,
-                list: List = .default,
-                table: Table = .default,
-                task: Task = .default,
-                text: Text = .default,
-                break: Break = .default
-            ) {
-                self.heading = heading
-                self.paragraph = paragraph
-                self.codeBlock = codeBlock
-                self.blockQuote = blockQuote
-                self.emphasis = emphasis
-                self.strong = strong
-                self.strikethrough = strikethrough
-                self.inlineCode = inlineCode
-                self.link = link
-                self.image = image
-                self.list = list
-                self.table = table
-                self.task = task
-                self.text = text
-                self.break = `break`
-            }
+            public var heading: Heading = .default
+            public var paragraph: Paragraph = .default
+            public var codeBlock: Code.Block = .default
+            public var blockQuote: Quote = .default
+            public var emphasis: Emphasis = .default
+            public var strong: Strong = .default
+            public var strikethrough: Strikethrough = .default
+            public var inlineCode: Code.Inline = .default
+            public var link: Link = .default
+            public var image: Image = .default
+            public var list: List = .default
+            public var table: Table = .default
+            public var task: Task = .default
+            public var text: Text = .default
+            public var `break`: Break = .default
         }
     }
 

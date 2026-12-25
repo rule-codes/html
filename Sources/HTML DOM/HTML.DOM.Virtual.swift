@@ -1,39 +1,25 @@
 #if DOM
     public import HTML
+    import Product_Macro
     public import Renderer
     public import Renderer_Document
 
     extension HTML.DOM {
 
+        @Memberwise
         public struct Virtual {
 
             public var name: String
 
-            public var data: String
+            public var data: String = ""
 
-            public var attributes: [(name: String, value: String)]
+            public var attributes: [(name: String, value: String)] = []
 
-            public var listeners: [Renderer.Document.Listener]
+            public var listeners: [Renderer.Document.Listener] = []
 
-            public var children: [Virtual]
+            public var children: [Virtual] = []
 
             public var key: HTML.DOM.Key?
-
-            public init(
-                name: String,
-                data: String = "",
-                attributes: [(name: String, value: String)] = [],
-                listeners: [Renderer.Document.Listener] = [],
-                children: [Virtual] = [],
-                key: HTML.DOM.Key? = nil
-            ) {
-                self.name = name
-                self.data = data
-                self.attributes = attributes
-                self.listeners = listeners
-                self.children = children
-                self.key = key
-            }
         }
     }
 
