@@ -22,6 +22,7 @@
                     HTML.Site.Finder.Script.source,
                     HTML.Site.Copy.Script.source,
                     HTML.Site.Fragment.Script.source,
+                    HTML.Site.Gallery.Script.source,
                 ]
                 self.scripts = scripts
             }

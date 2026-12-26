@@ -37,6 +37,7 @@
                         HTML.Site.Finder.View(HTML.Site.Finder(action: "/find", source: "/find.json", labels: labels))
                         HTML.Site.Copy.View(HTML.Site.Copy(id: "invite", text: "abc", label: "Copy", done: "Copied", milliseconds: 1500))
                         HTML.Site.Fragment.Form(action: "/search", .init("results", target: "list")) { HTML.Empty() }
+                        HTML.Site.Gallery([], address: { "?from=\($0)" })
                     }
                 }
             )

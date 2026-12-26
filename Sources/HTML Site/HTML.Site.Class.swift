@@ -36,6 +36,20 @@
         public static let tile: HTML.Class.Name = "site-tile"
         public static let frame: HTML.Class.Name = "site-frame"
         public static let about: HTML.Class.Name = "site-about"
+        public static let lettered: HTML.Class.Name = "site-lettered"
+        public static let above: HTML.Class.Name = "site-above"
+        public static let below: HTML.Class.Name = "site-below"
+        public static let pictured: HTML.Class.Name = "site-pictured"
+        public static let paged: HTML.Class.Name = "site-paged"
+        public static let next: HTML.Class.Name = "site-next"
+        public static let shelf: HTML.Class.Name = "site-shelf"
+        public static let tally: HTML.Class.Name = "site-tally"
+        public static let all: HTML.Class.Name = "site-all"
+        public static let filters: HTML.Class.Name = "site-filters"
+        public static let strip: HTML.Class.Name = "site-strip"
+        public static let choosers: HTML.Class.Name = "site-choosers"
+        public static let chooser: HTML.Class.Name = "site-chooser"
+        public static let counts: HTML.Class.Name = "site-counts"
     }
 
     extension HTML.Site.Class {

@@ -42,7 +42,7 @@
 
         @Test
         func `A card of a gallery links its title and shows its code, its facts and its text`() throws {
-            let gallery = try String(HTML.Site.Gallery([.init("sql", to: "/packages/sql", facts: ["a & b"], text: "Typed.", code: .init("select 1"))]))
+            let gallery = try String(HTML.Site.Gallery([.init("sql", to: "/packages/sql", facts: ["a & b"], text: "Typed.", picture: .code(.init("select 1")))], address: { "?from=\($0)" }))
             #expect(gallery.contains(#"<a class="site-tile" href="/packages/sql">"#))
             #expect(gallery.contains("<strong>sql</strong>"))
             #expect(gallery.contains("select 1"))
@@ -53,7 +53,7 @@
         @Test
         func `A card with highlighted code draws each token`() throws {
             let code = HTML.Site.Code("a\nb", lines: [[.init(text: "a", role: .plain)], [.init(text: "b", role: .plain)]])
-            let card = try String(HTML.Site.Gallery.Card("sql", to: "/sql", code: code))
+            let card = try String(HTML.Site.Gallery.Card("sql", to: "/sql", picture: .code(code)))
             #expect(card.contains("<code>a\nb</code>"))
         }
 
