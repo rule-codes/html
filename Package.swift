@@ -409,7 +409,7 @@ let package = Package(
                 .product(name: "Executor", package: "executor"),
                 .product(name: "Renderer", package: "renderer"),
                 .product(name: "Renderer Document", package: "renderer"),
-                .product(name: "Product Macro", package: "product", condition: .when(traits: ["DOM"])),
+                .product(name: "Product Macro", package: "product"),
             ],
             swiftSettings: [
                 .enableExperimentalFeature("Extern")
