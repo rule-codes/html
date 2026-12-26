@@ -39,9 +39,28 @@
                 .attribute("method", "get")
                 .attribute("action", finder.action)
                 .attribute("role", "search")
-                HTML.div { HTML.Empty() }
-                    .class(HTML.Site.Class.fbody)
-                    .attribute("data-src", finder.source)
+                HTML.div {
+                    if let recent = finder.recent {
+                        HTML.div {
+                            HTML.div { HTML.p { recent } }
+                                .class(HTML.Site.Class.fhd)
+                        }
+                        .class(HTML.Site.Class.frecent)
+                        .attribute("hidden", "")
+                    }
+                    HTML.div { HTML.Empty() }
+                        .attribute("id", HTML.Site.Finder.list)
+                        .attribute("role", "listbox")
+                        .attribute("aria-labelledby", HTML.Site.Finder.id)
+                    HTML.p { HTML.Empty() }
+                        .class(HTML.Site.Class.fnone)
+                        .attribute("data-unavailable", finder.labels.unavailable)
+                        .attribute("hidden", "")
+                    HTML.div { HTML.Empty() }
+                        .class(HTML.Site.Class.fbefore)
+                }
+                .class(HTML.Site.Class.fbody)
+                .attribute("data-src", finder.source)
                 HTML.div { HTML.Empty() }
                     .class(HTML.Site.Class.unseen)
                     .attribute("role", "status")

@@ -82,15 +82,16 @@
         public static let fbody: HTML.Class.Name = "site-fbody"
         public static let fkeys: HTML.Class.Name = "site-fkeys"
         public static let fstart: HTML.Class.Name = "site-fstart"
-        public static let fresults: HTML.Class.Name = "site-fresults"
+        public static let frecent: HTML.Class.Name = "site-frecent"
+        public static let fbefore: HTML.Class.Name = "site-fbefore"
         public static let fnone: HTML.Class.Name = "site-fnone"
-        public static let fgroup: HTML.Class.Name = "site-fgroup"
+        public static let ftext: HTML.Class.Name = "site-ftext"
+        public static let fkind: HTML.Class.Name = "site-fkind"
         public static let fopt: HTML.Class.Name = "site-fopt"
         public static let fhd: HTML.Class.Name = "site-fhd"
         public static let fpills: HTML.Class.Name = "site-fpills"
         public static let fpill: HTML.Class.Name = "site-fpill"
         public static let fart: HTML.Class.Name = "site-fart"
-        public static let fglyph: HTML.Class.Name = "site-fglyph"
     }
 
     extension HTML.Site.Class {

@@ -29,7 +29,7 @@
         func `The baseline holds the hash of every script that the site's views write`() throws {
             let theme = HTML.Theme(palette: HTML.Theme.plain.palette, key: "site-theme", domain: try Domain("example.org"))
             let site = HTML.Site(theme: theme, style: .inline("body{margin:0}"))
-            let labels = HTML.Site.Finder.Labels(name: "Find", placeholder: "Find", close: "Close", move: "Move", open: "Open", shut: "Shut")
+            let labels = HTML.Site.Finder.Labels(name: "Find", placeholder: "Find", close: "Close", move: "Move", open: "Open", shut: "Shut", unavailable: "Unavailable")
             let page = try String(
                 HTML.Site.Document(site, title: "Page", language: try IETF.BCP.`47`.Tag("en")) {
                     HTML.Theme.Switching(theme)

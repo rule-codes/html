@@ -11,6 +11,7 @@
             public var move: String
             public var open: String
             public var shut: String
+            public var unavailable: String
         }
     }
 #endif

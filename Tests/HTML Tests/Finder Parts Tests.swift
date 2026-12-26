@@ -2,10 +2,7 @@
     import HTML
     import HTML_CSS
     import HTML_Site
-    import HTML_SVG
-    import SVG
     import Testing
-    import W3C_SVG
 
     enum `Finder Parts Tests` {}
 
@@ -45,16 +42,11 @@
         }
 
         @Test
-        func `a group with a glyph keeps it in a template and an option keeps its note's words`() throws {
-            let group = try String(
-                HTML.Site.Finder.Group("Pages", glyph: HTML.Drawing(svg(width: 4, height: 4) { SVG.circle(cx: 1, cy: 1, r: 1) })) {
-                    HTML.Site.Finder.Option("/a", name: "Alpha", note: "First Note", words: ["extra"]) { HTML.Empty() }
-                }
-            )
+        func `an option without a kind has no label, and a start state answers no words`() throws {
             let bare = try String(HTML.Site.Finder.Option("/b", name: "Beta") { HTML.Empty() })
-            #expect(bare.contains(#"data-k="beta""#))
-            #expect(group.contains("<template"))
-            #expect(group.contains(#"data-k="alpha first note extra""#))
+            #expect(bare == #"<a class="site-fopt" role="option" href="/b"><span class="site-ftext"><b>Beta</b></span></a>"#)
+            let start = try String(HTML.Site.Finder.Start { HTML.Empty() })
+            #expect(start == #"<div class="site-fstart" data-site-finder-answer></div>"#)
         }
 
         @Test

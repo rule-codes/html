@@ -15,7 +15,9 @@
 
     extension HTML.Site.Finder.Start: HTML.View {
         public var body: some HTML.View {
-            HTML.div { content }.class(HTML.Site.Class.fstart)
+            HTML.div { content }
+                .class(HTML.Site.Class.fstart)
+                .attribute(HTML.Site.Finder.mark, "")
         }
     }
 #endif

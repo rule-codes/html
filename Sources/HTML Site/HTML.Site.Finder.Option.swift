@@ -6,14 +6,14 @@
             public let address: String
             public let name: String
             public let note: String?
-            public let words: [String]
+            public let kind: String?
             public let art: Art
 
-            public init(_ address: String, name: String, note: String? = nil, words: [String] = [], @HTML.Builder art: () -> Art) {
+            public init(_ address: String, name: String, note: String? = nil, kind: String? = nil, @HTML.Builder art: () -> Art) {
                 self.address = address
                 self.name = name
                 self.note = note
-                self.words = words
+                self.kind = kind
                 self.art = art()
             }
         }
@@ -26,22 +26,24 @@
             HTML.a(href: .init(value: address)) {
                 art
                 HTML.span {
-                    HTML.b { name }.attribute("data-name", name)
+                    HTML.b { name }
                     if let note {
                         HTML.small { note }
                     }
                 }
+                .class(HTML.Site.Class.ftext)
+                if let kind {
+                    HTML.span { kind }.class(HTML.Site.Class.fkind)
+                }
             }
             .class(HTML.Site.Class.fopt)
             .attribute("role", "option")
-            .attribute("hidden", "")
-            .attribute("data-k", ([name] + (note.map { [$0] } ?? []) + words).joined(separator: " ").lowercased())
         }
     }
 
     extension HTML.Site.Finder.Option where Art == HTML.Site.Finder.Art {
-        public init(_ address: String, name: String, note: String? = nil, words: [String] = [], glyph: HTML.Drawing? = nil) {
-            self.init(address, name: name, note: note, words: words) { HTML.Site.Finder.Art(glyph) }
+        public init(_ address: String, name: String, note: String? = nil, kind: String? = nil, glyph: HTML.Drawing? = nil) {
+            self.init(address, name: name, note: note, kind: kind) { HTML.Site.Finder.Art(glyph) }
         }
     }
 #endif

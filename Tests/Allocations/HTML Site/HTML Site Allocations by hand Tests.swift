@@ -35,7 +35,8 @@
             close: "Close",
             move: "Move",
             open: "Open",
-            shut: "Shut"
+            shut: "Shut",
+            unavailable: "Unavailable"
         )
         static let byHandFinder = HTML.Site.Finder(action: "/find", source: "/find.json", labels: byHandFinderLabels)
         static let byHandFrame = HTML.Site.Frame(sidebar: byHandSidebar, notice: "A notice.", footer: [byHandLink])
@@ -77,22 +78,16 @@
             let art = HTML.Site.Finder.Art(HTML.Site.Glyph.side)
             // CEILING: the elements, attributes and text html-render builds for this view.
             Self.record("HTML.Site.Finder.Art.body", expected: 3) { Benchmark.consume(art.body) }
-            Self.record("HTML.Site.Finder.Group.init(_:most:glyph:options:)", expected: 0) {
-                Benchmark.consume(HTML.Site.Finder.Group("Pages") { HTML.Text("x") })
-            }
-            let group = HTML.Site.Finder.Group("Pages") { HTML.Text("x") }
-            // CEILING: the elements, attributes and text html-render builds for this view.
-            Self.record("HTML.Site.Finder.Group.body", expected: 10) { Benchmark.consume(group.body) }
             Self.record("HTML.Site.Finder.Heading.init(_:trailing:)", expected: 0) {
                 Benchmark.consume(HTML.Site.Finder.Heading("Pages") { HTML.Text("x") })
             }
             let heading = HTML.Site.Finder.Heading("Pages") { HTML.Text("x") }
             // CEILING: the elements, attributes and text html-render builds for this view.
             Self.record("HTML.Site.Finder.Heading.body", expected: 4) { Benchmark.consume(heading.body) }
-            Self.record("HTML.Site.Finder.Option.init(_:name:note:words:art:)", expected: 0) {
+            Self.record("HTML.Site.Finder.Option.init(_:name:note:kind:art:)", expected: 0) {
                 Benchmark.consume(HTML.Site.Finder.Option("/a", name: "A") { HTML.Text("x") })
             }
-            let option = HTML.Site.Finder.Option("/a", name: "A", note: "Note", words: ["a"]) { HTML.Text("x") }
+            let option = HTML.Site.Finder.Option("/a", name: "A", note: "Note", kind: "Page") { HTML.Text("x") }
             // CEILING: the elements, attributes and text html-render builds for this view.
             Self.record("HTML.Site.Finder.Option.body", expected: 23) { Benchmark.consume(option.body) }
             Self.record("HTML.Site.Finder.Pill.init(_:art:)", expected: 0) {
@@ -110,12 +105,12 @@
             let pills = HTML.Site.Finder.Pills { HTML.Text("x") }
             // CEILING: the elements, attributes and text html-render builds for this view.
             Self.record("HTML.Site.Finder.Pills.body", expected: 3) { Benchmark.consume(pills.body) }
-            Self.record("HTML.Site.Finder.Results.init(none:groups:)", expected: 0) {
-                Benchmark.consume(HTML.Site.Finder.Results(none: "None") { HTML.Text("x") })
+            Self.record("HTML.Site.Finder.Answer.init(words:none:rows:)", expected: 0) {
+                Benchmark.consume(HTML.Site.Finder.Answer(words: "a", none: "None") { HTML.Text("x") })
             }
-            let results = HTML.Site.Finder.Results(none: "None") { HTML.Text("x") }
+            let answer = HTML.Site.Finder.Answer(words: "a", none: "None") { HTML.Text("x") }
             // CEILING: the elements, attributes and text html-render builds for this view.
-            Self.record("HTML.Site.Finder.Results.body", expected: 9) { Benchmark.consume(results.body) }
+            Self.record("HTML.Site.Finder.Answer.body", expected: 9) { Benchmark.consume(answer.body) }
             Self.record("HTML.Site.Finder.Start.init(content:)", expected: 0) {
                 Benchmark.consume(HTML.Site.Finder.Start { HTML.Text("x") })
             }
@@ -126,7 +121,7 @@
 
         @Test
         func `The finder and its view`() {
-            Self.record("HTML.Site.Finder.init(action:field:value:kept:source:labels:)", expected: 0) {
+            Self.record("HTML.Site.Finder.init(action:field:value:kept:source:recent:labels:)", expected: 0) {
                 Benchmark.consume(HTML.Site.Finder(action: "/find", source: "/find.json", labels: Self.byHandFinderLabels))
             }
             Self.record("HTML.Site.Finder.View.init(_:)", expected: 0) {

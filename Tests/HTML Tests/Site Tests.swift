@@ -281,7 +281,7 @@
             value: "buf",
             kept: [.init(name: "layer", value: "atoms")],
             source: "/finder?v=1a2b",
-            labels: .init(name: "Search", placeholder: "Search the packages", close: "Close", move: "to move", open: "to open", shut: "to close")
+            labels: .init(name: "Search", placeholder: "Search the packages", close: "Close", move: "to move", open: "to open", shut: "to close", unavailable: "Offline")
         )
     }
 
@@ -306,29 +306,29 @@
         }
 
         @Test
-        func `An option is found by its name, its note and its words, and a group says how many it shows`() throws {
-            let list = try String(
-                HTML.Site.Finder.Results(none: "Nothing found") {
-                    HTML.Site.Finder.Group("Packages", most: 6) {
-                        HTML.Site.Finder.Option("/packages/buffer", name: "Buffer", note: "Bytes in a row", words: ["Atoms"], glyph: HTML.Site.Glyph.side)
-                    }
+        func `An answer carries the mark and its words, then its rows and what it says without any`() throws {
+            let answer = try String(
+                HTML.Site.Finder.Answer(words: #"a "b""#, none: "Nothing found") {
+                    HTML.Site.Finder.Option("/packages/buffer", name: "Buffer", note: "Bytes in a row", kind: "Package") { HTML.Empty() }
                 }
             )
-            #expect(list.contains(#"<div class="site-fgroup" role="group" aria-label="Packages" data-most="6">"#))
-            #expect(list.contains(#"<a class="site-fopt" role="option" hidden data-k="buffer bytes in a row atoms" href="/packages/buffer">"#))
-            #expect(list.contains(#"<b data-name="Buffer">Buffer</b><small>Bytes in a row</small>"#))
-            #expect(list.contains(#"<p class="site-fnone" hidden>Nothing found</p>"#))
-            #expect(list.hasPrefix(#"<div class="site-fresults" hidden>"#))
+            #expect(answer.hasPrefix(#"<div data-site-finder-answer="a &quot;b&quot;"><a class="site-fopt" role="option" href="/packages/buffer">"#))
+            #expect(answer.contains(#"<span class="site-ftext"><b>Buffer</b><small>Bytes in a row</small></span><span class="site-fkind">Package</span></a>"#))
+            #expect(answer.hasSuffix(#"<p class="site-fnone">Nothing found</p></div>"#))
         }
 
         @Test
-        func `Only the results are the finder's list, and a status beside it says when nothing is found`() throws {
-            let dialog = try String(HTML.Site.Finder.View(`Site Tests`.finder))
-            #expect(!dialog.contains(#"role="listbox""#))
+        func `The finder's list is empty until the panel asks, and recent items have a place only when the site sets them`() throws {
+            var finder = `Site Tests`.finder
+            let dialog = try String(HTML.Site.Finder.View(finder))
             #expect(dialog.contains(#"aria-controls="site-finder-list""#))
+            #expect(dialog.contains(#"<div id="site-finder-list" role="listbox" aria-labelledby="site-finder"></div>"#))
+            #expect(dialog.contains(#"<p class="site-fnone" data-unavailable="Offline" hidden></p>"#))
             #expect(dialog.contains(#"<div class="site-unseen" role="status"></div>"#))
-            let list = try String(HTML.Site.Finder.Results(none: "Nothing found") { HTML.Empty() })
-            #expect(list.contains(#"<div id="site-finder-list" role="listbox" aria-labelledby="site-finder"></div><p"#))
+            #expect(!dialog.contains(#"class="site-frecent""#))
+            finder.recent = "Recent"
+            let recent = try String(HTML.Site.Finder.View(finder))
+            #expect(recent.contains(#"<div class="site-frecent" hidden><div class="site-fhd"><p>Recent</p></div></div>"#))
         }
 
         @Test
@@ -351,12 +351,13 @@
             let script = HTML.Site.Finder.Script.source.rawValue
             for name in [HTML.Site.Finder.id, "[" + HTML.Site.Finder.hook + "]"]
                 + [
-                    HTML.Site.Class.fbody, HTML.Site.Class.fstart, HTML.Site.Class.fresults, HTML.Site.Class.fnone,
-                    HTML.Site.Class.fgroup, HTML.Site.Class.fopt, HTML.Site.Class.fclose,
+                    HTML.Site.Class.fbody, HTML.Site.Class.fbefore, HTML.Site.Class.frecent, HTML.Site.Class.fnone,
+                    HTML.Site.Class.fopt, HTML.Site.Class.fclose,
                 ].map({ "." + $0.rawValue })
             {
                 #expect(script.contains("\"" + name + "\""), "\(name)")
             }
+            #expect(script.contains("\"" + HTML.Site.Finder.mark + "\""))
         }
 
         @Test
@@ -464,36 +465,4 @@
             #expect(page.contains(#"<section class="site-setting"><h2>Security</h2><p>Your sign-in.</p><a class="site-setgo" href="https://id.example/account">Manage</a></section>"#))
         }
     }
-    #if canImport(JavaScriptCore)
-        import JavaScriptCore
-
-        extension `Site Tests`.Test.Unit {
-            @Test
-            func `The finder lists the exact name, then a name that begins with it, then one that holds it, then the words only`() throws {
-                let context = try #require(JSContext())
-                context.evaluateScript(
-                    """
-                    var ranked = \(HTML.Site.Finder.Script.ranked);
-                    var rows = [
-                        { name: "Advocaten Noord", k: "advocaten noord huurrecht" },
-                        { name: "Huurcommissie", k: "huurcommissie geschillen" },
-                        { name: "Juridisch Loket", k: "juridisch loket huur en werk" },
-                        { name: "Woonbond huurders", k: "woonbond huurders" },
-                        { name: "Notaris", k: "notaris akten" }
-                    ];
-                    var packages = [
-                        { name: "postgresql", k: "postgresql" },
-                        { name: "sql", k: "sql" },
-                        { name: "sqlite", k: "sqlite" }
-                    ];
-                    var names = (t, most, list) => ranked(list || rows, t, most).map((r) => r.name).join("|");
-                    """
-                )
-                #expect(context.evaluateScript("names('huur', 6)")?.toString() == "Huurcommissie|Woonbond huurders|Advocaten Noord|Juridisch Loket")
-                #expect(context.evaluateScript("names('huur', 3)")?.toString() == "Huurcommissie|Woonbond huurders|Advocaten Noord")
-                #expect(context.evaluateScript("names('zzz', 6)")?.toString().isEmpty == true)
-                #expect(context.evaluateScript("names('sql', 6, packages)")?.toString() == "sql|sqlite|postgresql")
-            }
-        }
-    #endif
 #endif

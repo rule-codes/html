@@ -776,8 +776,6 @@
                     .background(.variable(HTML.Theme.Variable.deep))
                     .color(.variable(HTML.Theme.Variable.ink))
             }
-            W3C.CSS.Rule(W3C.CSS.Selector.class(HTML.Site.Class.fgroup)) { $0.marginBottom(.px(8)) }
-            W3C.CSS.Rule(W3C.CSS.Selector.class(HTML.Site.Class.fgroup).descendant(W3C.CSS.Selector.class(HTML.Site.Class.fhd))) { $0.paddingBottom(.px(4)) }
             W3C.CSS.Rule(W3C.CSS.Selector.class(HTML.Site.Class.fopt)) {
                 $0.display(.flex)
                     .alignItems(.center)
@@ -787,11 +785,15 @@
                     .color(.variable(HTML.Theme.Variable.ink))
                     .textDecoration(.none)
             }
-            W3C.CSS.Rule(W3C.CSS.Selector.class(HTML.Site.Class.fopt).attribute("hidden")) { $0.display(.none) }
-            W3C.CSS.Rule(W3C.CSS.Selector.class(HTML.Site.Class.fopt).child(W3C.CSS.Selector.type("span").pseudo(.lastChild))) {
+            W3C.CSS.Rule(W3C.CSS.Selector.class(HTML.Site.Class.ftext)) {
                 $0.display(.grid)
                     .minWidth(.px(0))
                     .flex(.custom(grow: 1, shrink: 1, basis: .percentage(0)))
+            }
+            W3C.CSS.Rule(W3C.CSS.Selector.class(HTML.Site.Class.fkind)) {
+                $0.flex(.none)
+                    .fontSize(.px(12))
+                    .color(.variable(HTML.Theme.Variable.soft))
             }
             W3C.CSS.Rule(W3C.CSS.Selector.class(HTML.Site.Class.fopt).descendant(W3C.CSS.Selector.type("b"))) {
                 $0.fontSize(.px(14))
@@ -812,6 +814,9 @@
                 $0.background(.variable(HTML.Theme.Variable.ink)).color(.variable(HTML.Theme.Variable.onInk))
             }
             W3C.CSS.Rule(W3C.CSS.Selector.class(HTML.Site.Class.fopt).attribute("aria-selected", .equal, "true").descendant(W3C.CSS.Selector.type("small"))) {
+                $0.color(.variable(HTML.Theme.Variable.onInk))
+            }
+            W3C.CSS.Rule(W3C.CSS.Selector.class(HTML.Site.Class.fopt).attribute("aria-selected", .equal, "true").descendant(W3C.CSS.Selector.class(HTML.Site.Class.fkind))) {
                 $0.color(.variable(HTML.Theme.Variable.onInk))
             }
             W3C.CSS.Rule(W3C.CSS.Selector.class(HTML.Site.Class.fopt).attribute("aria-selected", .equal, "true").descendant(W3C.CSS.Selector.class(HTML.Site.Class.fart))) {
