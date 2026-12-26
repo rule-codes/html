@@ -127,6 +127,9 @@
                     const found = [...part.querySelectorAll(".site-fopt")], none = part.querySelector(".site-fnone");
                     found.forEach((o) => marked(o, w));
                     show(found, 0);
+                    // A heading the answer brings stands above its rows.
+                    const lead = part.querySelector(".site-fhd");
+                    if (lead) list.prepend(lead);
                     say(found.length || !none ? "" : none.textContent);
                   } else {
                     answered = null;

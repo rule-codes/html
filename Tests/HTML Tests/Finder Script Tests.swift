@@ -122,6 +122,11 @@
                     this.nodes.push(node);
                     return node;
                   }
+                  prepend(node) {
+                    if (node.parent) node.parent.nodes = node.parent.nodes.filter((n) => n !== node);
+                    node.parent = this;
+                    this.nodes.unshift(node);
+                  }
                   replaceChildren(...nodes) {
                     this.children.forEach((n) => { n.parent = null; });
                     this.nodes = [];
@@ -230,6 +235,21 @@
                 #expect(Tests.read(panel, "selected()") == #"["/c"]"#)
                 panel.evaluateScript("press('Enter')")
                 #expect(Tests.read(panel, "[opened, submitted]") == #"[["/c"],[]]"#)
+            }
+
+            @Test
+            func `A heading an answer brings stands above its rows, and the first row is chosen`() throws {
+                let panel = try Tests.panel(Tests.finder())
+                let answer = try String(
+                    HTML.Site.Finder.Answer(words: "nmae", none: "Nothing matches.") {
+                        HTML.Site.Finder.Heading("Nearest:")
+                        HTML.Site.Finder.Option("/a", name: "name", kind: "Page")
+                    }
+                )
+                panel.evaluateScript("type('nmae'); advance(100)")
+                panel.evaluateScript("respond(1, \(Tests.quoted(answer)))")
+                #expect(Tests.read(panel, "dialog.querySelector('[role=listbox]').children.map((n) => n.textContent)") == #"["Nearest:","namePage"]"#)
+                #expect(Tests.read(panel, "selected()") == #"["/a"]"#)
             }
 
             @Test
