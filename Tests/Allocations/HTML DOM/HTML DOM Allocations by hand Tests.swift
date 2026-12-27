@@ -50,5 +50,17 @@
                 runtime.after(.seconds(1)) {}
             }
         }
+
+        @Test
+        @MainActor
+        func `The questions and the ends of a runtime`() {
+            let runtime = HTML.DOM.Runtime.shared
+            Self.record("HTML.DOM.Runtime.elapsed", expected: 0) { Benchmark.consume(runtime.elapsed) }
+            Self.record("HTML.DOM.Runtime.listeners", expected: 0) { Benchmark.consume(runtime.listeners) }
+            Self.record("HTML.DOM.Runtime.scheduled", expected: 0) { Benchmark.consume(runtime.scheduled) }
+            Self.record("HTML.DOM.Runtime.tick()", expected: 0) { runtime.tick() }
+            Self.record("HTML.DOM.Runtime.fire(_:)", expected: 0) { runtime.fire(0) }
+            Self.record("HTML.DOM.Runtime.unmount()", expected: 0) { runtime.unmount() }
+        }
     }
 #endif

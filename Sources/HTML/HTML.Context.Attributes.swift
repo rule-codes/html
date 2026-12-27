@@ -45,7 +45,7 @@ extension HTML.Context.Attributes {
                 return
             }
             guard let newValue else {
-                rest.removeAll { $0.name == name }
+                if rest.contains(where: { $0.name == name }) { rest.removeAll { $0.name == name } }
                 return
             }
             for index in rest.indices where rest[index].name == name {
