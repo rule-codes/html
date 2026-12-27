@@ -2,7 +2,7 @@
     @testable import HTML_DOM
     import Testing
 
-    @Suite struct `Array+Ordinal Tests` {
+    @Suite struct `Array Tests` {
         @Test func `a position inside an array gives its element and one past the end gives none`() {
             let letters = ["a", "b"]
             #expect(letters[at: 0] == "a")
