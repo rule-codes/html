@@ -381,6 +381,7 @@ let package = Package(
                 .target(name: "HTML"),
                 .target(name: "HTML Page"),
                 .product(name: "Cardinal", package: "cardinal", condition: .when(traits: ["Ledger"])),
+                .product(name: "Product Macro", package: "product", condition: .when(traits: ["Ledger"])),
                 .product(name: "Color", package: "color", condition: .when(traits: ["Ledger"])),
                 .product(name: "IEC", package: "iec", condition: .when(traits: ["Ledger"])),
                 .product(name: "IEC 61966", package: "iec-61966", condition: .when(traits: ["Ledger"])),
