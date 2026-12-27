@@ -72,18 +72,20 @@
 
         func set(_ name: String, _ value: String?) {
             guard let value else { return }
-            if let index = pending.attributes.firstIndex(where: { $0.name == name }) {
-                pending.attributes[index].value = value
+            let index = pending.attributes.firstIndex(where: { $0.name == name })
+            let written = name == "class" ? HTML.Context.Attributes.classes(value, index.map { pending.attributes[$0].value }) : value
+            if let index {
+                pending.attributes[index].value = written
             } else {
-                pending.attributes.append((name, value))
+                pending.attributes.append((name, written))
             }
         }
 
         func add(_ name: String) {
             if let index = pending.attributes.firstIndex(where: { $0.name == "class" }) {
-                pending.attributes[index].value += " " + name
+                pending.attributes[index].value = HTML.Context.Attributes.classes(pending.attributes[index].value, name)
             } else {
-                pending.attributes.append(("class", name))
+                pending.attributes.append(("class", HTML.Context.Attributes.classes(name, nil)))
             }
         }
 

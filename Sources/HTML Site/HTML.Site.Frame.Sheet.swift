@@ -731,6 +731,7 @@
                     .fontWeight(.number(600))
                     .color(.variable(HTML.Theme.Variable.soft))
             }
+            W3C.CSS.Rule(W3C.CSS.Selector.class(HTML.Site.Class.frecent).attribute("hidden")) { $0.display(.none) }
             W3C.CSS.Rule(W3C.CSS.Selector.class(HTML.Site.Class.fhd).child(W3C.CSS.Selector.type("p"))) { $0.margin(.px(0)) }
             W3C.CSS.Rule(W3C.CSS.Selector.class(HTML.Site.Class.fhd).child(W3C.CSS.Selector.type("a"))) {
                 $0.display(.inlineFlex)

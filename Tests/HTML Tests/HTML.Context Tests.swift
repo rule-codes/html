@@ -36,14 +36,14 @@ import WHATWG_HTML
         #expect(html == "<b>")
     }
 
-    @Test func `a second class value joins the first`() {
+    @Test func `a class value set later is written before the ones present`() {
         var context = HTML.Context(.default)
         context.set(attribute: "class", "a")
         context.set(attribute: "class", "b")
         context.set(attribute: "id", "one")
         context.set(attribute: "id", "two")
         context.set(attribute: "title", nil)
-        #expect(context.attributes["class"] == "a b")
+        #expect(context.attributes["class"] == "b a")
         #expect(context.attributes["id"] == "two")
         #expect(context.attributes["title"] == nil)
     }

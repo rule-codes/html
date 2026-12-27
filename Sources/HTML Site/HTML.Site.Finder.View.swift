@@ -41,12 +41,9 @@
                 .attribute("role", "search")
                 HTML.div {
                     if let recent = finder.recent {
-                        HTML.div {
-                            HTML.div { HTML.p { recent } }
-                                .class(HTML.Site.Class.fhd)
-                        }
-                        .class(HTML.Site.Class.frecent)
-                        .attribute("hidden", "")
+                        HTML.Site.Finder.Heading(recent)
+                            .class(HTML.Site.Class.frecent)
+                            .attribute("hidden", "")
                     }
                     HTML.div { HTML.Empty() }
                         .attribute("id", HTML.Site.Finder.list)

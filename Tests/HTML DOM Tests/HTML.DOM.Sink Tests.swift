@@ -100,6 +100,19 @@
         }
 
         @Test
+        func `ten names set from the outermost call in keep the order written, each once`() {
+            let sink = HTML.DOM.Sink(style: { _ in "" })
+            let context = sink.context
+            for name in ["c9", "c8", "c7", "c6", "c5", "c4", "c3", "c2", "c1", "c0", "c9"] {
+                context.set(attribute: "class", name)
+            }
+            context.add(class: "c0")
+            context.push.block(role: .paragraph, style: .empty)
+            context.pop.block()
+            #expect(outline(sink.children) == "<p class=c9 c0 c1 c2 c3 c4 c5 c6 c7 c8></p>")
+        }
+
+        @Test
         func `a restore or a pop with nothing saved leaves no attributes`() {
             let sink = HTML.DOM.Sink(style: { _ in "" })
             let context = sink.context
