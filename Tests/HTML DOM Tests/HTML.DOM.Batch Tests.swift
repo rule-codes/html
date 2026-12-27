@@ -51,6 +51,14 @@
         }
 
         @Test
+        func `a released node's id is reused`() {
+            var batch = HTML.DOM.Batch()
+            let first = batch.element("p")
+            batch.release(first)
+            #expect(batch.text("a") == first)
+        }
+
+        @Test
         func `attributes, properties, text data and unset round-trip`() {
             let memory = HTML.DOM.Memory()
             var batch = HTML.DOM.Batch()

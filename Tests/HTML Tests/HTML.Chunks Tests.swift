@@ -265,6 +265,27 @@ extension `HTML.Chunks Tests` {
         #expect(result.cancelled)
     }
 
+    @Test func `a rendering that failed gives nothing more`() async throws {
+        let view = tag("ul") { HTML.Arriving(numbers(1, then: Refused())) { number in tag("li") { "\(number)" } } }
+        let chunks = HTML.Chunks(view, of: 5).makeAsyncIterator()
+        var failed = false
+        while !failed {
+            do { _ = try await chunks.next() } catch { failed = true }
+        }
+        #expect(try await chunks.next() == nil)
+    }
+
+    @Test func `a style that arrives late takes no name of the head's`() async throws {
+        let page = HTML.Document {
+            HTML.Arriving(numbers(1)) { _ in tag("p").inline(style: "color", "blue") }
+        } head: {
+            tag("meta").inline(style: "color", "red")
+        }
+        let html = try await text(HTML.Chunks(page, of: 5))
+        #expect(html.contains("color-0{color:red}"))
+        #expect(html.contains("color-1{color:blue}"))
+    }
+
     @Test func `writing reports the cancellation of the rendering`() async {
         let task = Task { () -> Bool in
             var writer = Slow(room: .max)

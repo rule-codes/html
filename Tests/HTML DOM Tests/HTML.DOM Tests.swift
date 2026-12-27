@@ -238,6 +238,117 @@
         }
 
         @Test
+        func `mounting replaces what the page held`() {
+            let memory = HTML.DOM.Memory()
+            memory.root.children = [HTML.DOM.Memory.Element(name: "p", data: "")]
+            HTML.DOM.mount(in: "#app", host: memory.host) { HTML.b { "new" } }
+            #expect(memory.html == "<b>new</b>")
+        }
+
+        @Test
+        func `an unchanged attribute is not written again, and a changed one is`() {
+            let memory = HTML.DOM.Memory()
+            let model = Model()
+            HTML.DOM.mount(in: "#app", host: memory.host) {
+                HTML.p { "text" }.attribute("title", model.name).attribute("lang", "en")
+            }
+            let first = memory.operations
+            model.name = "Grace"
+            HTML.DOM.Loop.tick()
+            #expect(memory.operations - first == 1)
+            #expect(memory.html == #"<p title="Grace" lang="en">text</p>"#)
+        }
+
+        @Test
+        func `the state of a control is a property, never an attribute`() {
+            let memory = HTML.DOM.Memory()
+            let model = Model()
+            HTML.DOM.mount(in: "#app", host: memory.host) {
+                if model.done {
+                    HTML.Tag.Element(for: WHATWG.HTML.Input.Element.self) { HTML.Empty() }.attribute("type", "checkbox").attribute("title", "x")
+                } else {
+                    HTML.Tag.Element(for: WHATWG.HTML.Input.Element.self) { HTML.Empty() }.attribute("type", "checkbox").attribute("title", "x").attribute("value", "v").attribute("checked", "")
+                }
+            }
+            let input = memory.first("input")
+            #expect(input.attributes.map(\.name).sorted() == ["title", "type"])
+            #expect(input.value == "v")
+            #expect(input.checkedness == .checked)
+            let first = memory.operations
+            model.done = true
+            HTML.DOM.Loop.tick()
+            #expect(memory.first("input").checkedness == .unchecked)
+            #expect(memory.operations - first == 1)
+        }
+
+        @Test
+        func `a row that moves shows its new text`() {
+            let memory = HTML.DOM.Memory()
+            let model = Model()
+            HTML.DOM.mount(in: "#app", host: memory.host) {
+                HTML.ul {
+                    HTML.ForEach(model.rows, id: { $0 }, content: { row in HTML.li { "\(row) \(model.name)" } })
+                }
+            }
+            model.rows = [3, 1, 2]
+            model.name = "Grace"
+            HTML.DOM.Loop.tick()
+            #expect(memory.html == "<ul><li>3 Grace</li><li>1 Grace</li><li>2 Grace</li></ul>")
+        }
+
+        @Test
+        func `a listener inside an element that goes is removed, and its id is used again`() {
+            let memory = HTML.DOM.Memory()
+            let model = Model()
+            HTML.DOM.mount(in: "#app", host: memory.host) {
+                HTML.div {
+                    if !model.done { HTML.p { HTML.button { "+" }.on(.click) { model.count += 1 } } }
+                }
+            }
+            let id = memory.first("button").listeners.first?.listener
+            model.done = true
+            HTML.DOM.Loop.tick()
+            #expect(HTML.DOM.Runtime.shared.listeners == 0)
+            model.done = false
+            HTML.DOM.Loop.tick()
+            #expect(memory.first("button").listeners.first?.listener == id)
+        }
+
+        @Test
+        func `unmounting forgets the mounts, the ids and the timers`() {
+            let memory = HTML.DOM.Memory()
+            let model = Model()
+            HTML.DOM.mount(in: "#app", host: memory.host) {
+                HTML.div { if !model.done { HTML.button { "+" }.on(.click) {} } }
+            }
+            memory.elapsed = .seconds(3)
+            #expect(HTML.DOM.Runtime.shared.elapsed == .seconds(3))
+            HTML.DOM.Runtime.shared.after(.zero) {}
+            model.done = true
+            HTML.DOM.Loop.tick()
+            HTML.DOM.Runtime.shared.unmount()
+            #expect(HTML.DOM.Runtime.shared.elapsed == .zero)
+            #expect(HTML.DOM.Runtime.shared.scheduled == 0)
+            HTML.DOM.mount(in: "#app", host: HTML.DOM.Memory().host) {
+                HTML.div {
+                    HTML.button { "a" }.on(.click) {}
+                    HTML.button { "b" }.on(.click) {}
+                }
+            }
+            #expect(HTML.DOM.Runtime.shared.listeners == 2)
+        }
+
+        @Test
+        func `an element listens alone, and its neighbour does not`() {
+            let memory = HTML.DOM.Memory()
+            HTML.DOM.mount(in: "#app", host: memory.host) {
+                HTML.button { "a" }.on(.click) {}
+                HTML.button { "b" }
+            }
+            #expect(memory.root.children.map(\.listeners.count) == [1, 0])
+        }
+
+        @Test
         func `the same view renders to a string on the server`() throws {
             let model = Model()
             #expect(try String(Counter(model: model)).contains("<button>+</button>"))

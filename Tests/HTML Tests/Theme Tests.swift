@@ -127,9 +127,17 @@
         }
 
         @Test
+        func `A theme with a domain reads the cookie of that domain, and a theme without a key reads nothing`() throws {
+            let theme = HTML.Theme(palette: `Theme Tests`.palette, key: "k", domain: try Domain("example.org"))
+            #expect(try #require(HTML.Theme.Script.stored(theme)).description.contains(#"document.cookie.split("; ")"#))
+            #expect(HTML.Theme.Script.stored(HTML.Theme(palette: `Theme Tests`.palette)) == nil)
+        }
+
+        @Test
         func `An icon without a type names only its address`() throws {
             let site = HTML.Site(theme: HTML.Theme(palette: `Theme Tests`.palette), style: .inline(""), icon: .init("/icon.png"))
             let page = try String(HTML.Site.Document(site, title: "T", language: try IETF.BCP.`47`.Tag("en")) { HTML.Text("x") })
+            #expect(page.lowercased().hasPrefix("<!doctype html><html"))
             #expect(page.contains(#"<link rel="icon" href="/icon.png">"#) || page.contains(#"<link href="/icon.png" rel="icon">"#))
         }
 

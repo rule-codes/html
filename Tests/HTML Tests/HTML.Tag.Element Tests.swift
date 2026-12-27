@@ -138,6 +138,13 @@ import WHATWG_HTML
         expect(WHATWG.HTML.Frame.Element.self)
     }
 
+    @Test func `preformatted text keeps its content on its own lines`() throws {
+        let typed = HTML.Tag.Element(for: WHATWG.HTML.PreformattedText.Element.self) { tag("div") { "x" } }
+        let plain = HTML.Tag.Element(for: WHATWG.HTML.ContentDivision.Element.self) { tag("div") { "x" } }
+        #expect(try String(typed, configuration: .pretty) == "<pre><div>x</div></pre>")
+        #expect(try String(plain, configuration: .pretty) == "<div>\n  <div>x</div>\n</div>")
+    }
+
     @Test func `an unknown name makes a block that takes content`() throws {
         let element = HTML.Tag.Element(tag: "my-card") { "x" }
         let html = try String(element)

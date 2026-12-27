@@ -84,4 +84,11 @@ import WHATWG_HTML
         let nothing = await [Byte](HTML.Empty())
         #expect(nothing.isEmpty)
     }
+
+    @Test func `a readable fragment puts its style on lines of its own`() throws {
+        let bytes = [Byte](fragment: tag("p") { "a" }.inline(style: "color", "red"), scope: "s", configuration: .pretty)
+        let html = String(decoding: bytes.map(\.bitPattern), as: UTF8.self)
+        #expect(html.hasPrefix("<style>\n"))
+        #expect(html.contains("}\n</style>\n<p"))
+    }
 }

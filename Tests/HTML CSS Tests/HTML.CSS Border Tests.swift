@@ -73,5 +73,21 @@
             let rule = W3C.CSS.Rule(.class(Name.row)) { $0.listStyle(CSS.List.Style.style(.none)) }
             #expect(W3C.CSS.Stylesheet.Formatter()(rule) == ".row{list-style:none}")
         }
+
+        @Test
+        func `four paddings are written in the shortest form that says them`() throws {
+            let css = HTML.Empty().css
+            #expect(try missing(css.padding(top: .px(1), right: .px(1), bottom: .px(1), left: .px(1)), ["padding:1px"]) == [])
+            #expect(try missing(css.padding(top: .px(1), right: .px(2), bottom: .px(1), left: .px(2)), ["padding:1px 2px"]) == [])
+            #expect(try missing(css.padding(top: .px(1), right: .px(2), bottom: .px(3), left: .px(2)), ["padding:1px 2px 3px 2px"]) == [])
+            #expect(try missing(css.padding(top: .px(1), right: .px(2), bottom: .px(1), left: .px(4)), ["padding:1px 2px 1px 4px"]) == [])
+        }
+
+        @Test
+        func `an at-rule other than a media query keeps its name and its condition`() {
+            let context = HTML.Style.Rule.Context(atRule: .init(rawValue: "@container (min-width:9px)"))
+            let rule = W3C.CSS.Rule(.class(Name.row)) { css in context.scoped { css.display(.block) } }
+            #expect(W3C.CSS.Stylesheet.Formatter()(rule) == ".row{@container (min-width:9px){display:block}}")
+        }
     }
 #endif

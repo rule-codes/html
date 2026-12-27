@@ -71,6 +71,37 @@ import WHATWG_HTML
         #expect(context.bytes == before)
     }
 
+    @Test func `an attribute set inside an element ends with it`() {
+        var context = HTML.Context(.default)
+        context.open(tagName: "p", display: .block)
+        context.set(attribute: "title", "a")
+        context.close()
+        context.open(tagName: "b", display: .inline)
+        context.close()
+        let html = String(decoding: context.bytes.map(\.bitPattern), as: UTF8.self)
+        #expect(html == "<p></p><b></b>")
+    }
+
+    @Test func `a link after a block starts a line, and keeps outer attributes to itself`() {
+        var context = HTML.Context(.pretty)
+        context.open(tagName: "p", display: .block)
+        context.close()
+        context.set(attribute: "id", "x")
+        HTML.Context._pushLink(&context, destination: "/a")
+        HTML.Context._pushInline(&context, role: .strong, style: .empty)
+        HTML.Context._popInline(&context)
+        HTML.Context._popLink(&context)
+        let html = String(decoding: context.bytes.map(\.bitPattern), as: UTF8.self)
+        #expect(html == "<p></p>\n<a href=\"/a\"><strong></strong></a>")
+    }
+
+    @Test func `a page gives its styles to the context it is written into`() {
+        var context = HTML.Context(.default)
+        let page = HTML.Document { tag("p").inline(style: "color", "red") }
+        type(of: page)._renderHTMLDocument(page, context: &context)
+        #expect(context.styles.count == 1)
+    }
+
     @Test func `an added class follows the ones present`() {
         var context = HTML.Context(.default)
         context.add(class: "a")

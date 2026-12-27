@@ -77,10 +77,8 @@
 
             @Test
             func `a lazy grid renders its fractions`() throws {
-                let css = try Self.css(
-                    HTML.Layout.grid(columns: .fractions([.rem(2), .rem(3)])) { HTML.Text("a") }
-                )
-                #expect(css.contains("grid-template-columns:minmax(0,2rem)minmax(0,3rem)"), "\(css)")
+                let html = try String(HTML.Document { HTML.Layout.grid(columns: .fractions([.rem(2), .rem(3)])) { HTML.Text("a") } })
+                #expect(html.contains("grid-template-columns:minmax(0, 2rem) minmax(0, 3rem)"), "\(html)")
             }
         }
     }

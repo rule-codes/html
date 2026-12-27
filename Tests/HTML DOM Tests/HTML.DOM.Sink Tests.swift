@@ -126,6 +126,23 @@
         }
 
         @Test
+        func `an attribute set around an element comes back after it`() {
+            let sink = HTML.DOM.Sink(style: { _ in "" })
+            let context = sink.context
+            context.push.attributes()
+            context.set(attribute: "title", "a")
+            context.push.attributes()
+            context.set(attribute: "id", "b")
+            context.push.block(role: .paragraph, style: .empty)
+            context.pop.block()
+            context.pop.attributes()
+            context.push.inline(role: .emphasis, style: .empty)
+            context.pop.inline()
+            context.pop.attributes()
+            #expect(outline(sink.children) == "<p title=a id=b></p><em title=a></em>")
+        }
+
+        @Test
         func `an identity keys its direct children in order`() {
             let sink = HTML.DOM.Sink(style: { _ in "" })
             let context = sink.context
