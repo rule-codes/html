@@ -11,10 +11,11 @@
         public static func stored(_ theme: HTML.Theme) -> WHATWG.HTML.Script.Text? {
             guard let key = theme.key.map(literal) else { return nil }
             guard theme.domain != nil else {
-                return text(#"try{var t=localStorage.getItem(\#(key));if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}"#)
+                return WHATWG.HTML.Script.Text(lessThanSignsOnlyInLiterals: #"try{var t=localStorage.getItem(\#(key));if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}"#)
             }
-            return text(
-                #"try{var k=\#(key),t=localStorage.getItem(k);"#
+            return WHATWG.HTML.Script.Text(
+                lessThanSignsOnlyInLiterals:
+                    #"try{var k=\#(key),t=localStorage.getItem(k);"#
                     + #"if(t!=="light"&&t!=="dark")document.cookie.split("; ").forEach(function(c){if(c.indexOf(k+"=")===0)t=c.slice(k.length+1)});"#
                     + #"if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}"#
             )
@@ -25,8 +26,9 @@
             let keep = theme.domain.map(\.name).map(literal).map { domain in
                 #"document.cookie=k+"="+(t||"system")+";domain="+\#(domain)+";path=/;max-age=31536000;samesite=lax;secure";"#
             }
-            return text(
-                #"(function(){var r=document.documentElement,k=\#(key);"#
+            return WHATWG.HTML.Script.Text(
+                lessThanSignsOnlyInLiterals:
+                    #"(function(){var r=document.documentElement,k=\#(key);"#
                     + #"function keep(t){\#(keep ?? "")}"#
                     + #"function show(t){if(t==="light"||t==="dark")r.dataset.theme=t;else delete r.dataset.theme;"#
                     + #"document.querySelectorAll("[data-theme-set]").forEach(function(b){b.setAttribute("aria-pressed",String((b.dataset.themeSet||"system")===(t||"system")))})}"#
@@ -43,7 +45,7 @@
                 switch byte {
                 case 0x22: text += [0x5C, 0x22]
                 case 0x5C: text += [0x5C, 0x5C]
-                case 0x3C, 0x00...0x1F: text += unicodeEscape(UInt16(byte)).utf8
+                case 0x00...0x1F: text += unicodeEscape(UInt16(byte)).utf8
 
                 case 0xE2 where rest.starts(with: [0x80, 0xA8]):
                     rest = rest.dropFirst(2)
@@ -62,14 +64,6 @@
 
         static func unicodeEscape(_ value: UInt16) -> String {
             "\\u" + [12, 8, 4, 0].map { String((value >> $0) & 0xF, radix: 16) }.joined()
-        }
-
-        static func text(_ source: String) -> WHATWG.HTML.Script.Text {
-            do {
-                return try WHATWG.HTML.Script.Text(validating: source)
-            } catch {
-                preconditionFailure("The key's < is escaped, so the text meets the script restriction")
-            }
         }
     }
 #endif

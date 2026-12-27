@@ -30,32 +30,7 @@ extension WHATWG.HTML.Script.Element {
 
 extension WHATWG.HTML.Script.Text {
     public init(json value: IETF.RFC.`8259`.Value) {
-        let encoded = IETF.RFC.`8259`.Encode.encode(value)
-        var lessThan = 0
-        for byte in encoded where byte == 0x3C {
-            lessThan += 1
-        }
-        let text: String
-        if lessThan == 0 {
-            text = String(decoding: encoded, as: UTF8.self)
-        } else {
-            let escape: [UInt8] = [0x5C, 0x75, 0x30, 0x30, 0x33, 0x43]
-            var bytes: [UInt8] = []
-            bytes.reserveCapacity(encoded.count - lessThan + lessThan * escape.count)
-            for byte in encoded {
-                if byte == 0x3C {
-                    bytes.append(contentsOf: escape)
-                } else {
-                    bytes.append(byte)
-                }
-            }
-            text = String(decoding: bytes, as: UTF8.self)
-        }
-        do {
-            self = try Self(validating: text)
-        } catch {
-            preconditionFailure("JSON text without a less-than sign meets the script restriction")
-        }
+        self.init(lessThanSignsOnlyInLiterals: IETF.RFC.`8259`.Encode.encode(value))
     }
 }
 

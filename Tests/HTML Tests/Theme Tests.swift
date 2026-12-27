@@ -146,7 +146,7 @@
             let theme = HTML.Theme(palette: `Theme Tests`.palette, key: #"a"</script><b\"#)
             let stored = try #require(HTML.Theme.Script.stored(theme))
             #expect(!stored.description.contains("</script"))
-            #expect(stored.description.contains(#"getItem("a\"\u003c/script>\u003cb\\")"#))
+            #expect(stored.description.contains(#"getItem("a\"\u003C/script>\u003Cb\\")"#))
         }
 
         @Test
