@@ -23,47 +23,12 @@ extension HTML.Tag.Element where Content: HTML.View {
 
     private static func elementType(for tag: String) -> (any WHATWG.HTML.Element.Type)? {
         switch tag {
-
-        case "html": return WHATWG.HTML.HtmlRoot.Element.self
-        case "head": return WHATWG.HTML.Head.Element.self
-        case "body": return WHATWG.HTML.Body.Element.self
-        case "title": return WHATWG.HTML.Title.Element.self
         case "base": return WHATWG.HTML.Base.Element.self
 
         case "meta": return WHATWG.HTML.Meta.Element.self
         case "link": return WHATWG.HTML.Link.Element.self
-        case "style": return WHATWG.HTML.Style.Element.self
 
-        case "article": return WHATWG.HTML.Article.Element.self
-        case "section": return WHATWG.HTML.Section.Element.self
-        case "nav": return WHATWG.HTML.NavigationSection.Element.self
-        case "aside": return WHATWG.HTML.Aside.Element.self
-        case "header": return WHATWG.HTML.Header.Element.self
-        case "footer": return WHATWG.HTML.Footer.Element.self
-        case "address": return WHATWG.HTML.Address.Element.self
-        case "h1": return WHATWG.HTML.H1.Element.self
-        case "h2": return WHATWG.HTML.H2.Element.self
-        case "h3": return WHATWG.HTML.H3.Element.self
-        case "h4": return WHATWG.HTML.H4.Element.self
-        case "h5": return WHATWG.HTML.H5.Element.self
-        case "h6": return WHATWG.HTML.H6.Element.self
-        case "hgroup": return WHATWG.HTML.HeadingGroup.Element.self
-
-        case "p": return WHATWG.HTML.Paragraph.Element.self
         case "hr": return WHATWG.HTML.ThematicBreak.Element.self
-        case "pre": return WHATWG.HTML.PreformattedText.Element.self
-        case "blockquote": return WHATWG.HTML.BlockQuote.Element.self
-        case "ol": return WHATWG.HTML.OrderedList.Element.self
-        case "ul": return WHATWG.HTML.UnorderedList.Element.self
-        case "li": return WHATWG.HTML.ListItem.Element.self
-        case "dl": return WHATWG.HTML.DescriptionList.Element.self
-        case "dt": return WHATWG.HTML.DescriptionTerm.Element.self
-        case "dd": return WHATWG.HTML.DescriptionDetails.Element.self
-        case "figure": return WHATWG.HTML.Figure.Element.self
-        case "figcaption": return WHATWG.HTML.FigureCaption.Element.self
-        case "main": return WHATWG.HTML.Main.Element.self
-        case "search": return WHATWG.HTML.Search.Element.self
-        case "div": return WHATWG.HTML.ContentDivision.Element.self
 
         case "a": return WHATWG.HTML.Anchor.Element.self
         case "em": return WHATWG.HTML.Emphasis.Element.self
@@ -75,10 +40,6 @@ extension HTML.Tag.Element where Content: HTML.View {
         case "dfn": return WHATWG.HTML.Definition.Element.self
         case "abbr": return WHATWG.HTML.Abbreviation.Element.self
         case "ruby": return WHATWG.HTML.Ruby.Element.self
-        case "rb": return WHATWG.HTML.RubyBase.Element.self
-        case "rt": return WHATWG.HTML.RubyText.Element.self
-        case "rtc": return WHATWG.HTML.RubyTextContainer.Element.self
-        case "rp": return WHATWG.HTML.RubyParenthesis.Element.self
         case "data": return WHATWG.HTML.Data.Element.self
         case "time": return WHATWG.HTML.Time.Element.self
         case "code": return WHATWG.HTML.Code.Element.self
@@ -112,46 +73,24 @@ extension HTML.Tag.Element where Content: HTML.View {
         case "map": return WHATWG.HTML.Map.Element.self
         case "area": return WHATWG.HTML.Area.Element.self
         case "canvas": return WHATWG.HTML.Canvas.Element.self
-        case "fencedframe": return WHATWG.HTML.FencedFrame.Element.self
 
-        case "table": return WHATWG.HTML.Table.Element.self
-        case "caption": return WHATWG.HTML.Caption.Element.self
-        case "colgroup": return WHATWG.HTML.TableColumnGroup.Element.self
         case "col": return WHATWG.HTML.TableColumn.Element.self
-        case "thead": return WHATWG.HTML.TableHead.Element.self
-        case "tbody": return WHATWG.HTML.TableBody.Element.self
-        case "tfoot": return WHATWG.HTML.TableFoot.Element.self
-        case "tr": return WHATWG.HTML.TableRow.Element.self
-        case "th": return WHATWG.HTML.TableHeader.Element.self
-        case "td": return WHATWG.HTML.TableDataCell.Element.self
 
-        case "form": return WHATWG.HTML.Form.Element.self
         case "label": return WHATWG.HTML.Label.Element.self
         case "input": return WHATWG.HTML.Input.Element.self
         case "button": return WHATWG.HTML.Button.Element.self
         case "select": return WHATWG.HTML.Select.Element.self
         case "datalist": return WHATWG.HTML.DataList.Element.self
-        case "optgroup": return WHATWG.HTML.OptionGroup.Element.self
-        case "option": return WHATWG.HTML.Option.Element.self
         case "textarea": return WHATWG.HTML.Textarea.Element.self
         case "output": return WHATWG.HTML.Output.Element.self
         case "progress": return WHATWG.HTML.ProgressIndicator.Element.self
         case "meter": return WHATWG.HTML.Meter.Element.self
-        case "fieldset": return WHATWG.HTML.FieldSet.Element.self
-        case "legend": return WHATWG.HTML.Legend.Element.self
-
-        case "details": return WHATWG.HTML.Details.Element.self
-        case "summary": return WHATWG.HTML.DisclosureSummary.Element.self
-        case "dialog": return WHATWG.HTML.Dialog.Element.self
-        case "menu": return WHATWG.HTML.Menu.Element.self
 
         case "script": return WHATWG.HTML.Script.Element.self
         case "noscript": return WHATWG.HTML.Noscript.Element.self
         case "template": return WHATWG.HTML.ContentTemplate.Element.self
         case "slot": return WHATWG.HTML.WebComponentSlot.Element.self
 
-        case "center": return WHATWG.HTML.Center.Element.self
-        case "tt": return WHATWG.HTML.TeletypeText.Element.self
         case "frame": return WHATWG.HTML.Frame.Element.self
         default: return nil
         }
