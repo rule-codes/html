@@ -260,7 +260,7 @@ extension HTML.Context {
                 case 0x22 where quotes: entity = .html.doubleQuotationMark
                 default: continue
                 }
-                write(units.extracting(written..<index))
+                if written < index { write(units.extracting(written..<index)) }
                 bytes.append(contentsOf: entity)
                 written = index + 1
             }
@@ -269,7 +269,6 @@ extension HTML.Context {
     }
 
     private mutating func write(_ units: borrowing Span<Byte>) {
-        guard !units.isEmpty else { return }
         units.withUnsafeBufferPointer { unsafe bytes.append(contentsOf: $0) }
     }
 }
