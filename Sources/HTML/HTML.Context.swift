@@ -245,43 +245,31 @@ extension HTML.Context {
 extension HTML.Context {
 
     mutating func write(utf8 string: String) {
-        var string = string
-        string.withUTF8 { utf8 in
-            unsafe write(utf8: utf8)
-        }
-    }
-
-    private mutating func write(utf8: UnsafeBufferPointer<UInt8>) {
-        guard !utf8.isEmpty else { return }
-        unsafe utf8.withMemoryRebound(to: Byte.self) { rebound in
-            unsafe bytes.append(contentsOf: rebound)
-        }
+        bytes.append(utf8: string)
     }
 
     private mutating func write(escaping string: String, quotes: Bool) {
-        var string = string
-        string.withUTF8 { utf8 in
+        string.utf8.span.bytes { units in
             var written = 0
-            var index = 0
-            while index < utf8.count {
+            for index in units.indices {
                 let entity: [Byte]
-                switch unsafe utf8[index] {
+                switch units[index].bitPattern {
                 case 0x26: entity = .html.ampersand
                 case 0x3C: entity = .html.lt
                 case 0x3E: entity = .html.gt
                 case 0x22 where quotes: entity = .html.doubleQuotationMark
-
-                default:
-                    index += 1
-                    continue
+                default: continue
                 }
-                unsafe write(utf8: UnsafeBufferPointer(rebasing: utf8[written..<index]))
+                write(units.extracting(written..<index))
                 bytes.append(contentsOf: entity)
-                index += 1
-                written = index
+                written = index + 1
             }
-            unsafe write(utf8: UnsafeBufferPointer(rebasing: utf8[written...]))
+            write(units.extracting(written...))
         }
+    }
+
+    private mutating func write(_ units: borrowing Span<Byte>) {
+        units.withUnsafeBufferPointer { unsafe bytes.append(contentsOf: $0) }
     }
 }
 

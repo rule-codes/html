@@ -10,7 +10,7 @@
             public let next: HTML.Site.Link?
 
             public init(_ cards: [Card], from offset: Cardinal = .zero, name: String = "cards", more: String = "More", address: (Cardinal) -> String) {
-                let shown = cards.dropFirst(Int(clamping: offset)).prefix(Self.size)
+                let shown = cards.dropFirst(Int(clamping: UInt(offset))).prefix(Self.size)
                 self.name = name
                 self.cards = Array(shown)
                 self.next =

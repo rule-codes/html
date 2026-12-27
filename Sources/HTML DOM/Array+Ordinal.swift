@@ -5,7 +5,7 @@
 
         subscript(at position: Ordinal) -> Element? {
             let index = Int(bitPattern: position)
-            return indices.contains(index) ? self[index] : nil
+            return index >= 0 && index < count ? self[index] : nil
         }
     }
 #endif
