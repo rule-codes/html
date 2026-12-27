@@ -49,4 +49,8 @@ import WHATWG_HTML
         let html = try String(WHATWG.HTML.Script.Element { text })
         #expect(html == "<script>a = '<!-- x -->' + '</scriptx>'</script>")
     }
+
+    @Test func `JSON without a less-than sign is written as it is`() throws {
+        #expect(WHATWG.HTML.Script.Text(json: .object(["a": .string("b > c")])).description == #"{"a":"b > c"}"#)
+    }
 }

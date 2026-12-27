@@ -225,5 +225,70 @@
             #expect(sheet.contains(".site-listing"))
             #expect(sheet.contains(".site-count"))
         }
+
+        @Test(arguments: [
+            (HTML.Site.Input.Kind.text, #"class="site-entry" id="n" name="n" type="text" value="v""#),
+            (.name, #"class="site-entry" id="n" name="n" type="text" value="v" autocomplete="off" maxlength="60""#),
+            (.email, #"class="site-entry" id="n" name="n" type="email" value="v" autocomplete="username webauthn" inputmode="email" autocapitalize="none" spellcheck="false""#),
+            (.code, #"class="site-entry site-digits" id="n" name="n" type="text" value="v" autocomplete="one-time-code" inputmode="numeric" autocapitalize="none" spellcheck="false""#),
+            (.recovery, #"class="site-entry site-typed" id="n" name="n" type="text" value="v" autocomplete="off" autocapitalize="none" spellcheck="false""#),
+            (.day, #"class="site-entry" id="n" name="n" type="date" value="v""#),
+            (.handle, #"class="site-entry" id="n" name="n" type="text" value="v" autocomplete="off" autocapitalize="none" spellcheck="false""#),
+            (.secret, #"class="site-entry" id="n" name="n" type="password" value="v" autocomplete="off" autocapitalize="none" spellcheck="false""#),
+        ])
+        func `An input of each kind asks the browser for its own keyboard, help and limit`(kind: HTML.Site.Input.Kind, attributes: String) throws {
+            let input = try String(HTML.Site.Input("Label", name: "n", value: "v", kind: kind, requirement: .optional))
+            #expect(input == #"<div class="site-input"><label for="n">Label</label><input "# + attributes + "></div>")
+        }
+
+        @Test
+        func `An input that takes the focus and one with a problem both ask for it`() throws {
+            let focused = try String(HTML.Site.Input("Label", name: "n", kind: .text, focus: .taken))
+            #expect(focused.contains(#"required="required""#))
+            #expect(focused.contains(#"autofocus="autofocus""#))
+            #expect(!focused.contains("aria-invalid"))
+            let area = try String(HTML.Site.Input("Label", name: "n", kind: .paragraph(limit: 9), problem: .init("Too long.", prefix: "Error:")))
+            #expect(area.contains(#"required="required""#))
+            #expect(area.contains(#"aria-invalid="true""#))
+            #expect(area.contains(#"autofocus="autofocus""#))
+            let calm = try String(HTML.Site.Input("Label", name: "n", kind: .paragraph(limit: 9)))
+            #expect(!calm.contains("autofocus"))
+            #expect(!calm.contains("aria-invalid"))
+        }
+
+        @Test
+        func `Each kind of word in a listing takes its own class`() throws {
+            let roles: [(Highlighting.Role, String)] = [
+                (.keyword, "keyword"), (.string, "string"), (.number, "number"), (.comment, "comment"),
+                (.declarationType, "declaration"), (.declarationOther, "declaration"), (.projectType, "type"), (.systemType, "type"),
+                (.projectMember, "member"), (.projectLabel, "member"), (.systemMember, "member"),
+            ]
+            for (role, name) in roles {
+                let code = try String(HTML.Site.Code("a", lines: [[.init(text: "a", role: role)]]))
+                #expect(code.contains(#"<span class="site-syntax-\#(name)">a</span>"#))
+            }
+        }
+
+        @Test
+        func `A menu holds links, a line between them and menus of their own`() throws {
+            #expect(try String(HTML.Site.Menu.Entry.divider) == "<hr>")
+            #expect(try String(HTML.Site.Menu.Entry.item(.init(.init("Home", to: "/")))) == #"<a href="/">Home</a>"#)
+            let submenu = try String(HTML.Site.Menu.Entry.submenu(.init("Help", links: [.init("Guide", to: "/guide")])))
+            #expect(submenu.hasPrefix(#"<details class="site-help"><summary>"#))
+            #expect(submenu.hasSuffix(#"</summary><div class="site-sub"><a href="/guide">Guide</a></div></details>"#))
+        }
+
+        @Test
+        func `Languages with a hook carry it on every way`() throws {
+            let row = try String(HTML.Site.Languages([.init("English", to: "/en", in: try IETF.BCP.`47`.Tag("en"))], hook: "data-language"))
+            #expect(row == #"<span class="site-languages"><a hreflang="en" data-language href="/en">English</a></span>"#)
+        }
+
+        @Test
+        func `A linked row with more cells than heads leaves the rest without a label`() throws {
+            let table = try String(HTML.Site.Linked(["Name"], rows: [.init(["a", "b"], to: "/a")]))
+            #expect(table.contains(#"<a href="/a">a</a>"#))
+            #expect(!table.contains(#"<a href="/a">b</a>"#))
+        }
     }
 #endif

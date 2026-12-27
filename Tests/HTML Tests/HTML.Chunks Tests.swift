@@ -11,6 +11,13 @@ struct `HTML.Chunks Tests` {}
 
 private struct Refused: Swift.Error, Equatable {}
 
+private struct Cancelling: HTML.View {
+    var body: some HTML.View {
+        unsafe withUnsafeCurrentTask { unsafe $0?.cancel() }
+        return tag("meta")
+    }
+}
+
 private struct Slow: Stream.Writer {
 
     var chunks: [[Byte]] = []
@@ -256,6 +263,34 @@ extension `HTML.Chunks Tests` {
         let result = await task.value
         #expect(result.chunks == 3)
         #expect(result.cancelled)
+    }
+
+    @Test func `writing reports the cancellation of the rendering`() async {
+        let task = Task { () -> Bool in
+            var writer = Slow(room: .max)
+            do throws(Either<Renderer.Document.Rendering.Failure, Refused>) {
+                try await HTML.Chunks(tag("div") { Cancelling() }, of: 10).write(to: &writer)
+                return false
+            } catch {
+                if case .left(.cancelled) = error { return writer.chunks.isEmpty }
+                return false
+            }
+        }
+        #expect(await task.value)
+    }
+
+    @Test func `cancellation in the head of a page ends the page`() async {
+        let task = Task { () -> Bool in
+            let page = HTML.Document { tag("p") { "x" } } head: { Cancelling() }
+            do throws(Renderer.Document.Rendering.Failure) {
+                _ = try await HTML.Chunks(page).makeAsyncIterator().next()
+                return false
+            } catch {
+                if case .cancelled = error { return true }
+                return false
+            }
+        }
+        #expect(await task.value)
     }
 
     @Test func `cancellation ends content that is being awaited`() async {

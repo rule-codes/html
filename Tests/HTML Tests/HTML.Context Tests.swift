@@ -48,6 +48,29 @@ import WHATWG_HTML
         #expect(context.attributes["title"] == nil)
     }
 
+    @Test func `an empty class value leaves the ones present`() {
+        var context = HTML.Context(.default)
+        context.set(attribute: "class", "a")
+        context.set(attribute: "class", "")
+        #expect(context.attributes["class"] == "a")
+    }
+
+    @Test func `a pop with nothing pushed changes nothing`() {
+        var context = HTML.Context(.default)
+        context.set(attribute: "id", "a")
+        HTML.Context._popAttributes(&context)
+        #expect(context.attributes["id"] == "a")
+    }
+
+    @Test func `no raw bytes write nothing after a block`() {
+        var context = HTML.Context(.pretty)
+        context.open(tagName: "p", display: .block)
+        context.close()
+        let before = context.bytes
+        context.write(raw: [])
+        #expect(context.bytes == before)
+    }
+
     @Test func `an added class follows the ones present`() {
         var context = HTML.Context(.default)
         context.add(class: "a")

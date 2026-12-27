@@ -152,6 +152,15 @@
 
     extension `Gallery Tests`.Test.`Edge Case` {
         @Test
+        func `An offset at or past the last card gives no card and no link`() throws {
+            for offset in [774, Cardinal(UInt.max)] {
+                let page = try `Gallery Tests`.gallery(from: offset)
+                #expect(`Gallery Tests`.count("<li>", in: page) == 0)
+                #expect(!page.contains("site-next"))
+            }
+        }
+
+        @Test
         func `The last part of a gallery has no link, and a part past the end has no card`() throws {
             let last = try `Gallery Tests`.gallery(from: 750)
             #expect(`Gallery Tests`.count("<li>", in: last) == 24)

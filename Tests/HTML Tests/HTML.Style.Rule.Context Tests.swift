@@ -31,4 +31,16 @@ import WHATWG_HTML
         let merged = HTML.Style.Rule.Context(pseudo: .hover).merging(with: .init(pseudo: .after))
         #expect(merged.pseudo?.rawValue == ":hover::after")
     }
+
+    @Test func `a pseudo class on one side alone is kept`() {
+        let hover = HTML.Style.Rule.Context(pseudo: .hover)
+        #expect(hover.merging(with: .default).pseudo == .hover)
+        #expect(HTML.Style.Rule.Context.default.merging(with: hover).pseudo == .hover)
+    }
+
+    @Test func `a context is current inside its scope alone`() {
+        let hover = HTML.Style.Rule.Context(pseudo: .hover)
+        #expect(hover.scoped { HTML.Style.Rule.Context.current } == hover)
+        #expect(HTML.Style.Rule.Context.current == .default)
+    }
 }

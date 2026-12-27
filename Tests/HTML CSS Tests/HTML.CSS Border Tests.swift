@@ -49,5 +49,29 @@
             let rule = W3C.CSS.Rule(.class(Name.row)) { $0.border(width: .px(1), style: .solid, color: CSS.Color(red)) }
             #expect(W3C.CSS.Stylesheet.Formatter()(rule) == ".row{border:1px solid red}")
         }
+
+        @Test
+        func `a border on the right and the bottom leaves the other sides alone`() throws {
+            let some = HTML.Empty().css.border([.right, .bottom], width: .px(1))
+            let html = try String(HTML.Document { some })
+            #expect(html.contains("border-right:1px solid"))
+            #expect(html.contains("border-bottom:1px solid"))
+            #expect(!html.contains("border-top"))
+            #expect(!html.contains("border-left"))
+        }
+
+        @Test
+        func `no border, no margin and no padding declare nothing`() throws {
+            let bare = try String(HTML.Document { tag("p") { "a" } })
+            #expect(try String(HTML.Document { tag("p") { "a" }.css.border(nil) }) == bare)
+            #expect(try String(HTML.Document { tag("p") { "a" }.css.margin(vertical: nil, horizontal: nil) }) == bare)
+            #expect(try String(HTML.Document { tag("p") { "a" }.css.padding(vertical: nil, horizontal: nil) }) == bare)
+        }
+
+        @Test
+        func `a list style other than the reset keeps the list's own padding`() {
+            let rule = W3C.CSS.Rule(.class(Name.row)) { $0.listStyle(CSS.List.Style.style(.none)) }
+            #expect(W3C.CSS.Stylesheet.Formatter()(rule) == ".row{list-style:none}")
+        }
     }
 #endif

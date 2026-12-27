@@ -37,6 +37,14 @@
             }
 
             @Test
+            func `a stack aligned to its leading or trailing edge says so`() throws {
+                let leading = try Self.css(HTML.Layout.vertical(alignment: .leading) { HTML.Text("a") })
+                let trailing = try Self.css(HTML.Layout.vertical(alignment: .trailing) { HTML.Text("a") })
+                #expect(leading.contains("align-items:flex-start"), "\(leading)")
+                #expect(trailing.contains("align-items:flex-end"), "\(trailing)")
+            }
+
+            @Test
             func `a zero spacing renders a zero gap`() throws {
                 let css = try Self.css(HTML.Layout.horizontal(spacing: 0) { HTML.Text("a") })
                 #expect(css.contains("column-gap:0"), "\(css)")
@@ -57,6 +65,14 @@
                 )
                 #expect(css.contains("display:grid"), "\(css)")
                 #expect(css.contains("grid-template-columns:repeat(3,minmax(0,1fr))"), "\(css)")
+            }
+
+            @Test
+            func `a lazy grid fills or fits as many columns as its width allows`() throws {
+                let fill = try Self.css(HTML.Layout.grid(columns: .autoFill(minWidth: .rem(12))) { HTML.Text("a") })
+                let fit = try Self.css(HTML.Layout.grid(columns: .autoFit(minWidth: .rem(12))) { HTML.Text("a") })
+                #expect(fill.contains("grid-template-columns:repeat(auto-fill,minmax(12rem,1fr))"), "\(fill)")
+                #expect(fit.contains("grid-template-columns:repeat(auto-fit,minmax(12rem,1fr))"), "\(fit)")
             }
 
             @Test

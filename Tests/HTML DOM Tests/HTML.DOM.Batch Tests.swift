@@ -91,6 +91,22 @@
         }
 
         @Test
+        func `a string is written behind its length in eight bytes`() {
+            var batch = HTML.DOM.Batch()
+            _ = batch.element("p")
+            let bytes: [UInt8] = [1, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0x70]
+            #expect(batch.drain().map(\.bitPattern) == bytes)
+            #expect(HTML.DOM.Script.source.contains("Number(view.getBigInt64(at, true)); at += 8;"))
+        }
+
+        @Test
+        func `a byte that names no operation gives none`() {
+            for operation in HTML.DOM.Operation.allCases { #expect(HTML.DOM.Operation(Byte(operation)) == operation) }
+            #expect(HTML.DOM.Operation(Byte(bitPattern: 0)) == nil)
+            #expect(HTML.DOM.Operation(Byte(bitPattern: 16)) == nil)
+        }
+
+        @Test
         func `the script handles every operation`() {
             for operation in HTML.DOM.Operation.allCases {
                 #expect(HTML.DOM.Script.source.contains("case \(UInt8(bitPattern: Byte(operation))):"))
@@ -101,6 +117,12 @@
         func `the script gives a command module an empty argument list`() {
             #expect(HTML.DOM.Script.source.contains("args_sizes_get(count, size)"))
             #expect(HTML.DOM.Script.source.contains("args_get()"))
+        }
+
+        @Test
+        func `the script gives a module an empty environment`() {
+            #expect(HTML.DOM.Script.source.contains("environ_sizes_get(count, size)"))
+            #expect(HTML.DOM.Script.source.contains("environ_get()"))
         }
 
         @Test

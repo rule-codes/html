@@ -120,6 +120,20 @@
 
     extension `Theme Tests`.Test.`Edge Case` {
         @Test
+        func `A key with line separators and control characters writes them as escapes`() throws {
+            let theme = HTML.Theme(palette: `Theme Tests`.palette, key: "a\u{2028}b\u{2029}c\u{1}d\u{20AC}")
+            let stored = try #require(HTML.Theme.Script.stored(theme))
+            #expect(stored.description.contains(#"getItem("a\u2028b\u2029c\u0001d€")"#))
+        }
+
+        @Test
+        func `An icon without a type names only its address`() throws {
+            let site = HTML.Site(theme: HTML.Theme(palette: `Theme Tests`.palette), style: .inline(""), icon: .init("/icon.png"))
+            let page = try String(HTML.Site.Document(site, title: "T", language: try IETF.BCP.`47`.Tag("en")) { HTML.Text("x") })
+            #expect(page.contains(#"<link rel="icon" href="/icon.png">"#) || page.contains(#"<link href="/icon.png" rel="icon">"#))
+        }
+
+        @Test
         func `A key cannot end the script or the string`() throws {
             let theme = HTML.Theme(palette: `Theme Tests`.palette, key: #"a"</script><b\"#)
             let stored = try #require(HTML.Theme.Script.stored(theme))

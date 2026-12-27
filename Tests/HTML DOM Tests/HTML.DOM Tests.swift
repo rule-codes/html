@@ -107,6 +107,33 @@
         }
 
         @Test
+        func `a change after unmounting asks no host and disturbs no later mount`() {
+            let old = HTML.DOM.Memory()
+            let model = Model()
+            HTML.DOM.mount(in: "#app", host: old.host) { Counter(model: model) }
+            HTML.DOM.Runtime.shared.unmount()
+            let memory = HTML.DOM.Memory()
+            let mount = HTML.DOM.mount(in: "#app", host: memory.host) { Counter(model: Model()) }
+            model.count = 1
+            #expect(old.scheduled == 0)
+            #expect(memory.scheduled == 0)
+            HTML.DOM.Loop.tick()
+            #expect(mount.renders == 1)
+        }
+
+        @Test
+        func `a mount that is unmounted before its tick is not rendered again`() {
+            let memory = HTML.DOM.Memory()
+            let model = Model()
+            let mount = HTML.DOM.mount(in: "#app", host: memory.host) { Counter(model: model) }
+            model.count = 1
+            HTML.DOM.Runtime.shared.unmount()
+            HTML.DOM.Loop.tick()
+            #expect(memory.scheduled == 1)
+            #expect(mount.renders == 1)
+        }
+
+        @Test
         func `a tick without a change does nothing`() {
             let memory = HTML.DOM.Memory()
             let model = Model()
@@ -183,6 +210,31 @@
             #expect(model.count == 3)
             #expect(HTML.DOM.Runtime.shared.listeners == 1)
             #expect(button.listeners.count == 1)
+        }
+
+        @Test
+        func `an attribute, a listener and an element that a render drops leave the page`() {
+            let memory = HTML.DOM.Memory()
+            let model = Model()
+            HTML.DOM.mount(in: "#app", host: memory.host) {
+                HTML.div {
+                    HTML.button { "+" }
+                        .on(.click) { model.count += 1 }
+                        .attribute("title", model.done ? nil : "Add")
+                    if !model.done { HTML.button { "-" }.on(.click) { model.count -= 1 } }
+                }
+            }
+            #expect(HTML.DOM.Runtime.shared.listeners == 2)
+            model.done = true
+            HTML.DOM.Loop.tick()
+            #expect(memory.html == "<div><button>+</button></div>")
+            #expect(HTML.DOM.Runtime.shared.listeners == 1)
+            model.done = false
+            HTML.DOM.Loop.tick()
+            #expect(memory.html == #"<div><button title="Add">+</button><button>-</button></div>"#)
+            #expect(HTML.DOM.Runtime.shared.listeners == 2)
+            memory.fire(.click, on: memory.first("div").children[1])
+            #expect(model.count == -1)
         }
 
         @Test

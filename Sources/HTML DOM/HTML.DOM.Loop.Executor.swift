@@ -1,7 +1,8 @@
 #if DOM
     #if arch(wasm32)
         import Executor
-        public import HTML
+        import HTML
+        import Synchronization
         @_spi(ExperimentalCustomExecutors) import _Concurrency
 
         extension HTML.DOM.Loop {

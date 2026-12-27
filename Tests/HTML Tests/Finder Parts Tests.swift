@@ -53,5 +53,12 @@
         func `the frame's view is found by its id`() {
             #expect(HTML.Site.Frame.View<HTML.Empty>.id == "site-shell")
         }
+
+        @Test
+        func `an option with a glyph shows it before its name`() throws {
+            let option = try String(HTML.Site.Finder.Option("/b", name: "Beta", glyph: HTML.Site.Glyph.help))
+            #expect(option.hasPrefix(#"<a class="site-fopt" role="option" href="/b"><span class="site-fart"><svg"#))
+            #expect(option.hasSuffix(#"</svg></span><span class="site-ftext"><b>Beta</b></span></a>"#))
+        }
     }
 #endif

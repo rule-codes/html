@@ -111,4 +111,26 @@ import WHATWG_HTML
         #expect(pairs(copy) == ["href=/a"])
         #expect(pairs(original) == ["href=/b", "class=row"])
     }
+
+    @Test
+    func `removing the only attribute leaves an empty list`() {
+        var attributes = HTML.Context.Attributes()
+        attributes["href"] = "/a"
+        attributes["href"] = nil
+
+        #expect(attributes.isEmpty)
+        #expect(pairs(attributes) == [])
+    }
+
+    @Test
+    func `removing a later attribute keeps the others, and an absent one changes nothing`() {
+        var attributes = HTML.Context.Attributes()
+        attributes["href"] = "/a"
+        attributes["class"] = "row"
+        attributes["id"] = "x"
+        attributes["class"] = nil
+        attributes["title"] = nil
+
+        #expect(pairs(attributes) == ["href=/a", "id=x"])
+    }
 }
