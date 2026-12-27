@@ -453,12 +453,28 @@ import WHATWG_HTML
 
     @Test func `names given in two calls join into one class attribute`() throws {
         let html = try String(tag("div") { "x" }.class("shell").class("open"))
-        #expect(html == #"<div class="open shell">x</div>"#)
+        #expect(html == #"<div class="shell open">x</div>"#)
+    }
+
+    @Test func `ten names given in separate calls keep the order written`() throws {
+        let view = tag("div") { "x" }
+            .class("c0").class("c1").class("c2").class("c3").class("c4")
+            .class("c5").class("c6").class("c7").class("c8").class("c9")
+        #expect(try String(view) == #"<div class="c0 c1 c2 c3 c4 c5 c6 c7 c8 c9">x</div>"#)
+    }
+
+    @Test func `a class name written twice is rendered once`() throws {
+        let calls = try String(tag("div") { "x" }.class("a").class("b").class("a"))
+        #expect(calls == #"<div class="a b">x</div>"#)
+        let call = try String(tag("div") { "x" }.class("a", "b", "a", "b"))
+        #expect(call == #"<div class="a b">x</div>"#)
+        let parts = try String(tag("div") { "x" }.class("ab", "a").class("b", "ab"))
+        #expect(parts == #"<div class="ab a b">x</div>"#)
     }
 
     @Test func `a class set on a styled element keeps the generated class`() throws {
         let html = try String(HTML.Document { tag("div") { "x" }.class("solo").inline(style: "color", "red") })
-        #expect(html == #"<!doctype html><html><head><style>.color-0{color:red}</style></head><body><div class="color-0 solo">x</div></body></html>"#)
+        #expect(html == #"<!doctype html><html><head><style>.color-0{color:red}</style></head><body><div class="solo color-0">x</div></body></html>"#)
     }
 
     @Test func `the description of a view is its markup`() {

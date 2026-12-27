@@ -328,7 +328,8 @@
             #expect(!dialog.contains(#"class="site-frecent""#))
             finder.recent = "Recent"
             let recent = try String(HTML.Site.Finder.View(finder))
-            #expect(recent.contains(#"<div class="site-frecent" hidden><div class="site-fhd"><p>Recent</p></div></div>"#))
+            #expect(recent.contains(#"<div class="site-fhd site-frecent" hidden><p>Recent</p></div>"#))
+            #expect(HTML.Site.Frame.Sheet.text(.plain).contains(".site-frecent[hidden]{display:none}"))
         }
 
         @Test

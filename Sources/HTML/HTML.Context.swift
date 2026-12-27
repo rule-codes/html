@@ -303,19 +303,20 @@ extension HTML.Context {
 extension HTML.Context {
     public mutating func set(attribute name: String, _ value: String?) {
         guard let value else { return }
-        if name == "class", let existing = attributes[name], !existing.isEmpty {
-            attributes[name] = value.isEmpty ? existing : existing + " " + value
+        if name == "class" {
+            attributes[name] = Attributes.classes(value, attributes[name])
         } else {
             attributes[name] = value
         }
     }
 
     public mutating func add(`class` name: String) {
-        if let existing = attributes["class"] {
-            attributes["class"] = existing + " " + name
-        } else {
-            attributes["class"] = name
-        }
+        attributes["class"] =
+            if let existing = attributes["class"] {
+                Attributes.classes(existing, name)
+            } else {
+                Attributes.classes(name, nil)
+            }
     }
 
     public static func _pushAttributes(_ context: inout Self) {
