@@ -372,6 +372,37 @@
         }
 
         @Test
+        func `a listener that stays runs the action of the last render`() {
+            let memory = HTML.DOM.Memory()
+            let model = Model()
+            var seen: [Int] = []
+            HTML.DOM.mount(in: "#app", host: memory.host) {
+                let count = model.count
+                return HTML.button { "\(count)" }.on(.click) { seen.append(count) }
+            }
+            model.count = 7
+            HTML.DOM.Loop.tick()
+            memory.fire(.click, on: memory.first("button"))
+            #expect(seen == [7])
+        }
+
+        @Test
+        func `each round of changes asks for a tick of its own, also after unmounting`() {
+            let memory = HTML.DOM.Memory()
+            let model = Model()
+            HTML.DOM.mount(in: "#app", host: memory.host) { Counter(model: model) }
+            model.count = 1
+            HTML.DOM.Loop.tick()
+            model.count = 2
+            #expect(memory.scheduled == 2)
+            HTML.DOM.Runtime.shared.unmount()
+            let next = HTML.DOM.Memory()
+            HTML.DOM.mount(in: "#app", host: next.host) { Counter(model: model) }
+            model.count = 3
+            #expect(next.scheduled == 1)
+        }
+
+        @Test
         func `an element listens alone, and its neighbour does not`() {
             let memory = HTML.DOM.Memory()
             HTML.DOM.mount(in: "#app", host: memory.host) {

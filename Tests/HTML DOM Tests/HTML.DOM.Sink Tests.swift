@@ -153,6 +153,7 @@
             context.text("c")
             let keys = sink.children.map(\.key)
             #expect(keys[0] != nil)
+            #expect(keys[1] != nil)
             #expect(keys[0] != keys[1])
             #expect(keys[2] == nil)
         }

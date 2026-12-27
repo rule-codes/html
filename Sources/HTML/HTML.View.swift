@@ -1,3 +1,4 @@
+import Byte
 public import IETF_RFC_5646
 public import Renderer
 public import Renderer_Document
@@ -49,11 +50,7 @@ extension HTML.View {
 
 extension CustomStringConvertible where Self: HTML.View {
     public var description: String {
-        do throws(HTML.Render.Configuration.Error) {
-            return try String(self)
-        } catch {
-            return ""
-        }
+        String(decoding: ContiguousArray<Byte>(self).lazy.map { $0.bitPattern }, as: UTF8.self)
     }
 }
 

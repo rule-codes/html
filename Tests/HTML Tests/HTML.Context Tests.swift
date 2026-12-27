@@ -102,6 +102,16 @@ import WHATWG_HTML
         #expect(context.styles.count == 1)
     }
 
+    @Test func `a class value without a repeated name is left as it is written`() {
+        var context = HTML.Context(.default)
+        context.set(attribute: "class", "a  b")
+        #expect(context.attributes["class"] == "a  b")
+        context.set(attribute: "id", "x")
+        HTML.Context._popInline(&context)
+        #expect(context.attributes["id"] == "x")
+        #expect(context.bytes.isEmpty)
+    }
+
     @Test func `an added class follows the ones present`() {
         var context = HTML.Context(.default)
         context.add(class: "a")
