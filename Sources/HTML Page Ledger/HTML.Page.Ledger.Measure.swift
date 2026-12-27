@@ -14,8 +14,7 @@
 
     extension HTML.Page.Ledger.Measure: CustomStringConvertible {
         public var description: String {
-            let floor = Int(entry.ease.rounded())
-            return "\(path): \(words) words (budget \(entry.words)), reading ease \(Int(ease.rounded())) (floor \(floor))"
+            "\(path): \(words) words (budget \(entry.words)), reading ease \(ease.whole) (floor \(entry.ease.whole))"
         }
     }
 #endif

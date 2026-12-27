@@ -53,6 +53,41 @@
                     try await HTML.Page.Fetch(client: Self.client).page(at: IETF.RFC.`3986`.URI(unchecked: "https://example.com/none"))
                 }
             }
+
+            @Test
+            func `an address that cannot be reached is refused with the client's error`() async {
+                let client = HTTP.Client { _ throws(HTTP.Client.Error) in throw .unreachable }
+                await #expect(throws: HTML.Page.Fetch.Error.client(.unreachable)) {
+                    try await HTML.Page.Fetch(client: client).page(at: IETF.RFC.`3986`.URI(unchecked: "https://example.com/walks"))
+                }
+            }
+
+            private static func found(_ text: String, type: String, status: IETF.RFC.`9110`.Status = 200, location: String? = nil) -> [String] {
+                var response = Response(status: status, content: text.utf8.map { Byte(bitPattern: $0) })
+                response.headers.append(.init(name: .contentType, value: .init(unchecked: type)))
+                if let location { response.headers.append(.init(name: .location, value: .init(unchecked: location))) }
+                return HTML.Page.Fetch.addresses(in: response, at: IETF.RFC.`3986`.URI(unchecked: "https://example.com/a/")).map(\.value)
+            }
+
+            @Test
+            func `a location is an address of a redirect alone`() {
+                #expect(Self.found("", type: "text/plain", status: 302, location: "/b") == ["https://example.com/b"])
+                #expect(Self.found("", type: "text/plain", location: "/b").isEmpty)
+            }
+
+            @Test
+            func `a link that names no other page, or no address of RFC 3986, is left out`() {
+                #expect(Self.found("<a href=#top>a</a><a href='/a|b'>b</a><a href=/c>c</a>", type: "text/html") == ["https://example.com/c"])
+            }
+
+            @Test
+            func `an import is read with url, with quotes, and up to the end of the sheet`() {
+                #expect(Self.found("@import url(b.css);", type: "text/css") == ["https://example.com/a/b.css"])
+                #expect(Self.found("@import 'b.css", type: "text/css") == ["https://example.com/a/b.css"])
+                #expect(Self.found("@import", type: "text/css").isEmpty)
+                #expect(Self.found("a{}url(", type: "text/css").isEmpty)
+                #expect(Self.found("<p>a</p><script", type: "text/html").isEmpty)
+            }
         }
     }
 #endif

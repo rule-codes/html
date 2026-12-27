@@ -63,6 +63,12 @@
             #expect(problems.count == 1)
         }
 
+        @Test(arguments: ["", "?a", "/Lantern.zip", "/Lan1-1.zip", "/-1.zip", "/Lantern-1.dmg", "/Lantern-.zip", "/Lantern-1b.zip"])
+        func `an enclosure that is no archive of a release is passed over`(address: String) {
+            let feed = "<rss><channel><item><enclosure url=\"\(address)\"/></item></channel></rss>"
+            #expect(problems(current: nil, latest: nil, feed: feed).isEmpty)
+        }
+
         @Test func `a feed without an archive passes`() {
             #expect(problems(current: nil, latest: nil, feed: "<rss><channel/></rss>").isEmpty)
         }

@@ -27,9 +27,8 @@
 
     extension HTML.Page.Ledger.Style.Contrast: CustomStringConvertible {
         public var description: String {
-            let hundredths = Int((ratio * 100).rounded())
-            let rest = hundredths % 100
-            return "\(hundredths / 100).\(rest < 10 ? "0" : "")\(rest)"
+            let hundredths = (ratio * 100).whole
+            return hundredths.dropLast(2) + "." + hundredths.suffix(2)
         }
     }
 #endif

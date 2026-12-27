@@ -100,55 +100,53 @@
 
         static func styles(_ text: Swift.String) -> [WHATWG.URL.Reference] {
             var found: [WHATWG.URL.Reference] = []
-            let bytes = Swift.Array(text.utf8)
-            var index = 0
-            while index < bytes.count {
-                if Self.starts(at: index, in: bytes), let end = Self.match("url(", in: bytes, at: index) {
-                    var close = end
-                    while close < bytes.count, bytes[close] != UInt8(ascii: ")") { close += 1 }
-                    let inner = Swift.String(decoding: bytes[end..<close], as: UTF8.self)
-                    let trimmed = Self.unquoted(inner)
+            var rest = Swift.Array(text.utf8)[...]
+            var previous: UInt8?
+            while let byte = rest.first {
+                if Self.starts(after: previous), let argument = Self.match("url(", in: rest) {
+                    let inner = argument.prefix { $0 != UInt8(ascii: ")") }
+                    let trimmed = Self.unquoted(Swift.String(decoding: inner, as: UTF8.self))
                     if !trimmed.isEmpty, !trimmed.hasPrefix("data:") { found.append(WHATWG.URL.Reference(trimmed)) }
-                    index = close
-                } else if let end = Self.match("@import", in: bytes, at: index) {
-                    var start = end
-                    while start < bytes.count, bytes[start] == UInt8(ascii: " ") { start += 1 }
-                    if start < bytes.count, bytes[start] == UInt8(ascii: "\"") || bytes[start] == UInt8(ascii: "'") {
-                        let quote = bytes[start]
-                        var close = start + 1
-                        while close < bytes.count, bytes[close] != quote { close += 1 }
-                        found.append(WHATWG.URL.Reference(Swift.String(decoding: bytes[(start + 1)..<close], as: UTF8.self)))
-                        index = close
+                    previous = inner.last ?? UInt8(ascii: "(")
+                    rest = argument.dropFirst(inner.count)
+                } else if let argument = Self.match("@import", in: rest) {
+                    var name = argument.drop { $0 == UInt8(ascii: " ") }
+                    if let quote = name.popFirst(), quote == UInt8(ascii: "\"") || quote == UInt8(ascii: "'") {
+                        let inner = name.prefix { $0 != quote }
+                        found.append(WHATWG.URL.Reference(Swift.String(decoding: inner, as: UTF8.self)))
+                        previous = inner.last ?? quote
+                        rest = name.dropFirst(inner.count)
                     } else {
-                        index = end
+                        previous = UInt8(ascii: "t")
+                        rest = argument
                     }
                 } else {
-                    index += 1
+                    previous = byte
+                    rest = rest.dropFirst()
                 }
             }
             return found
         }
 
-        static func starts(at index: Swift.Int, in bytes: [UInt8]) -> Swift.Bool {
-            guard index > 0 else { return true }
-            let before = bytes[index - 1] | 0x20
-            let letter = before >= UInt8(ascii: "a") && before <= UInt8(ascii: "z")
-            let digit = bytes[index - 1] >= UInt8(ascii: "0") && bytes[index - 1] <= UInt8(ascii: "9")
-            return !letter && !digit && ![UInt8(ascii: "_"), UInt8(ascii: "$"), UInt8(ascii: "."), UInt8(ascii: "-")].contains(bytes[index - 1])
+        static func starts(after previous: UInt8?) -> Swift.Bool {
+            guard let previous else { return true }
+            let letter = previous | 0x20
+            if letter >= UInt8(ascii: "a") && letter <= UInt8(ascii: "z") { return false }
+            switch previous {
+            case UInt8(ascii: "0")...UInt8(ascii: "9"), UInt8(ascii: "_"), UInt8(ascii: "$"), UInt8(ascii: "."), UInt8(ascii: "-"): return false
+            default: return true
+            }
         }
 
         static func unscripted(_ text: Swift.String) -> Swift.String {
-            let bytes = Swift.Array(text.utf8)
+            var rest = Swift.Array(text.utf8)[...]
             var kept: [UInt8] = []
-            var index = 0
-            while index < bytes.count {
-                if Self.match("<script", in: bytes, at: index) != nil {
-                    var close = index + 7
-                    while close < bytes.count, Self.match("</script", in: bytes, at: close) == nil { close += 1 }
-                    index = close + 8
+            while let byte = rest.popFirst() {
+                if byte == UInt8(ascii: "<"), var script = Self.match("script", in: rest) {
+                    while !script.isEmpty, Self.match("</script", in: script) == nil { script = script.dropFirst() }
+                    rest = script.dropFirst("</script".utf8.count)
                 } else {
-                    kept.append(bytes[index])
-                    index += 1
+                    kept.append(byte)
                 }
             }
             return Swift.String(decoding: kept, as: UTF8.self)
@@ -159,11 +157,12 @@
             return Swift.String(text.drop { quotes.contains($0) }.reversed().drop { quotes.contains($0) }.reversed())
         }
 
-        static func match(_ word: Swift.String, in bytes: [UInt8], at index: Swift.Int) -> Swift.Int? {
-            let word = Swift.Array(word.utf8)
-            guard index + word.count <= bytes.count else { return nil }
-            for offset in 0..<word.count where bytes[index + offset] | 0x20 != word[offset] | 0x20 { return nil }
-            return index + word.count
+        static func match(_ word: Swift.String, in bytes: ArraySlice<UInt8>) -> ArraySlice<UInt8>? {
+            var rest = bytes
+            for letter in word.utf8 {
+                guard let byte = rest.popFirst(), byte | 0x20 == letter | 0x20 else { return nil }
+            }
+            return rest
         }
     }
 #endif

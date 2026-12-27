@@ -91,6 +91,28 @@
                 let found = HTML.Page.Fetch.addresses(in: response, at: IETF.RFC.`3986`.URI(unchecked: "https://example.com/a/"))
                 #expect(found.map(\.value) == ["https://example.com/kept.png", "https://example.com/inline.png"])
             }
+
+            actor Visited {
+                var statuses: [String: Int] = [:]
+                func record(_ address: String, _ status: Int) { statuses[address] = status }
+            }
+
+            @Test
+            func `each answer is visited, and an address that cannot be reached is a failed one`() async {
+                let client = HTTP.Client { request throws(HTTP.Client.Error) in
+                    guard case .resource(let uri) = request.target, uri.value.hasSuffix("/a") else { throw .unreachable }
+                    return Response(status: 404)
+                }
+                let visited = Visited()
+                let crawl = await HTML.Page.Fetch(client: client).crawl(
+                    from: ["https://example.com/a", "https://example.com/b"].map { IETF.RFC.`3986`.URI(unchecked: $0) },
+                    admitting: { _ in true },
+                    visiting: { address, response in await visited.record(address.value, response.status.code) }
+                )
+                #expect(crawl.fetched.map(\.value) == ["https://example.com/a"])
+                #expect(crawl.failed.map(\.value) == ["https://example.com/b"])
+                #expect(await visited.statuses == ["https://example.com/a": 404])
+            }
         }
     }
 #endif

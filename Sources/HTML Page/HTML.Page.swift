@@ -42,11 +42,11 @@
                         inside?.body += body
 
                     case .start(let tag) where tag.name == element.tag.name:
-                        inside?.depth += 1
+                        inside?.depth &+= 1
 
                     case .end(let tag) where tag.name == element.tag.name:
                         if element.depth > 0 {
-                            inside?.depth -= 1
+                            inside?.depth &-= 1
                         } else {
                             Self.take(element.tag, body: element.body, into: &self)
                             inside = nil
@@ -113,7 +113,7 @@
 
         private mutating func close(_ anchor: (href: String, start: Int)?, over plain: [UInt8]) {
             guard let anchor else { return }
-            let words = Self.collapsed(String(decoding: plain[anchor.start...], as: UTF8.self))
+            let words = Self.collapsed(String(decoding: plain.dropFirst(anchor.start), as: UTF8.self))
             anchors.append(Anchor(href: .init(anchor.href), text: words))
         }
 

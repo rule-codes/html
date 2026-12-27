@@ -4,6 +4,7 @@
     import HTML
     import HTML_Page
     import HTML_Page_Ledger
+    import IETF_RFC_9116
     import Testing
 
     @Suite struct `HTML.Page.Ledger.Report Tests` {
@@ -64,6 +65,48 @@
             #expect(
                 problems == ["/: 15 words, over its budget of 14", "/: reading ease 106, under its floor of 120"]
             )
+        }
+
+        @Test(arguments: [("nan", "nan"), ("1e300", "1e+300"), ("inf", "inf")])
+        func `a floor that is no whole number is written as it is`(written: String, floor: String) throws {
+            let ledger = try HTML.Page.Ledger(toml: "[page.\"/\"]\nwords = 40\nease = \(written)\n")
+            let report = HTML.Page.Ledger.Report(Fixture.site(), against: [ledger], at: Fixture.now)
+            #expect(report.description.hasPrefix("/: 15 words (budget 40), reading ease 106 (floor \(floor))"))
+            #expect(HTML.Page.Ledger.Fault.ease(.nan, floor: -.infinity).description == "reading ease nan, under its floor of -inf")
+        }
+
+        @Test func `each problem says what is wrong with which page`() {
+            let faults: [HTML.Page.Ledger.Fault] = [
+                .unlisted, .unbuilt, .words(15, budget: 14), .ease(59.6, floor: 60.4), .unknown(.claim("day"), duty: "use"),
+                .unsaid("Terms", duty: "terms", law: "Art. 1"), .unbacked("It costs €19."), .script, .language(.nl), .language(nil),
+                .titles(2), .heading(3, after: 1), .link("/none/"), .markup("<b>"),
+            ]
+            #expect(
+                faults.map(\.description) == [
+                    "no ledger names this page", "in a ledger but not built", "15 words, over its budget of 14",
+                    "reading ease 60, under its floor of 60", "use names {claim:day}, which the ledger does not state",
+                    "terms (Art. 1) needs the words: Terms", "no claim or duty stands behind: It costs €19.", "runs a script",
+                    "<html> has lang nl", "<html> has lang unset or invalid", "2 h1 headings, not one",
+                    "heading h1 is followed by h3", "links to /none/, which is not built",
+                    "markup inside <pre>, write it escaped: <b>",
+                ]
+            )
+            let problems: [HTML.Page.Ledger.Problem] = [
+                .page("credits", .unlisted), .style(.missing("/style.css")), .security(.missing), .security(.invalid(.contactMissing)),
+                .feed(.missing("/A-latest.zip")),
+            ]
+            #expect(
+                problems.map(\.description) == [
+                    "/credits: no ledger names this page", "/style.css: not built", "security.txt: not built", "security.txt: contactMissing",
+                    "/A-latest.zip: missing, though the feed beside it offers a release",
+                ]
+            )
+        }
+
+        @Test func `headings at the ends of Int are compared`() {
+            var site = Fixture.site()
+            site.pages["/"]?.headings = [1, .max, .min, .min + 1]
+            #expect(Fixture.problems(site) == [.page("/", .heading(.max, after: 1))])
         }
 
         @Test func `a duty's words are asked of its page, and a duty on every page of its ledger's folder`() {

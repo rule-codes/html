@@ -82,6 +82,12 @@
             #expect(ledger.claims == ["night": "A light"])
         }
 
+        @Test func `what a ledger leaves out is empty`() throws {
+            #expect(try HTML.Page.Ledger(toml: "") == HTML.Page.Ledger(pages: [:]))
+            let asked = try HTML.Page.Ledger(toml: "[page.\"/\"]\nwords = 1\nease = 60\nfacts = true\n")
+            #expect(asked.pages["/"]?.evidence == .asked(except: []))
+        }
+
         @Test func `a wording is written as a ledger writes it`() {
             let wordings: [HTML.Page.Ledger.Wording] = ["Terms", "{claim:night}", "{requirements}"]
             #expect(wordings.map(\.description) == ["Terms", "{claim:night}", "{requirements}"])

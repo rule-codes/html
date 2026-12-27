@@ -26,8 +26,8 @@
 
             func close() {
                 guard !word.isEmpty else { return }
-                words += 1
-                syllables += word.syllables
+                words &+= 1
+                syllables &+= word.syllables
                 word = ""
             }
 
@@ -89,7 +89,7 @@
             let marks: Set<Character> = [".", "'", "\u{2019}"]
             var letters = lowercased().drop(while: marks.contains)
             while let last = letters.last, marks.contains(last) { letters.removeLast() }
-            guard letters.contains(where: { ("a"..."z").contains($0) }), !letters.contains("@"), !letters.contains("/")
+            guard letters.contains(where: { $0.isASCII && $0.isLetter }), !letters.contains("@"), !letters.contains("/")
             else { return 1 }
 
             var count: UInt = 0

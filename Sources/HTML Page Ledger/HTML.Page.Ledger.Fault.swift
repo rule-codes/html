@@ -28,7 +28,7 @@
             case .unlisted: "no ledger names this page"
             case .unbuilt: "in a ledger but not built"
             case .words(let count, let budget): "\(count) words, over its budget of \(budget)"
-            case .ease(let ease, let floor): "reading ease \(Int(ease.rounded())), under its floor of \(Int(floor.rounded()))"
+            case .ease(let ease, let floor): "reading ease \(ease.whole), under its floor of \(floor.whole)"
             case .unknown(let wording, let duty): "\(duty) names \(wording), which the ledger does not state"
             case .unsaid(let words, let duty, let law): "\(duty) (\(law)) needs the words: \(words)"
             case .unbacked(let block): "no claim or duty stands behind: \(block)"

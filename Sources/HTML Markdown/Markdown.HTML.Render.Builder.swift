@@ -62,7 +62,7 @@
 
         public static func join(paragraphs: [String]) -> String {
             var result = ""
-            result.reserveCapacity(paragraphs.reduce(0) { $0 + $1.utf8.count + 2 })
+            result.reserveCapacity(paragraphs.reduce(0) { $0 &+ $1.utf8.count &+ 2 })
             for paragraph in paragraphs where !paragraph.isEmpty {
                 if !result.isEmpty { result += "\n\n" }
                 result += paragraph
@@ -72,7 +72,7 @@
 
         public static func join(sections lines: [String]) -> String {
             var result = ""
-            result.reserveCapacity(lines.reduce(0) { $0 + $1.utf8.count + 2 })
+            result.reserveCapacity(lines.reduce(0) { $0 &+ $1.utf8.count &+ 2 })
             var endsSection = false
 
             for line in lines {

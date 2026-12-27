@@ -110,6 +110,19 @@
                 #expect(ts.duration == 0)
                 #expect(ts.formatted() == "0:00")
             }
+
+            @Test(arguments: ["9223372036854775807:0:0", "153722867280912931:0", "0:1:9223372036854775807", "2562047788015215:30:8"])
+            func `a time of more seconds than an Int holds is no timestamp`(format: String) {
+                #expect(Markdown.HTML.Render.Timestamp(format: format, speaker: nil) == nil)
+                let sections = Markdown.HTML.Render.sections(in: "## Late\n\n@T(\(format))")
+                #expect(sections.map(\.title) == ["Late"])
+                #expect(sections.first?.timestamp == nil)
+            }
+
+            @Test
+            func `the last second that an Int holds is a timestamp`() {
+                #expect(Markdown.HTML.Render.Timestamp(format: "2562047788015215:30:7", speaker: nil)?.duration == .max)
+            }
         }
     }
 

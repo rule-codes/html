@@ -1,22 +1,23 @@
 #if Markdown
+    public import Cardinal
     import CSS_Theming
     import HTML
     import HTML_CSS
 
     extension Markdown.HTML.Render.Rendering.Heading {
         public struct Input: Sendable {
-            public let level: Int
+            public let level: Cardinal
             public let slug: String
             public let plainText: String
             public let children: [Markdown.HTML.Render.Rendering.Action]
 
             public init(
-                level: some BinaryInteger,
+                level: Cardinal,
                 slug: String,
                 plainText: String,
                 children: [Markdown.HTML.Render.Rendering.Action]
             ) {
-                self.level = Int(level)
+                self.level = level
                 self.slug = slug
                 self.plainText = plainText
                 self.children = children

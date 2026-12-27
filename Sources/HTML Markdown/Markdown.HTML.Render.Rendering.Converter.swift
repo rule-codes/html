@@ -20,7 +20,7 @@
             var keepsActions = true
 
             private var currentTimestamp: Markdown.HTML.Render.Timestamp?
-            private var currentSection: (title: String, id: String, level: Int)?
+            private var currentSection: (title: String, id: String, level: Cardinal)?
             private var existingSlugs: Swift.Set<String> = []
             var sections: [Markdown.HTML.Render.Section] = []
 
@@ -93,11 +93,10 @@
             case .heading(let heading):
                 let plainText = String(Self.plainText(children).map { $0 == "\n" ? " " : $0 })
                 let slug = generateSlug(for: plainText)
-                let level = Int(UInt(heading.level))
-                currentSection = (title: plainText, id: slug, level: level)
+                currentSection = (title: plainText, id: slug, level: heading.level)
                 return rendering.heading.render(
                     .init(
-                        level: level,
+                        level: heading.level,
                         slug: slug,
                         plainText: plainText,
                         children: render(children)
@@ -193,7 +192,7 @@
                 case .element(.image(let image, _), _):
                     if let alt = image.alt { text += alt.description }
 
-                case .element(.lineBreak, _):
+                case .element(.lineBreak, _), .block:
                     break
 
                 case .element(_, let children):
@@ -204,9 +203,6 @@
 
                 case .inline(let node):
                     text += node.plainText
-
-                case .block:
-                    break
                 }
             }
             return text
@@ -271,20 +267,22 @@
 
     extension Markdown.HTML.Render.Rendering.Converter {
         mutating func render(extension node: some CommonMark.Block.Extension) -> Actions {
+            var actions: Actions = []
             if let table = node as? GitHub.GFM.Table {
-                return render(table)
+                actions = render(table)
             }
             if let task = node as? GitHub.GFM.Task {
-                return rendering.task.render(.init(isChecked: task.isChecked))
+                actions = rendering.task.render(.init(isChecked: task.isChecked))
             }
-            return []
+            return actions
         }
 
         mutating func render(extension node: some CommonMark.Inline.Extension) -> Actions {
+            var actions: Actions = []
             if let strikethrough = node as? GitHub.GFM.Strikethrough {
-                return rendering.strikethrough.render(.init(children: render(inlines: strikethrough.content)))
+                actions = rendering.strikethrough.render(.init(children: render(inlines: strikethrough.content)))
             }
-            return []
+            return actions
         }
 
         mutating func render(inlines: [CommonMark.Inline]) -> Actions {
@@ -309,15 +307,21 @@
         ) -> Actions {
             var actions: Actions = []
             for (cell, alignment) in zip(row.cells, alignments) {
-                switch alignment {
-                case .left: actions.append(.attribute(set: "align", value: "left"))
-                case .center: actions.append(.attribute(set: "align", value: "center"))
-                case .right: actions.append(.attribute(set: "align", value: "right"))
-                case nil: break
+                let written =
+                    switch alignment {
+                    case .left: "left"
+                    case .center: "center"
+                    case .right: "right"
+                    case nil: String?.none
+                    }
+                if let written {
+                    actions.append(.push(.attributes))
+                    actions.append(.attribute(set: "align", value: written))
                 }
                 actions.append(.push(.element(tagName: name, isBlock: false, isVoid: false, isPreElement: false)))
                 actions.append(contentsOf: render(inlines: cell))
                 actions.append(.pop(.element(isBlock: false)))
+                if written != nil { actions.append(.pop(.attributes)) }
             }
             return actions
         }

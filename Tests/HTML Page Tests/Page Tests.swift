@@ -191,6 +191,43 @@
             func `a new line in the source splits no block, and one in pre does`() {
                 #expect(HTML.Page("<main><p>a\nb</p><pre>c\nd</pre></main>").blocks == ["a b", "c", "d"])
             }
+
+            @Test(arguments: [
+                ("<main>a<p>b</p></main>", ["a", "b"]), ("<main><p>a</p>b</main>", ["a", "b"]), ("<main>a<br>b</main>", ["a b"]),
+                ("<main><pre>a\nb</pre><p>c\nd</p></main>", ["a", "b", "c d"]), ("<main>a", ["a"]),
+            ])
+            func `a block ends where a tag of a block opens or closes, and at the end of the page`(html: String, blocks: [String]) {
+                #expect(HTML.Page(html).blocks == blocks)
+            }
+
+            @Test
+            func `an anchor ends where the next one opens`() {
+                let page = HTML.Page("<a href=/one>one<a href=/two>two</a>")
+                #expect(page.anchors == [Anchor(href: .init("/one"), text: "one"), Anchor(href: .init("/two"), text: "two")])
+            }
+
+            @Test
+            func `what is still open at the end of the page is read`() {
+                #expect(HTML.Page("<title>Lantern").title == "Lantern")
+                #expect(HTML.Page("<pre>a\n<b>x").markup == ["<b>x"])
+            }
+
+            @Test
+            func `a template in a template ends with the outer one`() {
+                let page = HTML.Page("<template><template>a</template><a href=/in>b</a></template><a href=/out>c</a>")
+                #expect(page.anchors == [Anchor(href: .init("/out"), text: "c")])
+                #expect(page.text == "c")
+            }
+
+            @Test
+            func `an object names its data as a source, and no other element does`() {
+                #expect(HTML.Page("<object data=/lamp.svg></object><div data=/none></div>").sources == [.init("/lamp.svg")])
+            }
+
+            @Test
+            func `a string without a reference is given back as it is`() {
+                #expect(HTML.Page.decoded("<b> plain") == "<b> plain")
+            }
         }
     }
 #endif

@@ -97,6 +97,122 @@
                 #expect(applied.count == frame.prefix.count + attributes.count + frame.suffix.count)
             }
 
+            @Test
+            func `a frame holds its content once for each placeholder, and not at all without one`() {
+                let content: [Markdown.HTML.Render.Rendering.Action] = [.text("x")]
+                let attributes: [Markdown.HTML.Render.Rendering.Action] = [.class(add: "c")]
+                let none = Markdown.HTML.Render.Rendering.Frame { HTML.Text("a") }
+                #expect(none.applying(children: content) == [.text("a")])
+                #expect(none.applying(children: content, attributes: attributes) == [.text("a")])
+                #expect(none.prefix == [.text("a")] && none.suffix.isEmpty)
+                let two = Markdown.HTML.Render.Rendering.Frame {
+                    HTML.Text("a")
+                    Markdown.HTML.Render.Rendering.Frame.Placeholder()
+                    HTML.Text("b")
+                    Markdown.HTML.Render.Rendering.Frame.Placeholder()
+                    HTML.Text("c")
+                }
+                #expect(two.applying(children: content) == [.text("a"), .text("x"), .text("b"), .text("x"), .text("c")])
+                #expect(
+                    two.applying(children: content, attributes: attributes)
+                        == [.text("a"), .class(add: "c"), .text("x"), .text("b"), .class(add: "c"), .text("x"), .text("c")]
+                )
+                #expect(two.prefix == [.text("a")] && two.suffix == [.text("c")])
+            }
+
+            @Test
+            func `a code block is written with its language and its marked lines`() throws {
+                let marked = try Self.html("```swift:2\nlet a = 1 < 2\n```")
+                #expect(marked.contains(#" data-line="2"><code class="language-swift">let a = 1 &lt; 2\#n</code></pre>"#))
+                let plain = try Self.html("```\nplain\n```")
+                #expect(plain.contains("><code>plain\n</code></pre>") && !plain.contains("data-line"))
+            }
+
+            @Test
+            func `a table is written with its head, its rows and the alignment of each column`() throws {
+                #expect(
+                    try Self.html("| a | b | c | d |\n|:--|:-:|--:|---|\n| 1 | 2 | 3 | 4 |\n| 5 | 6 | 7 | 8 |").contains(
+                        #"<table><thead><tr><th align="left">a</th><th align="center">b</th><th align="right">c</th><th>d</th></tr></thead>"#
+                            + #"<tbody><tr><td align="left">1</td><td align="center">2</td><td align="right">3</td><td>4</td></tr>"#
+                            + #"<tr><td align="left">5</td><td align="center">6</td><td align="right">7</td><td>8</td></tr></tbody></table>"#
+                    )
+                )
+            }
+
+            @Test
+            func `a heading is written with an anchor before it and a link to it`() throws {
+                let written = try Self.html("## Hello *big* world")
+                #expect(written.contains(#" id="hello-big-world"></a><div "#))
+                #expect(written.contains("<h2>Hello <em>big</em> world<a "))
+                #expect(written.contains(##" href="#hello-big-world"><svg "##))
+                #expect(written.contains("</svg></a></h2></div>"))
+                #expect(written.ranges(of: "<a ").count == 2)
+            }
+
+            @Test
+            func `the title of a heading holds its text without marks and with its lines as one`() {
+                let sections = Markdown.HTML.Render.sections(in: "a *b* ~~c~~\nd\\\ne\n===\n\n@T(0:01)")
+                #expect(sections.map(\.title) == ["a b c d e"])
+                #expect(sections.map(\.id) == ["a-b-c-d-e"])
+            }
+
+            @Test
+            func `a quote is written under its kind`() throws {
+                #expect(try Self.html("> quote").contains(">Note</strong><p "))
+                #expect(try Self.html("> quote").contains(">quote</p></div></blockquote>"))
+                #expect(try Self.html("- a\n\n  > quote").contains(">Note</strong>"))
+                #expect(try Self.html("> Tip: a hint").contains(">Tip</strong>"))
+            }
+
+            @Test
+            func `a quote's renderer is told whether its kind is a diagnostic`() throws {
+                var rendering = Markdown.HTML.Render.Rendering.default
+                rendering.blockQuote = .init { input in [.text("\(input.kind) \(input.isDiagnostic);")] }
+                #expect(try Self.html("> Error: a", rendering: rendering).contains("Error true;"))
+                #expect(try Self.html("> Tip: a", rendering: rendering).contains("Tip false;"))
+            }
+
+            @Test
+            func `a task is checked or not`() throws {
+                let written = try Self.html("- [x] done\n- [ ] open")
+                #expect(written.contains(#"<input checked disabled type="checkbox">done"#))
+                #expect(written.contains(#"<input disabled type="checkbox">open"#))
+            }
+
+            @Test
+            func `a comment is left out, an unknown directive leaves what it holds, and a time without a time is nothing`() throws {
+                #expect(!(try Self.html("@Comment {\n  hidden\n}").contains("hidden")))
+                #expect(try Self.html("@Unknown {\n  shown\n}").contains("shown"))
+                #expect(try Self.html("@T\n") == Self.html(""))
+                #expect(try Self.html("@Button {\n  go\n}").contains(" href><p "))
+            }
+
+            @Test
+            func `a quote style names the kinds it knows, and gives the rest to the style it adds to`() {
+                let style = Markdown.HTML.Render.Configuration.Style.Quote.default
+                    .adding("Custom", backgroundColor: .background.warning, borderColor: .border.warning)
+                func isSame(_ one: String, _ other: String) -> Bool {
+                    style.style(one).backgroundColor == style.style(other).backgroundColor && style.style(one).borderColor == style.style(other).borderColor
+                }
+                #expect(isSame("Custom", "Warning") && isSame("Tip", "Announcement"))
+                #expect(!isSame("Important", "Note") && !isSame("Important", "Tip") && !isSame("Important", "Warning"))
+            }
+
+            @Test
+            func `a frame keeps the actions a view hands on`() {
+                struct Handed: HTML.View {
+                    var body: Never { fatalError("rendering is performed by _render") }
+                    static func _render(_ view: borrowing Self, context: inout Renderer::Renderer.Document.Context) { context.splice([.text("s")]) }
+                }
+                #expect(Markdown.HTML.Render.Rendering.Frame { Handed() }.applying(children: []) == [.text("s")])
+            }
+
+            @Test
+            func `a document's view writes what it knows of an extension`() throws {
+                let document = GitHub.GFM.document("a ~~b~~\n\n| c |\n|---|\n| d |", parser: Markdown.HTML.Render.parser)
+                #expect(try String(CommonMark.Document.View(document)) == "<p>a b</p>")
+            }
+
             @Test(arguments: ["Error", "Expected Failure", "Failed", "Runtime Warning", "Warning"])
             func `a diagnostic quote keeps its message`(kind: String) throws {
                 let written = try Self.html("> \(kind): the message")
@@ -108,6 +224,7 @@
             func `an inline diagnostic titles itself with its message`() throws {
                 let written = try String(Markdown.HTML.Render.Diagnostic.Inline(level: .error, message: "broken"))
                 #expect(written.contains("title=\"broken\""))
+                #expect(written.contains("<svg"))
             }
 
             @Test

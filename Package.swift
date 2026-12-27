@@ -454,7 +454,11 @@ let package = Package(
                 .target(name: "HTML Page"),
                 .target(name: "HTML Page Ledger"),
                 .product(name: "Cardinal", package: "cardinal", condition: .when(traits: ["Ledger"])),
+                .product(name: "IEC", package: "iec", condition: .when(traits: ["Ledger"])),
+                .product(name: "IEC 61966", package: "iec-61966", condition: .when(traits: ["Ledger"])),
+                .product(name: "IEC 61966-2-1", package: "iec-61966-2-1", condition: .when(traits: ["Ledger"])),
                 .product(name: "IETF RFC 5646", package: "ietf-rfc-5646", condition: .when(traits: ["Ledger"])),
+                .product(name: "IETF RFC 9116", package: "ietf-rfc-9116", condition: .when(traits: ["Ledger"])),
                 .product(name: "Time", package: "time", condition: .when(traits: ["Ledger"])),
             ]
         ),

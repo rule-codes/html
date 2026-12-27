@@ -18,6 +18,11 @@
             }
 
             @Test
+            func `keeps the text of a quote and leaves out code, HTML and breaks`() {
+                #expect(String(stripping: "> a <b>quote</b>\n\n---\n\n```\ncode\n```\n\n<div>\n\n- item") == "a quoteitem")
+            }
+
+            @Test
             func `strips inline code`() {
                 let result = String(stripping: "use `print()` to output")
                 #expect(result == "use print() to output")

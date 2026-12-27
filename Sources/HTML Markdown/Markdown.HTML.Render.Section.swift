@@ -1,20 +1,22 @@
 #if Markdown
+    public import Cardinal
+
     extension Markdown.HTML.Render {
         public struct Section {
             public let title: String
             public let id: String
-            public let level: Int
+            public let level: Cardinal
             public let timestamp: Markdown.HTML.Render.Timestamp?
 
             public init(
                 title: String,
                 id: String,
-                level: some BinaryInteger,
+                level: Cardinal,
                 timestamp: Markdown.HTML.Render.Timestamp?
             ) {
                 self.title = title
                 self.id = id
-                self.level = Int(level)
+                self.level = level
                 self.timestamp = timestamp
             }
         }

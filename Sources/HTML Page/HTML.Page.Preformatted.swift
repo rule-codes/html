@@ -29,11 +29,9 @@
         }
 
         mutating func close(at end: Int, of html: String) {
-            if let opening {
-                let source = html.utf8
-                let start = source.index(source.startIndex, offsetBy: opening)
-                let stop = source.index(source.startIndex, offsetBy: end)
-                let line = source[start..<stop].prefix { $0 != UInt8(ascii: "\n") && $0 != UInt8(ascii: "\r") }
+            if let opening, opening >= 0, end >= 0 {
+                let source = html.utf8.prefix(end).dropFirst(opening)
+                let line = source.prefix { $0 != UInt8(ascii: "\n") && $0 != UInt8(ascii: "\r") }
                 markup.append(String(decoding: line, as: UTF8.self))
             }
             isOpen = false

@@ -102,7 +102,7 @@
             if !page.scripts.isEmpty || !page.loaded.isEmpty { faults.append(.script) }
             if page.language != site.language { faults.append(.language(page.language)) }
             if titles != 1 { faults.append(.titles(titles)) }
-            faults += zip(page.headings, page.headings.dropFirst()).filter { $1 > $0 + 1 }.map { .heading($1, after: $0) }
+            faults += zip(page.headings, page.headings.dropFirst()).filter { $1 > $0 && $1 != $0 &+ 1 }.map { .heading($1, after: $0) }
             faults += page.anchors.map(\.href.value).filter { !$0.isEmpty && !leads($0) }.map { .link($0) }
             faults += page.markup.map { .markup(String($0.prefix(60)).tidied) }
             return faults.map { .page(path, $0) }

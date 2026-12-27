@@ -54,20 +54,6 @@
             .width(W3C.CSS.Width.rem(2.5))
         }
 
-        private static let headingColorTemplate: [Renderer.Document.Action] = {
-
-            Markdown.HTML.Render.Rendering.capture {
-                WHATWG.HTML.H1.Element { HTML.Empty() }
-                    .css
-                    .color(CSS.Color.off.black)
-            }.filter {
-                switch $0 {
-                case .push(.style), .pop(.style), .style: return true
-                default: return false
-                }
-            }
-        }()
-
         public static var `default`: Self {
             .init { input in
                 var actions: [Renderer.Document.Action] = []
@@ -82,7 +68,6 @@
 
                 var content: [Renderer.Document.Action] = []
 
-                content.append(contentsOf: headingColorTemplate)
                 content.append(
                     .push(
                         .element(

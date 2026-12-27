@@ -24,9 +24,9 @@
                             blocks[last].declarations.append(declaration)
                         }
                         written = ""
-                        guard character == "}", !open.isEmpty else { continue }
-                        open.removeLast()
-                        preludes.removeLast()
+                        guard character == "}" else { continue }
+                        _ = open.popLast()
+                        _ = preludes.popLast()
 
                     default:
                         written.append(character)

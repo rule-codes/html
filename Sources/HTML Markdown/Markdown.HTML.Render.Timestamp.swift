@@ -1,9 +1,10 @@
 #if Markdown
     extension Markdown.HTML.Render {
         public struct Timestamp: HTML.View {
-            public var hour: Int
-            public var minute: Int
-            public var second: Int
+            public let hour: Int
+            public let minute: Int
+            public let second: Int
+            public let duration: Int
             public var speaker: String?
             public var hook: Hook
 
@@ -11,16 +12,18 @@
                 var last: (Substring?, Substring?, Substring?)
                 var remaining = Substring(format)
                 while !remaining.isEmpty {
-                    let end = remaining.firstIndex(of: ":") ?? remaining.endIndex
-                    if end != remaining.startIndex {
-                        last = (last.1, last.2, remaining[..<end])
-                    }
-                    remaining = remaining[end...].dropFirst()
+                    let part = remaining.prefix { $0 != ":" }
+                    if !part.isEmpty { last = (last.1, last.2, part) }
+                    remaining = remaining.drop { $0 != ":" }.dropFirst()
                 }
                 guard let second = last.2.flatMap({ Int($0) }) else { return nil }
-                self.hour = last.0.flatMap { Int($0) } ?? 0
-                self.minute = last.1.flatMap { Int($0) } ?? 0
+                let hour = last.0.flatMap { Int($0) } ?? 0
+                let minute = last.1.flatMap { Int($0) } ?? 0
+                guard let duration = Self.duration(hour: hour, minute: minute, second: second) else { return nil }
+                self.hour = hour
+                self.minute = minute
                 self.second = second
+                self.duration = duration
                 self.speaker = speaker
                 self.hook = hook
             }
@@ -28,8 +31,12 @@
     }
 
     extension Markdown.HTML.Render.Timestamp {
-        public var duration: Int {
-            hour * 60 * 60 + minute * 60 + second
+        private static func duration(hour: Int, minute: Int, second: Int) -> Int? {
+            let hours = hour.multipliedReportingOverflow(by: 60 * 60)
+            let minutes = minute.multipliedReportingOverflow(by: 60)
+            let whole = hours.partialValue.addingReportingOverflow(minutes.partialValue)
+            let total = whole.partialValue.addingReportingOverflow(second)
+            return hours.overflow || minutes.overflow || whole.overflow || total.overflow ? nil : total.partialValue
         }
 
         public var id: String {

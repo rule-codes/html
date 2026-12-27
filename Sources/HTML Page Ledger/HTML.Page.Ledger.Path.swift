@@ -18,12 +18,18 @@
             text.hasSuffix("/") ? self : Self(text + "/")
         }
 
-        var name: Substring {
-            text[(text.lastIndex(of: "/").map(text.index(after:)) ?? text.startIndex)...]
+        var name: String {
+            String(text.reversed().prefix { $0 != "/" }.reversed())
         }
 
         var ancestry: Set<Self> {
-            Set(text.indices.filter { text[$0] == "/" }.map { Self(String(text[...$0])) } + [self])
+            var paths: Set<Self> = [self]
+            var folder = ""
+            for character in text {
+                folder.append(character)
+                if character == "/" { paths.insert(Self(folder)) }
+            }
+            return paths
         }
 
         func sibling(_ name: some StringProtocol) -> Self {

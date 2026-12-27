@@ -9,8 +9,7 @@
     }
 
     extension HTML.Page.Ledger.Feed {
-        static func fault(_ feed: HTML.Page.Ledger.Path, in site: HTML.Page.Ledger.Site) -> Fault? {
-            guard let text = site.text(feed) else { return nil }
+        static func fault(_ feed: HTML.Page.Ledger.Path, _ text: String, in site: HTML.Page.Ledger.Site) -> Fault? {
             let document: W3C.XML.Document
             do throws(W3C.XML.Parse.Error) {
                 document = try W3C.XML.Document(text)
@@ -36,7 +35,7 @@
                 !title.isEmpty, title.allSatisfy({ $0.isLetter && $0.isASCII }), rest.hasSuffix(".zip")
             else { return nil }
             let version = rest.dropLast(".zip".count)
-            guard !version.isEmpty, version.allSatisfy({ ("0"..."9").contains($0) || $0 == "." }) else { return nil }
+            guard !version.isEmpty, version.allSatisfy({ $0.isASCII && $0.isNumber || $0 == "." }) else { return nil }
             return String(name)
         }
     }
