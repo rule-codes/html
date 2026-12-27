@@ -18,8 +18,13 @@
             text.hasSuffix("/") ? self : Self(text + "/")
         }
 
-        var name: String {
-            String(text.reversed().prefix { $0 != "/" }.reversed())
+        var name: Substring {
+            var name = text[...]
+            var rest = name
+            while let character = rest.popFirst() {
+                if character == "/" { name = rest }
+            }
+            return name
         }
 
         var ancestry: Set<Self> {

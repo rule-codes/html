@@ -15,7 +15,7 @@
             let books = HTML.Page.Ledger.Books(site, ledgers)
             let styles = site.text(site.style).map { HTML.Page.Ledger.Style($0).faults(site.pairs) } ?? [.missing(site.style)]
             let security = HTML.Page.Ledger.Security.fault(site.text("/.well-known/security.txt"), at: now)
-            let feeds = site.files.filter { $0.key.name == "appcast.xml" }.sorted { $0.key < $1.key }
+            let feeds = site.files.lazy.filter { $0.key.name == "appcast.xml" }.sorted { $0.key < $1.key }
                 .compactMap { HTML.Page.Ledger.Feed.fault($0.key, String(decoding: $0.value, as: UTF8.self), in: site) }
             self.init(
                 measures: books.measures,
