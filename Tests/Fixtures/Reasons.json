@@ -147,13 +147,6 @@
     "writer": 9631
   },
   {
-    "place": "Sources/HTML/HTML.Script.Filled.swift WHATWG.HTML.Script.Text.init comparison",
-    "digest": "66d9482862b70a35",
-    "claim": "unnoticeable",
-    "reason": "The count only decides whether the text is copied as it is or byte by byte with each less-than sign escaped, and how much room is reserved. JSON always holds a byte other than a less-than sign, so the changed count is never 0 and the second way runs, which gives the same text for every input. Job 10278 takes this code away.",
-    "writer": 9631
-  },
-  {
     "place": "Sources/HTML/HTML.Style.Rule.Context.swift scoped unseen",
     "digest": "1eca25a44d4e45f4-2334cf5138235768",
     "claim": "safe",
