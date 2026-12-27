@@ -206,9 +206,6 @@ extension WHATWG.HTML.Input.Element {
                 .readonly(week.readonly)
                 .step(week.step)
                 .required(week.required)
-
-        case .datetime:
-            input
         }
     }
 }
