@@ -281,7 +281,11 @@ extension `HTML.Chunks Tests` {
 
     @Test func `cancellation in the head of a page ends the page`() async {
         let task = Task { () -> Bool in
-            let page = HTML.Document { tag("p") { "x" } } head: { Cancelling() }
+            let page = HTML.Document {
+                tag("p") { "x" }
+            } head: {
+                Cancelling()
+            }
             do throws(Renderer.Document.Rendering.Failure) {
                 _ = try await HTML.Chunks(page).makeAsyncIterator().next()
                 return false
