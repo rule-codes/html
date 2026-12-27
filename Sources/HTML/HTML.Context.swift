@@ -269,6 +269,7 @@ extension HTML.Context {
     }
 
     private mutating func write(_ units: borrowing Span<Byte>) {
+        guard !units.isEmpty else { return }
         units.withUnsafeBufferPointer { unsafe bytes.append(contentsOf: $0) }
     }
 }
