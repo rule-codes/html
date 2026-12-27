@@ -43,7 +43,13 @@
 
         @Test
         func `a bar opens the sidebar, and holds its title and what trails it`() throws {
-            let strip = try String(HTML.Site.Bar.Strip(open: "Open") { HTML.b { "Title" } } trailing: { HTML.i { "End" } })
+            let strip = try String(
+                HTML.Site.Bar.Strip(open: "Open") {
+                    HTML.b { "Title" }
+                } trailing: {
+                    HTML.i { "End" }
+                }
+            )
             #expect(
                 strip
                     == #"<header class="site-bar"><button class="site-icon site-burger" type="button" data-site-side aria-label="Open" aria-controls="site-side" aria-expanded="false">"#
@@ -76,7 +82,13 @@
 
         @Test
         func `a shell closes its sidebar with a click beside it`() throws {
-            let shell = try String(HTML.Site.Frame.Shell(close: "Close") { HTML.nav { "Side" } } content: { HTML.p { "Page" } })
+            let shell = try String(
+                HTML.Site.Frame.Shell(close: "Close") {
+                    HTML.nav { "Side" }
+                } content: {
+                    HTML.p { "Page" }
+                }
+            )
             #expect(shell.hasPrefix(#"<div class="site-shell" id="site-shell"><script>"#))
             #expect(
                 shell.contains(

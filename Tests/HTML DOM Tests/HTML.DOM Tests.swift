@@ -339,6 +339,39 @@
         }
 
         @Test
+        func `an element that stays but stops listening loses its listener`() {
+            let memory = HTML.DOM.Memory()
+            let model = Model()
+            HTML.DOM.mount(in: "#app", host: memory.host) {
+                if model.done {
+                    HTML.button { "+" }
+                } else {
+                    HTML.button { "+" }.on(.click) { model.count += 1 }
+                }
+            }
+            let button = memory.first("button")
+            model.done = true
+            HTML.DOM.Loop.tick()
+            #expect(memory.first("button") === button)
+            #expect(button.listeners.isEmpty)
+            #expect(HTML.DOM.Runtime.shared.listeners == 0)
+        }
+
+        @Test
+        func `two mounts that change together ask for one tick, which renders both`() {
+            let first = HTML.DOM.Memory()
+            let second = HTML.DOM.Memory()
+            let model = Model()
+            HTML.DOM.mount(in: "#a", host: first.host) { Counter(model: model) }
+            HTML.DOM.mount(in: "#b", host: second.host) { Counter(model: model) }
+            model.count = 1
+            #expect(first.scheduled + second.scheduled == 1)
+            HTML.DOM.Loop.tick()
+            #expect(first.html == "<div><p>Count: 1</p><button>+</button></div>")
+            #expect(second.html == first.html)
+        }
+
+        @Test
         func `an element listens alone, and its neighbour does not`() {
             let memory = HTML.DOM.Memory()
             HTML.DOM.mount(in: "#app", host: memory.host) {
