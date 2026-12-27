@@ -13,9 +13,11 @@
 
             public var target: () -> HTML.DOM.Target
 
-            public var elapsed: () -> Duration = { .zero }
+            @Default({ Duration.zero })
+            public let elapsed: () -> Duration
 
-            public var timer: (Duration, Int32) -> Void = { _, _ in }
+            @Default({ (_: Duration, _: Int32) in })
+            public let timer: (Duration, Int32) -> Void
         }
     }
 
