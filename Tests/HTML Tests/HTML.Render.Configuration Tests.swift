@@ -31,7 +31,7 @@ import WHATWG_HTML
 
     @Test func `a bound configuration rules the rendering inside the binding`() throws {
         let view = HTML.Document { tag("div") { "x" }.inline(style: "color", "red") }
-        let inside = try HTML.Render.Configuration.$current.withValue(.email) { () throws(HTML.Render.Configuration.Error) in
+        let inside = try HTML.Render.Configuration.$current.withValue(.email) {
             try String(view)
         }
         let outside = try String(view)

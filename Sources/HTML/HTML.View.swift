@@ -30,13 +30,6 @@ extension HTML.View {
     }
 }
 
-extension HTML.View where Body == Never {
-
-    public var body: Never {
-        fatalError("Body is Never and must not be accessed.")
-    }
-}
-
 extension HTML.View {
 
     public func attribute(_ name: String, _ value: String? = "") -> HTML._Attributes<Self> {
