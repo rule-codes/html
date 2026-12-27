@@ -50,6 +50,12 @@
         }
 
         @Test
+        func `an option without art of its own has an empty art box before its name`() throws {
+            let plain = try String(HTML.Site.Finder.Option("/g", name: "Gamma"))
+            #expect(plain.contains(#"<span class="site-fart"></span><span class="site-ftext">"#))
+        }
+
+        @Test
         func `the frame's view is found by its id`() {
             #expect(HTML.Site.Frame.View<HTML.Empty>.id == "site-shell")
         }
