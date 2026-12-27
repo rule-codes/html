@@ -43,10 +43,7 @@ extension HTML.Style {
 extension HTML.Style.Rule {
 
     public var propertyName: String {
-        if let colonIndex = declaration.firstIndex(of: ":") {
-            return String(declaration[..<colonIndex])
-        }
-        return declaration
+        String(declaration.prefix { $0 != ":" })
     }
 }
 

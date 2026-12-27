@@ -88,6 +88,11 @@
                 #expect(Self.found("a{}url(", type: "text/css").isEmpty)
                 #expect(Self.found("<p>a</p><script", type: "text/html").isEmpty)
             }
+
+            @Test(arguments: [("url(b)", true), (" url(b)", true), (":URL(b)", true), ("hurl(b)", false), ("Zurl(b)", false), ("9url(b)", false), ("_url(b)", false), ("@importurl(b)", false)])
+            func `an address is read where the word url starts`(sheet: String, isRead: Bool) {
+                #expect(Self.found(sheet, type: "text/css") == (isRead ? ["https://example.com/a/b"] : []))
+            }
         }
     }
 #endif

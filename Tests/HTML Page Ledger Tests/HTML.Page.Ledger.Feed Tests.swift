@@ -69,6 +69,17 @@
             #expect(problems(current: nil, latest: nil, feed: feed).isEmpty)
         }
 
+        @Test func `the feeds of a site are read in the order of their paths`() {
+            let files: [HTML.Page.Ledger.Path: String] = ["/c/appcast.xml": Self.feed, "/a/appcast.xml": Self.feed, "/b/appcast.xml": Self.feed]
+            #expect(
+                Fixture.problems(Fixture.site(files: files)) == [
+                    .feed(.unbuilt("/a/appcast.xml", newest: "/a/Lantern-1.0.2.zip")),
+                    .feed(.unbuilt("/b/appcast.xml", newest: "/b/Lantern-1.0.2.zip")),
+                    .feed(.unbuilt("/c/appcast.xml", newest: "/c/Lantern-1.0.2.zip")),
+                ]
+            )
+        }
+
         @Test func `a feed without an archive passes`() {
             #expect(problems(current: nil, latest: nil, feed: "<rss><channel/></rss>").isEmpty)
         }

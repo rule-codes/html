@@ -100,21 +100,19 @@
 
         static func styles(_ text: Swift.String) -> [WHATWG.URL.Reference] {
             var found: [WHATWG.URL.Reference] = []
-            var rest = Swift.Array(text.utf8)[...]
+            var rest = Swift.ArraySlice(text.utf8)
             var previous: UInt8?
             while let byte = rest.first {
                 if Self.starts(after: previous), let argument = Self.match("url(", in: rest) {
                     let inner = argument.prefix { $0 != UInt8(ascii: ")") }
                     let trimmed = Self.unquoted(Swift.String(decoding: inner, as: UTF8.self))
                     if !trimmed.isEmpty, !trimmed.hasPrefix("data:") { found.append(WHATWG.URL.Reference(trimmed)) }
-                    previous = inner.last ?? UInt8(ascii: "(")
                     rest = argument.dropFirst(inner.count)
                 } else if let argument = Self.match("@import", in: rest) {
                     var name = argument.drop { $0 == UInt8(ascii: " ") }
                     if let quote = name.popFirst(), quote == UInt8(ascii: "\"") || quote == UInt8(ascii: "'") {
                         let inner = name.prefix { $0 != quote }
                         found.append(WHATWG.URL.Reference(Swift.String(decoding: inner, as: UTF8.self)))
-                        previous = inner.last ?? quote
                         rest = name.dropFirst(inner.count)
                     } else {
                         previous = UInt8(ascii: "t")
@@ -139,7 +137,7 @@
         }
 
         static func unscripted(_ text: Swift.String) -> Swift.String {
-            var rest = Swift.Array(text.utf8)[...]
+            var rest = Swift.ArraySlice(text.utf8)
             var kept: [UInt8] = []
             while let byte = rest.popFirst() {
                 if byte == UInt8(ascii: "<"), var script = Self.match("script", in: rest) {

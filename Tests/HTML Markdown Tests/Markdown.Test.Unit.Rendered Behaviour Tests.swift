@@ -42,6 +42,16 @@
         }
     }
 
+    private struct Around: HTML.View {
+        let element: Markdown.HTML.Render.Rendering.Action
+        var body: Never { fatalError("rendering is performed by _render") }
+
+        static func _render(_ view: borrowing Self, context: inout Renderer::Renderer.Document.Context) {
+            context.splice([.text("a"), view.element, .text("b")])
+            context.splice([])
+        }
+    }
+
     extension `Markdown Tests`.Test.Unit {
         @Suite
         struct `Rendered Behaviour` {
@@ -118,6 +128,9 @@
                         == [.text("a"), .class(add: "c"), .text("x"), .text("b"), .class(add: "c"), .text("x"), .text("c")]
                 )
                 #expect(two.prefix == [.text("a")] && two.suffix == [.text("c")])
+                let element = Markdown.HTML.Render.Rendering.Action.push(.element(tagName: "b", isBlock: false, isVoid: false, isPreElement: false))
+                let around = Markdown.HTML.Render.Rendering.Frame { Around(element: element) }
+                #expect(around.applying(children: content, attributes: attributes) == [.text("a"), .class(add: "c"), element, .text("b"), .text("x")])
             }
 
             @Test
@@ -137,6 +150,12 @@
                             + #"<tr><td align="left">5</td><td align="center">6</td><td align="right">7</td><td>8</td></tr></tbody></table>"#
                     )
                 )
+            }
+
+            @Test
+            func `what follows a table stands after it`() throws {
+                #expect(try Self.html("| a |\n|---|\n| b |\n\nc").contains("<td>b</td></tr></tbody></table><p "))
+                #expect(try Self.html("| a |\n|---|\n\nc").contains("<th>a</th></tr></thead></table><p "))
             }
 
             @Test
