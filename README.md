@@ -258,7 +258,6 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 ### HTML_DOM
 
 - `WHATWG.HTML.DOM` (enum)
-- `WHATWG.HTML.DOM.Batch` (struct)
 - `WHATWG.HTML.DOM.Host` (struct)
 - `WHATWG.HTML.DOM.Key` (struct)
 - `WHATWG.HTML.DOM.Live` (class)

@@ -180,7 +180,7 @@
             var children: [HTML.DOM.Live] = []
             children.reserveCapacity(virtuals.count)
             var anchor: HTML.DOM.Node? = nil
-            for (virtual, placement) in zip(virtuals, difference.placements).reversed() {
+            for (virtual, placement) in zip(virtuals.reversed(), difference.placements.reversed()) {
                 let live: HTML.DOM.Live
                 if let kept = placement.source.flatMap({ old[at: $0] }) {
                     live = kept
@@ -192,7 +192,8 @@
                 children.append(live)
                 anchor = live.node
             }
-            parent.children = children.reversed()
+            children.reverse()
+            parent.children = children
         }
     }
 #endif
