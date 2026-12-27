@@ -13,17 +13,25 @@
               const f = d.getElementById("site-finder");
               if (!f || !f.showModal) return;
               const q = f.querySelector("input[type=search]"), body = f.querySelector(".site-fbody"), told = f.querySelector("[role=status]");
-              const list = f.querySelector("[role=listbox]"), note = f.querySelector(".site-fnone"), before = f.querySelector(".site-fbefore"), heading = f.querySelector(".site-frecent");
+              const list = f.querySelector("[role=listbox]"), note = f.querySelector(".site-fnone"), line = f.querySelector(".site-fline"), before = f.querySelector(".site-fbefore"), heading = f.querySelector(".site-frecent");
               const kept = "site-finder-recent", pause = 100, patience = 1000;
               let rows = [], chosen = -1, loading = null;
               let asked = 0, applied = 0, pending = null, answered = null, failed = null, timer = 0, waiting = 0;
               const words = () => q.value.replace(/\u00ad/g, "").trim();
+              const tell = (text) => { if (told.textContent !== text) told.textContent = text; };
               const say = (text) => {
                 note.textContent = text;
                 note.hidden = !text;
-                if (told.textContent !== text) told.textContent = text;
+                tell(text);
               };
-              const unavailable = () => say(note.getAttribute("data-unavailable"));
+              const head = (text) => {
+                line.textContent = text;
+                line.hidden = !text;
+              };
+              const unavailable = () => {
+                head("");
+                say(note.getAttribute("data-unavailable"));
+              };
               const get = (w) => {
                 const src = body.getAttribute("data-src");
                 const url = w ? src + (src.includes("?") ? "&" : "?") + encodeURIComponent(q.getAttribute("name")) + "=" + encodeURIComponent(w) : src;
@@ -93,6 +101,7 @@
                 const found = heading ? recalled().map(recent) : [];
                 if (heading) heading.hidden = !found.length;
                 show(found, -1);
+                head("");
                 say("");
               };
               const load = () => loading || (loading = get("").then((part) => {
@@ -126,11 +135,12 @@
                     answered = w;
                     const found = [...part.querySelectorAll(".site-fopt")], none = part.querySelector(".site-fnone");
                     found.forEach((o) => marked(o, w));
+                    const lead = part.querySelector(".site-fline"), text = lead ? lead.textContent : "";
+                    head(text);
+                    // The line is told before the first row is chosen, so that it is heard before the rows.
+                    say(found.length || text || !none ? "" : none.textContent);
+                    if (text) tell(text);
                     show(found, 0);
-                    // A heading the answer brings stands above its rows.
-                    const lead = part.querySelector(".site-fhd");
-                    if (lead) list.prepend(lead);
-                    say(found.length || !none ? "" : none.textContent);
                   } else {
                     answered = null;
                     failed = w;

@@ -318,6 +318,19 @@
         }
 
         @Test
+        func `A line of an answer stands above its rows, escaped, and takes the place of the nothing text`() throws {
+            let rows = try String(
+                HTML.Site.Finder.Answer(words: "nmae", none: "Nothing found", line: "No <nmae>. Nearest:") {
+                    HTML.Site.Finder.Option("/a", name: "name") { HTML.Empty() }
+                }
+            )
+            #expect(rows.hasPrefix(#"<div data-site-finder-answer="nmae"><p class="site-fline">No &lt;nmae&gt;. Nearest:</p><a class="site-fopt""#))
+            #expect(!rows.contains("Nothing found"))
+            let bare = try String(HTML.Site.Finder.Answer(words: "zz", none: "Nothing found", line: "Try fewer words.") { HTML.Empty() })
+            #expect(bare == #"<div data-site-finder-answer="zz"><p class="site-fline">Try fewer words.</p></div>"#)
+        }
+
+        @Test
         func `The finder's list is empty until the panel asks, and recent items have a place only when the site sets them`() throws {
             var finder = `Site Tests`.finder
             let dialog = try String(HTML.Site.Finder.View(finder))
@@ -352,7 +365,7 @@
             let script = HTML.Site.Finder.Script.source.rawValue
             for name in [HTML.Site.Finder.id, "[" + HTML.Site.Finder.hook + "]"]
                 + [
-                    HTML.Site.Class.fbody, HTML.Site.Class.fbefore, HTML.Site.Class.frecent, HTML.Site.Class.fnone,
+                    HTML.Site.Class.fbody, HTML.Site.Class.fbefore, HTML.Site.Class.frecent, HTML.Site.Class.fnone, HTML.Site.Class.fline,
                     HTML.Site.Class.fopt, HTML.Site.Class.fclose,
                 ].map({ "." + $0.rawValue })
             {

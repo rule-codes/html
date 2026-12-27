@@ -829,6 +829,12 @@
                     .color(.variable(HTML.Theme.Variable.soft))
                     .fontSize(.px(14))
             }
+            W3C.CSS.Rule(W3C.CSS.Selector.class(HTML.Site.Class.fline)) {
+                $0.margin(.px(0))
+                    .padding(.verticalHorizontal(.px(4), .px(8)))
+                    .color(.variable(HTML.Theme.Variable.soft))
+                    .fontSize(.px(14))
+            }
             W3C.CSS.Rule(W3C.CSS.Selector.class(HTML.Site.Class.fkeys)) {
                 $0.display(.flex)
                     .gap(.px(16))

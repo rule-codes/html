@@ -45,6 +45,9 @@
                             .class(HTML.Site.Class.frecent)
                             .attribute("hidden", "")
                     }
+                    HTML.p { HTML.Empty() }
+                        .class(HTML.Site.Class.fline)
+                        .attribute("hidden", "")
                     HTML.div { HTML.Empty() }
                         .attribute("id", HTML.Site.Finder.list)
                         .attribute("role", "listbox")

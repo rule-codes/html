@@ -99,6 +99,7 @@
         public static let frecent: HTML.Class.Name = "site-frecent"
         public static let fbefore: HTML.Class.Name = "site-fbefore"
         public static let fnone: HTML.Class.Name = "site-fnone"
+        public static let fline: HTML.Class.Name = "site-fline"
         public static let ftext: HTML.Class.Name = "site-ftext"
         public static let fkind: HTML.Class.Name = "site-fkind"
         public static let fopt: HTML.Class.Name = "site-fopt"

@@ -42,15 +42,18 @@
                 )
             }
 
-            static func answer(_ words: String, _ addresses: [String], kind: String? = "Page") throws -> String {
+            static func answer(_ words: String, _ addresses: [String], kind: String? = "Page", line: String? = nil) throws -> String {
                 try String(
-                    HTML.Site.Finder.Answer(words: words, none: "Nothing matches.") {
+                    HTML.Site.Finder.Answer(words: words, none: "Nothing matches.", line: line) {
                         addresses.map { address in
                             HTML.Site.Finder.Option(address, name: "Name of " + address, note: "A note", kind: kind)
                         }
                     }
                 )
             }
+
+            static let above =
+                "[dialog.querySelector('.site-fline').textContent, dialog.querySelector('.site-fline').hidden, dialog.querySelector('.site-fnone').textContent]"
 
             static func start() throws -> String {
                 try String(HTML.Site.Finder.Start { HTML.p { "Go to" } })
@@ -238,18 +241,47 @@
             }
 
             @Test
-            func `A heading an answer brings stands above its rows, and the first row is chosen`() throws {
+            func `A line an answer brings stands above its rows and is told, and the next answer replaces both`() throws {
                 let panel = try Tests.panel(Tests.finder())
-                let answer = try String(
-                    HTML.Site.Finder.Answer(words: "nmae", none: "Nothing matches.") {
-                        HTML.Site.Finder.Heading("Nearest:")
-                        HTML.Site.Finder.Option("/a", name: "name", kind: "Page")
-                    }
-                )
                 panel.evaluateScript("type('nmae'); advance(100)")
-                panel.evaluateScript("respond(1, \(Tests.quoted(answer)))")
-                #expect(Tests.read(panel, "dialog.querySelector('[role=listbox]').children.map((n) => n.textContent)") == #"["Nearest:","namePage"]"#)
+                panel.evaluateScript("respond(1, \(Tests.quoted(try Tests.answer("nmae", ["/a"], line: #"No "nmae" <here>. Nearest:"#))))")
+                #expect(Tests.read(panel, Tests.above) == #"["No \"nmae\" <here>. Nearest:",false,""]"#)
+                #expect(Tests.read(panel, "[said(), listed(), selected()]") == #"["No \"nmae\" <here>. Nearest:",["/a"],["/a"]]"#)
+                panel.evaluateScript("type('name'); advance(100)")
+                panel.evaluateScript("respond(2, \(Tests.quoted(try Tests.answer("name", ["/b"]))))")
+                #expect(Tests.read(panel, Tests.above) == #"["",true,""]"#)
+                #expect(Tests.read(panel, "[said(), listed()]") == #"["",["/b"]]"#)
+            }
+
+            @Test
+            func `The arrows and Return pass the line by, and it is never a recent item`() throws {
+                let panel = try Tests.panel(Tests.finder(recent: "Recent"))
+                panel.evaluateScript("type('nmae'); advance(100)")
+                panel.evaluateScript("respond(1, \(Tests.quoted(try Tests.answer("nmae", ["/a", "/b"], line: "Nearest:"))))")
+                panel.evaluateScript("press('ArrowDown'); press('ArrowDown')")
                 #expect(Tests.read(panel, "selected()") == #"["/a"]"#)
+                panel.evaluateScript("press('ArrowUp'); press('Enter'); dialog.querySelector('.site-fline').click(); type('')")
+                #expect(Tests.read(panel, "[opened, listed()]") == #"[["/b"],["/b"]]"#)
+                #expect(Tests.read(panel, Tests.above) == #"["",true,""]"#)
+            }
+
+            @Test
+            func `An answer with a line and no rows shows the line and not the nothing text`() throws {
+                let panel = try Tests.panel(Tests.finder())
+                panel.evaluateScript("type('zz'); advance(100)")
+                panel.evaluateScript("respond(1, \(Tests.quoted(try Tests.answer("zz", [], line: "Try fewer words."))))")
+                #expect(Tests.read(panel, Tests.above) == #"["Try fewer words.",false,""]"#)
+                #expect(Tests.read(panel, "said()") == #""Try fewer words.""#)
+            }
+
+            @Test
+            func `An answer that arrives out of order brings no line`() throws {
+                let panel = try Tests.panel(Tests.finder())
+                panel.evaluateScript("type('a'); advance(100); type('ab'); advance(100)")
+                panel.evaluateScript("respond(2, \(Tests.quoted(try Tests.answer("ab", ["/new"]))))")
+                panel.evaluateScript("respond(1, \(Tests.quoted(try Tests.answer("a", ["/old"], line: "Nearest:"))))")
+                #expect(Tests.read(panel, Tests.above) == #"["",true,""]"#)
+                #expect(Tests.read(panel, "listed()") == #"["/new"]"#)
             }
 
             @Test
