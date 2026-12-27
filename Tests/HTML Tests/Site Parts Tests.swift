@@ -151,6 +151,17 @@
         }
 
         @Test
+        func `A select sends the chosen option's value under its name`() throws {
+            let select = try String(
+                HTML.Site.Select("Status", name: "status", options: [.init("Found", value: "found"), .init("Listed", value: "listed")], chosen: "listed")
+            )
+            #expect(select.contains(#"<label for="status">Status</label>"#))
+            #expect(select.contains(#"<select class="site-entry" id="status" name="status">"#))
+            #expect(select.contains(#"<option value="found">Found</option>"#))
+            #expect(select.contains(#"<option value="listed" selected="selected">Listed</option>"#))
+        }
+
+        @Test
         func `A paragraph input is a text area with its limit`() throws {
             let input = try String(HTML.Site.Input("Note", name: "note", kind: .paragraph(limit: 500), requirement: .optional))
             #expect(input.contains("<textarea"))
