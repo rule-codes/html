@@ -73,7 +73,7 @@
                 + #"<button class="site-fclose" type="button" aria-label="Close">"# + (try String(HTML.Site.Glyph.close)) + "</button></form>"
                 + #"<div class="site-fbody" data-src="/find.json">"#
                 + (try String(HTML.Site.Finder.Heading("Recent").class(HTML.Site.Class.frecent).attribute("hidden", "")))
-                + #"<div id="site-finder-list" role="listbox" aria-labelledby="site-finder"></div><p class="site-fnone" data-unavailable="Down" hidden></p><div class="site-fbefore"></div></div>"#
+                + #"<p class="site-fline" hidden></p><div id="site-finder-list" role="listbox" aria-labelledby="site-finder"></div><p class="site-fnone" data-unavailable="Down" hidden></p><div class="site-fbefore"></div></div>"#
                 + #"<div class="site-unseen" role="status"></div>"#
                 + #"<div class="site-fkeys"><span><kbd>↑</kbd> <kbd>↓</kbd> move</span><span><kbd>↩</kbd> open</span><span><kbd>esc</kbd> shut</span></div></dialog>"#
             #expect(view.hasPrefix(expected))

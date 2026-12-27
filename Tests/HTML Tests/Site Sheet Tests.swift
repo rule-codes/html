@@ -320,6 +320,7 @@
             .site-fopt[aria-selected="true"] .site-fkind{color:var(--on-ink)}
             .site-fopt[aria-selected="true"] .site-fart{background:var(--page)}
             .site-fnone{margin:0px;padding:12px 8px;color:var(--soft);font-size:14px}
+            .site-fline{margin:0px;padding:4px 8px;color:var(--soft);font-size:14px}
             .site-fkeys{display:flex;gap:16px;padding:10px 20px;border-top:1px solid var(--line);font-size:12px;color:var(--soft)}
             @media (max-width: 760px){.site-finder{margin-top:8vh}
             .site-fkeys{display:none}
