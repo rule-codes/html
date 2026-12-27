@@ -261,13 +261,11 @@ extension HTML.Context {
     private mutating func write(escaping string: String, quotes: Bool) {
         var string = string
         string.withUTF8 { utf8 in
-            let raw = UnsafeRawBufferPointer(utf8)
-            let count = utf8.count
             var written = 0
             var index = 0
-            while index < count {
+            while index < utf8.count {
                 let entity: [Byte]
-                switch unsafe raw[index] {
+                switch unsafe utf8[index] {
                 case 0x26: entity = .html.ampersand
                 case 0x3C: entity = .html.lt
                 case 0x3E: entity = .html.gt
@@ -282,7 +280,7 @@ extension HTML.Context {
                 index += 1
                 written = index
             }
-            unsafe write(utf8: UnsafeBufferPointer(rebasing: utf8[written..<count]))
+            unsafe write(utf8: UnsafeBufferPointer(rebasing: utf8[written...]))
         }
     }
 }

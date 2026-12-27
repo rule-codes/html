@@ -59,10 +59,11 @@
     enum `HTML.DOM Tests` {}
 
     extension `HTML.DOM Tests` {
+        @MainActor
         @Suite(.serialized)
         struct `A mounted view renders once and patches only what changed` {
             init() {
-                unsafe HTML.DOM.Runtime.shared.unmount()
+                HTML.DOM.Runtime.shared.unmount()
             }
         }
     }
@@ -87,7 +88,7 @@
             memory.fire(.click, on: memory.first("button"))
             #expect(model.count == 1)
             #expect(memory.scheduled == 1)
-            unsafe HTML.DOM.Loop.tick()
+            HTML.DOM.Loop.tick()
             #expect(memory.html == "<div><p>Count: 1</p><button>+</button></div>")
             #expect(memory.operations - before == 1)
         }
@@ -100,7 +101,7 @@
             model.count = 5
             model.count = 6
             #expect(memory.scheduled == 1)
-            unsafe HTML.DOM.Loop.tick()
+            HTML.DOM.Loop.tick()
             #expect(mount.renders == 2)
             #expect(memory.html == "<div><p>Count: 6</p><button>+</button></div>")
         }
@@ -110,7 +111,7 @@
             let memory = HTML.DOM.Memory()
             let model = Model()
             let mount = HTML.DOM.mount(in: "#app", host: memory.host) { Counter(model: model) }
-            unsafe HTML.DOM.Loop.tick()
+            HTML.DOM.Loop.tick()
             #expect(mount.renders == 1)
             #expect(memory.flushes == 1)
         }
@@ -132,7 +133,7 @@
             let before = memory.first("ul").children
             let operations = memory.operations
             model.rows = [3, 1, 2]
-            unsafe HTML.DOM.Loop.tick()
+            HTML.DOM.Loop.tick()
             let after = memory.first("ul").children
             #expect(memory.html == "<ul><li>3</li><li>1</li><li>2</li></ul>")
             #expect(after[0] === before[2])
@@ -148,7 +149,7 @@
             HTML.DOM.mount(in: "#app", host: memory.host) { Rows(model: model) }
             let three = memory.first("ul").children[2]
             model.rows = [3, 4]
-            unsafe HTML.DOM.Loop.tick()
+            HTML.DOM.Loop.tick()
             #expect(memory.html == "<ul><li>3</li><li>4</li></ul>")
             #expect(memory.first("ul").children[0] === three)
         }
@@ -161,7 +162,7 @@
             let inputs = memory.first("div").children
             memory.fire(.input, on: inputs[0], target: HTML.DOM.Target(value: "Grace"))
             memory.fire(.change, on: inputs[1], target: HTML.DOM.Target(checkedness: .checked))
-            unsafe HTML.DOM.Loop.tick()
+            HTML.DOM.Loop.tick()
             #expect(model.name == "Grace")
             #expect(model.done)
             #expect(memory.first("p").children.first?.data == "Grace done")
@@ -177,10 +178,10 @@
             let button = memory.first("button")
             for _ in 0..<3 {
                 memory.fire(.click, on: button)
-                unsafe HTML.DOM.Loop.tick()
+                HTML.DOM.Loop.tick()
             }
             #expect(model.count == 3)
-            #expect(unsafe HTML.DOM.Runtime.shared.listeners == 1)
+            #expect(HTML.DOM.Runtime.shared.listeners == 1)
             #expect(button.listeners.count == 1)
         }
 

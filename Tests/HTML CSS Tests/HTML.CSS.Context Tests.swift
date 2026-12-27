@@ -62,7 +62,7 @@
             #expect(scheme.map { $0?.map(\.declaration.description) } == [["display:block", "display:none"], ["display:block", "display:none"]])
         }
 
-        private func declared(_ view: some HTML.View) -> [HTML.Style.Declared]? {
+        private func declared(_ view: sending some HTML.View) -> [HTML.Style.Declared]? {
             (view as? any HTML.Declared)?.declared
         }
     }

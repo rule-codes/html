@@ -10,11 +10,12 @@
             public let next: HTML.Site.Link?
 
             public init(_ cards: [Card], from offset: Cardinal = .zero, name: String = "cards", more: String = "More", address: (Cardinal) -> String) {
-                let start = Swift.min(Int(clamping: offset), cards.count)
-                let end = start + Swift.min(Self.size, cards.count - start)
+                let shown = cards.dropFirst(Int(clamping: offset)).prefix(Self.size)
                 self.name = name
-                self.cards = Array(cards[start..<end])
-                self.next = end < cards.count ? .init(more, to: address(Cardinal(UInt(end)))) : nil
+                self.cards = Array(shown)
+                self.next =
+                    shown.endIndex < cards.endIndex
+                    ? .init(more, to: address(Cardinal(UInt(bitPattern: shown.endIndex)))) : nil
             }
         }
     }

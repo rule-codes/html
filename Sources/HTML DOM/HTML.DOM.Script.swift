@@ -24,7 +24,7 @@
                   const view = new DataView(memory.buffer, pointer, count);
                   let at = 0;
                   const int = () => { const value = view.getInt32(at, true); at += 4; return value; };
-                  const string = () => { const length = int(); const value = decoder.decode(bytes.subarray(at, at + length)); at += length; return value; };
+                  const string = () => { const length = Number(view.getBigInt64(at, true)); at += 8; const value = decoder.decode(bytes.subarray(at, at + length)); at += length; return value; };
                   while (at < count) {
                     switch (bytes[at++]) {
                       case 1: { const id = int(); nodes[id] = document.createElement(string()); break; }

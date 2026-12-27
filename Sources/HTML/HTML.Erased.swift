@@ -4,8 +4,7 @@ import WHATWG_HTML
 
 extension HTML {
 
-    // SAFETY: renderInto is a non-Sendable closure that captures only a HTML.View value and is called only by the render that owns this view
-    public struct Erased: HTML.View, @unchecked Sendable {
+    public struct Erased: HTML.View {
         let renderInto: (inout Renderer.Document.Context) -> Void
 
         public init<T: HTML.View>(_ base: T) {
@@ -20,7 +19,6 @@ extension HTML {
 
 extension HTML.Erased {
     public typealias Body = Never
-    public var body: Never { Self.unrendered }
 
     public static func _render(
         _ view: borrowing HTML.Erased,

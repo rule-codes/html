@@ -13,8 +13,6 @@
     }
 
     extension Markdown.HTML.Render.Rendering.Frame.Placeholder {
-        public var body: Never { fatalError("rendering is performed by _render") }
-
         public static func _render(
             _ view: borrowing Self,
             context: inout Renderer::Renderer.Document.Context

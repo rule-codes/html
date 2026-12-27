@@ -22,34 +22,29 @@
         }
 
         static func nested(_ declared: [HTML.Style.Declared]) -> [W3C.CSS.Rule] {
-            struct Context: Hashable {
-                let atRule: HTML.Style.Rule.At?
-                let selector: HTML.Selector?
-                let pseudo: HTML.Pseudo?
-            }
-            var groups: [(context: Context, declarations: [W3C.CSS.Declaration])] = []
-            var indices: [Context: Int] = [:]
+            var contexts: [HTML.Style.Rule.Context] = []
+            var groups: [HTML.Style.Rule.Context: [W3C.CSS.Declaration]] = [:]
             for item in declared {
-                let context = Context(atRule: item.atRule, selector: item.selector, pseudo: item.pseudo)
-                if let index = indices[context] {
-                    groups[index].declarations.append(item.declaration)
-                } else {
-                    indices[context] = groups.count
-                    groups.append((context, [item.declaration]))
-                }
+                let context = HTML.Style.Rule.Context(atRule: item.atRule, selector: item.selector, pseudo: item.pseudo)
+                if groups[context] == nil { contexts.append(context) }
+                groups[context, default: []].append(item.declaration)
             }
-            return groups.map { context, declarations in
-                let qualified: W3C.CSS.Rule = .qualified(
-                    .init(
-                        (context.selector.map { String($0) + " " } ?? "") + "&" + (context.pseudo.map { String($0) } ?? ""),
-                        declarations
-                    )
+            return contexts.compactMap { context in
+                groups[context].map { Self.rule($0, in: context) }
+            }
+        }
+
+        private static func rule(_ declarations: [W3C.CSS.Declaration], in context: HTML.Style.Rule.Context) -> W3C.CSS.Rule {
+            let qualified: W3C.CSS.Rule = .qualified(
+                .init(
+                    (context.selector.map { String($0) + " " } ?? "") + "&" + (context.pseudo.map { String($0) } ?? ""),
+                    declarations
                 )
-                guard let atRule = context.atRule else { return qualified }
-                let (name, prelude) = Self.head(atRule)
-                let isUnqualified = context.selector == nil && context.pseudo == nil
-                return .at(.init(name, prelude, isUnqualified ? .declarations(declarations) : .rules([qualified])))
-            }
+            )
+            guard let atRule = context.enclosing else { return qualified }
+            let (name, prelude) = Self.head(atRule)
+            let isUnqualified = context.selector == nil && context.pseudo == nil
+            return .at(.init(name, prelude, isUnqualified ? .declarations(declarations) : .rules([qualified])))
         }
 
         static func head(_ atRule: HTML.Style.Rule.At) -> (name: String, prelude: String) {

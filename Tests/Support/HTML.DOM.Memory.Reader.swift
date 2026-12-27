@@ -38,7 +38,8 @@
         }
 
         public mutating func string() -> String {
-            let count = Int(int())
+            let low = UInt32(bitPattern: int())
+            let count = Int(int()) << 32 | Int(low)
             defer { at += count }
             return String(decoding: bytes[at..<(at + count)].map { UInt8(bitPattern: $0) }, as: UTF8.self)
         }

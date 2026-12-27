@@ -6,7 +6,7 @@
     import Testing
     import W3C_CSS_Values
 
-    private func style(_ view: some HTML.View) throws -> String {
+    private func style(_ view: sending some HTML.View) throws -> String {
         try String(HTML.Document { view })
     }
 

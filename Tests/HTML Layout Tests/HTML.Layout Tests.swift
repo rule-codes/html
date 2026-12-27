@@ -14,7 +14,7 @@
 
         @Suite
         struct Stack {
-            private static func css(_ document: some HTML.View) throws -> String {
+            private static func css(_ document: sending some HTML.View) throws -> String {
                 String(try String(HTML.Document { document }).filter { $0 != " " })
             }
 
@@ -46,7 +46,7 @@
 
         @Suite
         struct Grid {
-            private static func css(_ document: some HTML.View) throws -> String {
+            private static func css(_ document: sending some HTML.View) throws -> String {
                 String(try String(HTML.Document { document }).filter { $0 != " " })
             }
 

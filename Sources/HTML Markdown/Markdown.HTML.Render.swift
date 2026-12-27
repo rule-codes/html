@@ -34,8 +34,6 @@
     }
 
     extension Markdown.HTML.Render {
-        public var body: Never { fatalError("rendering is performed by _render") }
-
         private static let outerFrame = Rendering.Frame {
             WHATWG.HTML.ContentDivision.Element {
                 HTML.Layout.vertical(spacing: .rem(0.5)) {

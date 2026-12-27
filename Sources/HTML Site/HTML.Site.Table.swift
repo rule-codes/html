@@ -23,8 +23,8 @@
             HTML.table {
                 HTML.thead {
                     HTML.tr {
-                        heads.indices.map { index in
-                            HTML.th { heads[index] }
+                        heads.enumerated().map { index, head in
+                            HTML.th { head }
                                 .attribute("scope", "col")
                                 .attribute("class", numbers.contains(index) ? HTML.Site.Class.number.rawValue : nil)
                         }

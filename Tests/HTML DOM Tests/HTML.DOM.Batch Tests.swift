@@ -1,10 +1,11 @@
 #if Memory
     import Byte
-    import HTML_DOM
+    @testable import HTML_DOM
     import HTML_DOM_Test_Support
     import Testing
 
     extension `HTML.DOM Tests` {
+        @MainActor
         @Suite
         struct `A batch records DOM changes as one command buffer` {}
     }
@@ -78,9 +79,9 @@
             batch.insert(button, into: root, before: nil)
             memory.apply(batch.drain())
             var received: [Int32] = []
-            let dispatch = unsafe HTML.DOM.Loop.dispatch
-            defer { unsafe HTML.DOM.Loop.dispatch = dispatch }
-            unsafe HTML.DOM.Loop.dispatch = { received.append($0) }
+            let dispatch = HTML.DOM.Loop.dispatch
+            defer { HTML.DOM.Loop.dispatch = dispatch }
+            HTML.DOM.Loop.dispatch = { received.append($0) }
             memory.fire(.click, on: memory.first("button"))
             #expect(received == [7])
             batch.ignore(.click, 7, on: button)

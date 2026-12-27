@@ -31,7 +31,7 @@ extension HTML.View {
 
 extension HTML.View where Body == Never {
 
-    static var unrendered: Never {
+    public var body: Never {
         fatalError("Body is Never and must not be accessed.")
     }
 }

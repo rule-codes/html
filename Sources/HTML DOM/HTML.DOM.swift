@@ -7,6 +7,7 @@
 
     extension HTML.DOM {
 
+        @MainActor
         @discardableResult
         public static func mount<Content: HTML.View>(
             in selector: String,
@@ -18,6 +19,7 @@
             return mount
         }
 
+        @MainActor
         static func install<Content: HTML.View>(
             in selector: String,
             host: HTML.DOM.Host,
@@ -26,7 +28,7 @@
             let mount = HTML.DOM.Mount(selector: selector, host: host) { context in
                 context.render(content())
             }
-            unsafe HTML.DOM.Runtime.shared.install(mount)
+            HTML.DOM.Runtime.shared.install(mount)
             return mount
         }
     }
@@ -34,6 +36,7 @@
     #if arch(wasm32)
         extension HTML.DOM {
 
+            @MainActor
             @discardableResult
             public static func mount<Content: HTML.View>(
                 in selector: String,

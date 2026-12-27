@@ -49,6 +49,13 @@ extension HTML.Style.Rule.Context {
 
 extension HTML.Style.Rule.Context {
 
+    public func scoped<Result>(_ body: () -> Result) -> Result {
+        Self.$current.withValue(self, operation: body)
+    }
+}
+
+extension HTML.Style.Rule.Context {
+
     public func merging(with other: Self) -> Self {
         Self(
             atRule: self.enclosing.map { $0.joined(with: other.enclosing) } ?? other.enclosing,

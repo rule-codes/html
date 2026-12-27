@@ -9,6 +9,7 @@
 
     extension HTML.DOM {
 
+        @MainActor
         public final class Mount {
 
             let host: HTML.DOM.Host
@@ -23,7 +24,7 @@
 
             public private(set) var renders: Int
 
-            var dirty: Bool
+            let signal: HTML.DOM.Signal
 
             init(
                 selector: String,
@@ -39,7 +40,7 @@
                 self.root = HTML.DOM.Live(node: node, name: "#root", key: nil)
                 self.styles = [:]
                 self.renders = 0
-                self.dirty = true
+                self.signal = HTML.DOM.Signal(schedule: host.schedule)
             }
         }
     }
@@ -47,16 +48,16 @@
     extension HTML.DOM.Mount {
 
         public func update() {
-            dirty = false
+            signal.lower()
             renders += 1
             let sink = HTML.DOM.Sink(style: { self.register($0) })
-            let index = unsafe HTML.DOM.Runtime.shared.index(of: self)
+            let signal = self.signal
             Observer.Tracking.run(
                 {
                     var context = sink.context
                     render(&context)
                 },
-                onChange: { unsafe HTML.DOM.Runtime.shared.invalidate(index) }
+                onChange: { signal.raise() }
             )
             reconcile(root, sink.children)
             if !batch.isEmpty { host.flush(batch.drain()) }
@@ -91,7 +92,7 @@
         }
 
         func destroy(_ live: HTML.DOM.Live, detach: Bool) {
-            for listener in live.listeners { unsafe HTML.DOM.Runtime.shared.remove(listener.id) }
+            for listener in live.listeners { HTML.DOM.Runtime.shared.remove(listener.id) }
             for child in live.children { destroy(child, detach: false) }
             if detach { batch.remove(live.node) } else { batch.release(live.node) }
         }
@@ -139,30 +140,28 @@
             let host = self.host
             var kept: [(event: WHATWG.DOM.Event, id: Int32)] = []
             let old = live.listeners
-            var pool: [String: [Int]] = [:]
-            for index in old.indices.reversed() { pool[old[index].event.type, default: []].append(index) }
-            var taken = Set<Int>()
+            var pool: [String: [(event: WHATWG.DOM.Event, id: Int32)]] = [:]
+            for listener in old.reversed() { pool[listener.event.type, default: []].append(listener) }
+            var taken = Set<Int32>()
             for listener in listeners {
                 let handle = listener.handle
                 let handler: (Renderer.Document.Event) -> Void = { _ in
                     let target = host.target()
                     handle(Renderer.Document.Event(value: target.value, checked: target.checkedness == .checked))
                 }
-                if let index = pool[listener.name]?.popLast() {
-                    taken.insert(index)
-                    let reused = old[index]
-                    unsafe HTML.DOM.Runtime.shared.replace(reused.id, with: handler)
+                if let reused = pool[listener.name]?.popLast() {
+                    taken.insert(reused.id)
+                    HTML.DOM.Runtime.shared.replace(reused.id, with: handler)
                     kept.append(reused)
                 } else {
-                    let id = unsafe HTML.DOM.Runtime.shared.register(handler)
+                    let id = HTML.DOM.Runtime.shared.register(handler)
                     batch.listen(WHATWG.DOM.Event(listener.name), id, on: live.node)
                     kept.append((WHATWG.DOM.Event(listener.name), id))
                 }
             }
-            for index in old.indices where !taken.contains(index) {
-                let stale = old[index]
+            for stale in old where !taken.contains(stale.id) {
                 batch.ignore(stale.event, stale.id, on: live.node)
-                unsafe HTML.DOM.Runtime.shared.remove(stale.id)
+                HTML.DOM.Runtime.shared.remove(stale.id)
             }
             live.listeners = kept
         }
@@ -173,33 +172,27 @@
                 old: old.map { $0.key },
                 new: virtuals.map { $0.key }
             ) { from, to in
-                old[Int(bitPattern: from)].name == virtuals[Int(bitPattern: to)].name
+                old[at: from]?.name == virtuals[at: to]?.name
             }
-            for index in difference.removed {
-                destroy(old[Int(bitPattern: index)], detach: true)
+            for removed in difference.removed.compactMap({ old[at: $0] }) {
+                destroy(removed, detach: true)
             }
-            var children = [HTML.DOM.Live?](repeating: nil, count: virtuals.count)
+            var children: [HTML.DOM.Live] = []
+            children.reserveCapacity(virtuals.count)
             var anchor: HTML.DOM.Node? = nil
-            for index in virtuals.indices.reversed() {
+            for (virtual, placement) in zip(virtuals, difference.placements).reversed() {
                 let live: HTML.DOM.Live
-                switch difference.placements[index] {
-                case .kept(let source):
-                    live = old[Int(bitPattern: source)]
-                    patch(live, virtuals[index])
-
-                case .moved(let source):
-                    live = old[Int(bitPattern: source)]
-                    patch(live, virtuals[index])
-                    batch.insert(live.node, into: parent.node, before: anchor)
-
-                case .inserted:
-                    live = create(virtuals[index])
-                    batch.insert(live.node, into: parent.node, before: anchor)
+                if let kept = placement.source.flatMap({ old[at: $0] }) {
+                    live = kept
+                    patch(live, virtual)
+                } else {
+                    live = create(virtual)
                 }
-                children[index] = live
+                if !placement.isKept { batch.insert(live.node, into: parent.node, before: anchor) }
+                children.append(live)
                 anchor = live.node
             }
-            parent.children = children.compactMap { $0 }
+            parent.children = children.reversed()
         }
     }
 #endif

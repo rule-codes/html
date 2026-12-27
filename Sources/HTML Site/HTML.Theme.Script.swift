@@ -46,11 +46,11 @@
                 case 0x3C, 0x00...0x1F: text += unicodeEscape(UInt16(byte)).utf8
 
                 case 0xE2 where rest.starts(with: [0x80, 0xA8]):
-                    rest.removeFirst(2)
+                    rest = rest.dropFirst(2)
                     text += unicodeEscape(0x2028).utf8
 
                 case 0xE2 where rest.starts(with: [0x80, 0xA9]):
-                    rest.removeFirst(2)
+                    rest = rest.dropFirst(2)
                     text += unicodeEscape(0x2029).utf8
 
                 default: text.append(byte)
@@ -61,8 +61,7 @@
         }
 
         static func unicodeEscape(_ value: UInt16) -> String {
-            let hex = String(value, radix: 16)
-            return "\\u" + String(repeating: "0", count: 4 - hex.count) + hex
+            "\\u" + [12, 8, 4, 0].map { String((value >> $0) & 0xF, radix: 16) }.joined()
         }
 
         static func text(_ source: String) -> WHATWG.HTML.Script.Text {

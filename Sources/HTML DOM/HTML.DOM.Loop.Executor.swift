@@ -6,8 +6,8 @@
 
         extension HTML.DOM.Loop {
 
-            // SAFETY: the page's one thread is the only caller; the base class is unchecked Sendable for the same reason,
-            // and a subclass of an unchecked Sendable class must state the conformance again.
+            // SAFETY: the class adds no state to its base class, which synchronizes by itself and is unchecked Sendable;
+            // the compiler asks a subclass of such a class to state the conformance again.
             final class Executor: Executor::Executor.Hosted, @unchecked Sendable {}
         }
 
@@ -24,7 +24,7 @@
 
             static let shared = HTML.DOM.Loop.Executor(
                 wake: {
-                    if unsafe !HTML.DOM.Loop.entered { HTML.DOM.Host.browser.schedule() }
+                    if !HTML.DOM.Loop.entered.load(ordering: .relaxed) { HTML.DOM.Host.browser.schedule() }
                 }
             )
         }

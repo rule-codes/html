@@ -11,8 +11,6 @@
     }
 
     extension Markdown.HTML.Render.Rendering.Replay {
-        var body: Never { fatalError("rendering is performed by _render") }
-
         static func _render(
             _ view: borrowing Self,
             context: inout Renderer::Renderer.Document.Context

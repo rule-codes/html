@@ -8,6 +8,8 @@
 
         public final class Sink {
 
+            public private(set) var children: [HTML.DOM.Virtual]
+
             var open: [HTML.DOM.Virtual]
 
             var pending: HTML.DOM.Sink.Pending
@@ -19,7 +21,8 @@
             let style: (HTML.Style.Rule) -> String
 
             public init(style: @escaping (HTML.Style.Rule) -> String) {
-                self.open = [HTML.DOM.Virtual(name: "#root")]
+                self.children = []
+                self.open = []
                 self.pending = HTML.DOM.Sink.Pending()
                 self.saved = []
                 self.scopes = []
@@ -30,16 +33,23 @@
 
     extension HTML.DOM.Sink {
 
-        public var children: [HTML.DOM.Virtual] { open[0].children }
-
         func key() -> HTML.DOM.Key? {
-            guard let last = scopes.indices.last, scopes[last].depth == open.count else { return nil }
-            defer { scopes[last].ordinal = scopes[last].ordinal.successor.saturating() }
-            return HTML.DOM.Key(scopes[last].identity, scopes[last].ordinal)
+            guard var scope = scopes.last, scope.depth == open.count else { return nil }
+            _ = scopes.popLast()
+            defer {
+                scope.ordinal = scope.ordinal.successor.saturating()
+                scopes.append(scope)
+            }
+            return HTML.DOM.Key(scope.identity, scope.ordinal)
         }
 
         func append(_ virtual: HTML.DOM.Virtual) {
-            open[open.endIndex - 1].children.append(virtual)
+            if var parent = open.popLast() {
+                parent.children.append(virtual)
+                open.append(parent)
+            } else {
+                children.append(virtual)
+            }
         }
 
         func text(_ data: String) {
@@ -56,8 +66,7 @@
         }
 
         func pop() {
-            guard open.count > 1 else { return }
-            let virtual = open.removeLast()
+            guard let virtual = open.popLast() else { return }
             pending = saved.popLast() ?? HTML.DOM.Sink.Pending()
             append(virtual)
         }

@@ -9,7 +9,7 @@
 
             public var flush: ([Byte]) -> Void
 
-            public var schedule: () -> Void
+            public var schedule: @Sendable () -> Void
 
             public var target: () -> HTML.DOM.Target
 
@@ -71,17 +71,17 @@
 
         @_expose(wasm, "html_dom_dispatch")
         public func _dispatch(_ listener: Int32) {
-            HTML.DOM.Loop.enter { unsafe HTML.DOM.Loop.dispatch(listener) }
+            HTML.DOM.Loop.enter { HTML.DOM.Loop.dispatch(listener) }
         }
 
         @_expose(wasm, "html_dom_tick")
         public func _tick() {
-            HTML.DOM.Loop.enter { unsafe HTML.DOM.Loop.tick() }
+            HTML.DOM.Loop.enter { HTML.DOM.Loop.tick() }
         }
 
         @_expose(wasm, "html_dom_timer")
         public func _fire(_ token: Int32) {
-            HTML.DOM.Loop.enter { unsafe HTML.DOM.Runtime.shared.fire(token) }
+            HTML.DOM.Loop.enter { HTML.DOM.Runtime.shared.fire(token) }
         }
     #endif
 #endif

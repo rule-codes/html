@@ -10,7 +10,7 @@
 
     extension Markdown.HTML.Render.Configuration.Directives {
 
-        public struct Directive: Sendable {
+        public struct Directive {
             public let name: String
             public let arguments: [Apple.DocC.Directive.Argument]
             public let children: HTML.Erased

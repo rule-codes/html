@@ -21,12 +21,12 @@
             HTML.Site.Table(heads, numbers: numbers) {
                 rows.map { row in
                     HTML.tr {
-                        row.cells.indices.map { index in
-                            HTML.Site.Cell(index < heads.count ? heads[index] : "") {
+                        row.cells.enumerated().map { index, cell in
+                            HTML.Site.Cell(heads.dropFirst(index).first ?? "") {
                                 if let address = row.address, index == 0 {
-                                    HTML.a(href: .init(value: address)) { row.cells[index] }
+                                    HTML.a(href: .init(value: address)) { cell }
                                 } else {
-                                    row.cells[index]
+                                    cell
                                 }
                             }
                             .attribute("class", numbers.contains(index) ? HTML.Site.Class.number.rawValue : nil)

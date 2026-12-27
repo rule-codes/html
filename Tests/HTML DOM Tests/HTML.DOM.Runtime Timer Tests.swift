@@ -5,10 +5,11 @@
     import Testing
 
     extension `HTML.DOM Tests` {
+        @MainActor
         @Suite(.serialized)
         struct `A timer asks the host once and runs its body when it fires` {
             init() {
-                unsafe HTML.DOM.Runtime.shared.unmount()
+                HTML.DOM.Runtime.shared.unmount()
             }
         }
     }
@@ -20,15 +21,15 @@
             let memory = HTML.DOM.Memory()
             let model = Model()
             HTML.DOM.mount(in: "#app", host: memory.host) { Counter(model: model) }
-            unsafe HTML.DOM.Runtime.shared.after(.seconds(1)) { model.count += 1 }
+            HTML.DOM.Runtime.shared.after(.seconds(1)) { model.count += 1 }
             #expect(memory.timers.count == 1)
             #expect(memory.timers.first?.due == .seconds(1))
             memory.advance(by: .milliseconds(999))
             #expect(model.count == 0)
             memory.advance(by: .milliseconds(1))
             #expect(model.count == 1)
-            #expect(unsafe HTML.DOM.Runtime.shared.scheduled == 0)
-            unsafe HTML.DOM.Loop.tick()
+            #expect(HTML.DOM.Runtime.shared.scheduled == 0)
+            HTML.DOM.Loop.tick()
             #expect(memory.html == "<div><p>Count: 1</p><button>+</button></div>")
         }
 
@@ -38,12 +39,12 @@
             let model = Model()
             HTML.DOM.mount(in: "#app", host: memory.host) { Counter(model: model) }
             var order: [Int] = []
-            unsafe HTML.DOM.Runtime.shared.after(.milliseconds(300)) { order.append(3) }
-            unsafe HTML.DOM.Runtime.shared.after(.milliseconds(100)) { order.append(1) }
-            unsafe HTML.DOM.Runtime.shared.after(.milliseconds(200)) { order.append(2) }
+            HTML.DOM.Runtime.shared.after(.milliseconds(300)) { order.append(3) }
+            HTML.DOM.Runtime.shared.after(.milliseconds(100)) { order.append(1) }
+            HTML.DOM.Runtime.shared.after(.milliseconds(200)) { order.append(2) }
             memory.advance(by: .seconds(1))
             #expect(order == [1, 2, 3])
-            #expect(unsafe HTML.DOM.Runtime.shared.elapsed == .seconds(1))
+            #expect(HTML.DOM.Runtime.shared.elapsed == .seconds(1))
         }
 
         @Test
@@ -51,10 +52,10 @@
             let memory = HTML.DOM.Memory()
             HTML.DOM.mount(in: "#app", host: memory.host) { Counter(model: Model()) }
             var runs = 0
-            unsafe HTML.DOM.Runtime.shared.after(.zero) { runs += 1 }
+            HTML.DOM.Runtime.shared.after(.zero) { runs += 1 }
             let token = memory.timers[0].token
-            unsafe HTML.DOM.Runtime.shared.fire(token)
-            unsafe HTML.DOM.Runtime.shared.fire(token)
+            HTML.DOM.Runtime.shared.fire(token)
+            HTML.DOM.Runtime.shared.fire(token)
             #expect(runs == 1)
         }
     }

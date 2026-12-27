@@ -44,19 +44,14 @@ extension HTML.Context.Attributes {
                     }
                 return
             }
-            var index = 0
-            while index < rest.count {
-                if rest[index].name == name {
-                    if let newValue {
-                        rest[index].value = newValue
-                    } else {
-                        rest.remove(at: index)
-                    }
-                    return
-                }
-                index += 1
+            guard let newValue else {
+                rest.removeAll { $0.name == name }
+                return
             }
-            guard let newValue else { return }
+            for index in rest.indices where rest[index].name == name {
+                rest[index].value = newValue
+                return
+            }
             if first == nil {
                 first = (name: name, value: newValue)
             } else {

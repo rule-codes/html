@@ -2,6 +2,7 @@
     #if arch(wasm32)
         import Executor
         public import HTML
+        import Synchronization
         @_spi(ExperimentalCustomExecutors) import _Concurrency
     #endif
 
@@ -12,40 +13,27 @@
 
     extension HTML.DOM.Loop {
 
-        // WHY: a WebAssembly module in a page runs on the page's one thread; the exported functions and the module's own code are its only callers.
-        nonisolated(unsafe) public static var dispatch: (Int32) -> Void = { unsafe HTML.DOM.Runtime.shared.dispatch($0) }
+        @MainActor public static var dispatch: @MainActor (Int32) -> Void = { HTML.DOM.Runtime.shared.dispatch($0) }
 
-        // WHY: a WebAssembly module in a page runs on the page's one thread; the exported functions and the module's own code are its only callers.
-        nonisolated(unsafe) public static var tick: () -> Void = { unsafe HTML.DOM.Runtime.shared.tick() }
+        @MainActor public static var tick: @MainActor () -> Void = { HTML.DOM.Runtime.shared.tick() }
     }
 
     #if arch(wasm32)
         extension HTML.DOM.Loop {
 
-            // WHY: a WebAssembly module in a page runs on the page's one thread; the exported functions and the module's own code are its only callers.
-            nonisolated(unsafe) static var entered = false
+            static let entered = Atomic<Bool>(false)
 
-            // WHY: a WebAssembly module in a page runs on the page's one thread; the exported functions and the module's own code are its only callers.
-            nonisolated(unsafe) static var installed = false
+            private static let installed = Atomic<Bool>(false)
 
-            static func enter(_ body: () -> Void) {
-                if unsafe entered {
-                    body()
-                    return
-                }
-                if unsafe !installed {
-                    unsafe installed = true
+            static func enter(_ body: @escaping @MainActor @Sendable () -> Void) {
+                if !installed.exchange(true, ordering: .relaxed) {
                     _createExecutors(factory: HTML.DOM.Loop.Executor.Factory.self)
                 }
-                unsafe entered = true
-                withoutActuallyEscaping(body) { body in
-                    // WHY: the job that runs the body is drained before this function returns, on the page's one thread.
-                    nonisolated(unsafe) let body = body
-                    let job = Task { @MainActor in body() }
-                    HTML.DOM.Loop.Executor.shared.drain()
-                    withExtendedLifetime(job) {}
-                }
-                unsafe entered = false
+                let outer = entered.exchange(true, ordering: .relaxed)
+                defer { entered.store(outer, ordering: .relaxed) }
+                let job = Task { @MainActor in body() }
+                HTML.DOM.Loop.Executor.shared.drain()
+                withExtendedLifetime(job) {}
             }
         }
     #endif

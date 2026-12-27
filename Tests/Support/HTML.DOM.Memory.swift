@@ -3,6 +3,7 @@
 
     extension HTML.DOM {
 
+        @MainActor
         public final class Memory {
 
             public let root: HTML.DOM.Memory.Element
@@ -15,7 +16,7 @@
 
             public var operations: Int
 
-            public var scheduled: Int
+            let schedules: HTML.DOM.Memory.Schedules
 
             public var target: HTML.DOM.Target
 
@@ -29,7 +30,7 @@
                 self.rules = []
                 self.flushes = 0
                 self.operations = 0
-                self.scheduled = 0
+                self.schedules = HTML.DOM.Memory.Schedules()
                 self.target = HTML.DOM.Target()
                 self.elapsed = .zero
                 self.timers = []
@@ -39,10 +40,13 @@
 
     extension HTML.DOM.Memory {
 
+        public var scheduled: Int { schedules.count }
+
         public var host: HTML.DOM.Host {
-            HTML.DOM.Host(
+            let schedules = self.schedules
+            return HTML.DOM.Host(
                 flush: { self.apply($0) },
-                schedule: { self.scheduled += 1 },
+                schedule: { schedules.add() },
                 target: { self.target },
                 elapsed: { self.elapsed },
                 timer: { delay, token in self.timers.append((self.elapsed + delay, token)) }
@@ -54,7 +58,7 @@
             while let next = timers.indices.filter({ timers[$0].due <= end }).min(by: { timers[$0].due < timers[$1].due }) {
                 let timer = timers.remove(at: next)
                 elapsed = timer.due
-                unsafe HTML.DOM.Runtime.shared.fire(timer.token)
+                HTML.DOM.Runtime.shared.fire(timer.token)
             }
             elapsed = end
         }
@@ -70,7 +74,7 @@
         ) {
             self.target = target
             for listener in element.listeners where listener.event == event.type {
-                unsafe HTML.DOM.Loop.dispatch(listener.listener)
+                HTML.DOM.Loop.dispatch(listener.listener)
             }
         }
 

@@ -8,7 +8,7 @@
 
     extension Markdown.HTML.Render.Configuration.Directives.Directive {
 
-        public enum Result: Sendable {
+        public enum Result {
 
             case rendered(HTML.Erased)
 

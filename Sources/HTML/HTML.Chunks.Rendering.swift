@@ -61,7 +61,7 @@
                 if head == nil, waiting >= size { return take(size) }
                 switch try content.advance(until: { waiting >= limit }) {
                 case .enough:
-                    limit += size
+                    limit = waiting + size
 
                 case .awaited:
                     try await start()
@@ -96,14 +96,14 @@
         }
 
         private func take(_ count: Int) -> [Byte] {
-            let chunk = [Byte](state.value.bytes[given..<(given + count)])
-            given += count
+            let chunk = [Byte](state.value.bytes.dropFirst(given).prefix(count))
+            given += chunk.count
             state.value.continues = true
             if given == state.value.bytes.count {
                 state.value.bytes.removeAll(keepingCapacity: true)
                 given = 0
             } else if given > state.value.bytes.count / 2 {
-                state.value.bytes.removeSubrange(..<given)
+                state.value.bytes.removeFirst(given)
                 given = 0
             }
             return chunk

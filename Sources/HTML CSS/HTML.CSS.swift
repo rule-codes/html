@@ -143,7 +143,7 @@
             let atRule = media.map { HTML.Style.Rule.At.Media($0) }
             let newContext = HTML.Style.Rule.Context.current.merging(with: .init(atRule: atRule))
             return HTML.CSS<Result>(
-                base: HTML.Style.Rule.Context.$current.withValue(newContext) { content(self) }
+                base: newContext.scoped { content(self) }
             )
         }
 
@@ -199,7 +199,7 @@
         ) -> HTML.CSS<Result> {
             let newContext = HTML.Style.Rule.Context.current.merging(with: .init(pseudo: pseudo))
             return HTML.CSS<Result>(
-                base: HTML.Style.Rule.Context.$current.withValue(newContext) { content(self) }
+                base: newContext.scoped { content(self) }
             )
         }
 
@@ -290,7 +290,7 @@
         ) -> HTML.CSS<Result> {
             let newContext = HTML.Style.Rule.Context.current.merging(with: .init(selector: selector))
             return HTML.CSS<Result>(
-                base: HTML.Style.Rule.Context.$current.withValue(newContext) { content(self) }
+                base: newContext.scoped { content(self) }
             )
         }
     }

@@ -2,9 +2,11 @@
     public import HTML
     import Renderer
     import Renderer_Document
+    import Synchronization
 
     extension HTML.DOM {
 
+        @MainActor
         public final class Runtime {
 
             var mounts: [HTML.DOM.Mount]
@@ -15,8 +17,6 @@
 
             var free: [Int32]
 
-            var pending: Bool
-
             var timers: [Int32: () -> Void]
 
             var token: Int32
@@ -26,7 +26,6 @@
                 self.handlers = [:]
                 self.next = 1
                 self.free = []
-                self.pending = false
                 self.timers = [:]
                 self.token = 1
             }
@@ -35,8 +34,7 @@
 
     extension HTML.DOM.Runtime {
 
-        // WHY: a WebAssembly module in a page runs on the page's one thread; the page's events and microtasks are its only callers, one at a time.
-        nonisolated(unsafe) public static let shared = HTML.DOM.Runtime()
+        public static let shared = HTML.DOM.Runtime()
     }
 
     extension HTML.DOM.Runtime {
@@ -47,31 +45,20 @@
             mounts.append(mount)
         }
 
-        func index(of mount: HTML.DOM.Mount) -> Int {
-            mounts.firstIndex { $0 === mount } ?? -1
-        }
-
-        func invalidate(_ index: Int) {
-            guard mounts.indices.contains(index) else { return }
-            mounts[index].dirty = true
-            guard !pending else { return }
-            pending = true
-            mounts[index].host.schedule()
-        }
-
         public func tick() {
-            pending = false
-            for mount in mounts where mount.dirty {
+            HTML.DOM.Signal.scheduled.store(false, ordering: .releasing)
+            for mount in mounts where mount.signal.isRaised {
                 mount.update()
             }
         }
 
         public func unmount() {
+            for mount in mounts { mount.signal.cut() }
             mounts.removeAll()
             handlers.removeAll()
             free.removeAll()
             next = 1
-            pending = false
+            HTML.DOM.Signal.scheduled.store(false, ordering: .releasing)
             timers.removeAll()
             token = 1
         }

@@ -6,13 +6,5 @@ extension WHATWG.HTML.Script.Element {
         return element { marking }
     }
 
-    public static let marking: WHATWG.HTML.Script.Text = {
-        do {
-            return try WHATWG.HTML.Script.Text(
-                validating: #"document.documentElement.classList.add("js")"#
-            )
-        } catch {
-            preconditionFailure("The text holds no less-than sign, so it meets the script restriction")
-        }
-    }()
+    public static let marking: WHATWG.HTML.Script.Text = #"document.documentElement.classList.add("js")"#
 }

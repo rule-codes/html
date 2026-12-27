@@ -9,10 +9,11 @@
     import WHATWG_HTML
 
     extension `HTML.DOM Tests` {
+        @MainActor
         @Suite
         struct `A sink records document events as virtual nodes` {
             init() {
-                unsafe HTML.DOM.Runtime.shared.unmount()
+                HTML.DOM.Runtime.shared.unmount()
             }
         }
     }
@@ -145,10 +146,11 @@
     }
 
     extension `HTML.DOM Tests` {
+        @MainActor
         @Suite
         struct `A mount registers styles and the runtime reaches its host` {
             init() {
-                unsafe HTML.DOM.Runtime.shared.unmount()
+                HTML.DOM.Runtime.shared.unmount()
             }
         }
     }
@@ -196,21 +198,21 @@
             }
             model.done = true
             mount.update()
-            #expect(unsafe HTML.DOM.Runtime.shared.listeners == 0)
+            #expect(HTML.DOM.Runtime.shared.listeners == 0)
         }
 
         @Test
         func `a mount the runtime no longer holds still renders`() {
             let memory = HTML.DOM.Memory()
             let mount = HTML.DOM.mount(in: "#app", host: memory.host) { HTML.p { "a" } }
-            unsafe HTML.DOM.Runtime.shared.unmount()
+            HTML.DOM.Runtime.shared.unmount()
             mount.update()
             #expect(mount.renders == 2)
         }
 
         @Test
         func `without a mount the runtime's host does nothing`() {
-            let runtime = unsafe HTML.DOM.Runtime.shared
+            let runtime = HTML.DOM.Runtime.shared
             let host = runtime.host
             host.flush([])
             host.schedule()

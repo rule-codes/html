@@ -14,7 +14,7 @@
     import W3C_CSS_Text_Decoration
     import W3C_CSS_Values
 
-    private func missing(_ view: some HTML.View, _ declarations: [String]) throws -> [String] {
+    private func missing(_ view: sending some HTML.View, _ declarations: [String]) throws -> [String] {
         let html = try String(HTML.Document { view })
         return declarations.filter { !html.contains($0) }
     }
