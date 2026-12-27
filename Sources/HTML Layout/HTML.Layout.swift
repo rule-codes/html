@@ -11,7 +11,7 @@
 
     extension HTML {
 
-        @frozen public enum Layout {}
+        public enum Layout {}
     }
 
     extension HTML.Layout {

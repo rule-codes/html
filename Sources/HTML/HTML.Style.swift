@@ -1,3 +1,3 @@
 extension HTML {
-    @frozen public enum Style {}
+    public enum Style {}
 }

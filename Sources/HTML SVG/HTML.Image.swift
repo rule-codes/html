@@ -2,6 +2,6 @@
     public import HTML
 
     extension HTML {
-        @frozen public enum Image {}
+        public enum Image {}
     }
 #endif

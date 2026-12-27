@@ -4,7 +4,7 @@
     extension HTML.Style {
 
         @resultBuilder
-        @frozen public enum Builder {
+        public enum Builder {
 
             @inlinable
             public static func buildExpression<T>(_ expression: T) -> T {

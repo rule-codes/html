@@ -3,7 +3,7 @@ public import Renderer
 public import Renderer_Document
 public import WHATWG_HTML
 
-@frozen public enum HTML {}
+public enum HTML {}
 
 extension HTML {
 
