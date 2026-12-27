@@ -7,13 +7,6 @@
     "writer": 9631
   },
   {
-    "place": "Sources/HTML DOM/HTML.DOM.Loop.Executor.swift HTML.DOM.Loop.Executor unchecked Sendable",
-    "digest": "5cab76036a6b36e6",
-    "claim": "synchronized",
-    "reason": "The class adds no state. All of it is in the base class Executor.Hosted, whose inbox and drainer are atomics and whose closure is Sendable. An actor or a lock has nothing to own here, a value cannot be handed over once because the runtime keeps the executor for the life of the page, and the compiler makes a subclass of an unchecked Sendable class state the conformance again.",
-    "writer": 9631
-  },
-  {
     "place": "Sources/HTML DOM/HTML.DOM.Runtime.swift register arithmetic",
     "digest": "9429ebd21de66556-666d0dce9e29526b",
     "claim": "safe",

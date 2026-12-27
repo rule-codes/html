@@ -1,5 +1,6 @@
 #if DOM
     #if arch(wasm32)
+        @_spi(ExperimentalCustomExecutors) import Executor
         @_spi(ExperimentalCustomExecutors) import _Concurrency
 
         extension HTML.DOM.Loop.Executor {
