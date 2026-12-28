@@ -1,63 +1,84 @@
 [
   {
     "place": "Sources/HTML DOM/HTML.DOM.Batch.swift allocate arithmetic",
-    "digest": "b0b62287b2d897af-19b2e5e68e14f363",
+    "digest": "12ca1010675ff9f4-34d4ee8d7b485d87",
     "claim": "safe",
     "reason": "next grows only when free is empty, so only while every earlier node is in use. Batch is internal, and its one owner, Mount, keeps an instance of Live for each node until destroy gives the node back through remove or release. To pass 2^31 - 1 there would have to be that many Live objects at once, more than 100 GB.",
     "writer": 9631
   },
   {
     "place": "Sources/HTML DOM/HTML.DOM.Runtime.swift register arithmetic",
-    "digest": "9429ebd21de66556-666d0dce9e29526b",
+    "digest": "9b0a9a3ffc742c0c-fa9e67790672ce93",
     "claim": "safe",
     "reason": "next grows only when free is empty, so only while every earlier id is in use, and each id in use holds an entry of handlers from the last line of register(_:) until remove(_:) gives the id back. To pass 2^31 - 1 there would have to be that many closures at once, more than 100 GB.",
     "writer": 9631
   },
   {
     "place": "Sources/HTML DOM/HTML.DOM.Sink.swift set index",
-    "digest": "2e4b30c972c0a96e-d0096ee9bd4aef5b",
+    "digest": "6d44619f89a4e351-2a79ee18c5902be5",
     "claim": "safe",
     "reason": "The index is the result of firstIndex(where:) on pending.attributes on the line above, and nothing changes that array before the read.",
     "writer": 9631
   },
   {
+    "place": "Sources/HTML Markdown/Markdown.HTML.Render.Rendering.Converter.swift Markdown.HTML.Render.Rendering.Converter.render unrun",
+    "digest": "06dd6a0c0e3095c0",
+    "claim": "unreachable",
+    "reason": "Both render functions of Markdown.HTML.Render.Rendering hand their blocks to Apple.DocC.Aside.read first, which gives every block quote back as an aside, also the ones inside other blocks, so no block quote reaches this switch. The switch has to name the case because it takes every tag that CommonMark has.",
+    "writer": 9785
+  },
+  {
+    "place": "Sources/HTML Page Ledger/HTML.Page.Ledger.Style.swift init index",
+    "digest": "eb4d695891ffa0a9-20c3bb7e978b1832",
+    "claim": "safe",
+    "reason": "open is a local array of this initializer that holds only blocks.count, each taken on the line before the append of a block, so each names a block that exists. Nothing in this initializer removes a block, so it still exists when it is read.",
+    "writer": 9785
+  },
+  {
+    "place": "Sources/HTML Page/HTML.Page.swift close precondition",
+    "digest": "7e73916acfacd54a-b2f93556ea85a66a",
+    "claim": "safe",
+    "reason": "start is plain.count at the start tag of the anchor, so it is never negative; dropFirst takes a count past the end.",
+    "writer": 9785
+  },
+  {
     "place": "Sources/HTML Site/HTML.Site.Gallery.Card.Picture.swift opening precondition",
-    "digest": "421eccc6523981aa-1e82fd51a5825513",
+    "digest": "1124c2bf50a13ba8-97a77e32c1419b79",
     "claim": "safe",
     "reason": "lines is the constant 3, declared above in this file, so the count handed to prefix is never negative.",
     "writer": 9631
   },
   {
     "place": "Sources/HTML Site/HTML.Site.Gallery.Card.Picture.swift opening precondition",
-    "digest": "50ef3db9492b3e14-1e82fd51a5825513",
+    "digest": "5113e40bad755745-97a77e32c1419b79",
     "claim": "safe",
     "reason": "lines is the constant 3, declared above in this file, so the count handed to prefix is never negative.",
     "writer": 9631
   },
   {
     "place": "Sources/HTML Site/HTML.Site.Gallery.Shelf.swift init precondition",
-    "digest": "cd5209d61a811cd0-2aa5894e103e2273",
+    "digest": "2392d5e4fdf06008-09a39d0c082cb635",
     "claim": "safe",
     "reason": "HTML.Site.Gallery.size is the constant 30, so the count handed to prefix is never negative.",
     "writer": 9631
   },
   {
     "place": "Sources/HTML Site/HTML.Site.Gallery.swift init precondition",
-    "digest": "89df245e52f1a9f5-225660e82927ede7",
+    "digest": "12cc287c1922a57f-7ce68c05a31384a5",
     "claim": "safe",
     "reason": "The count is Int(clamping:) of a UInt, and a UInt is never below 0, so neither is the count; dropFirst takes every count that is not negative, also one past the end.",
     "writer": 9631
   },
   {
     "place": "Sources/HTML Site/HTML.Site.Gallery.swift init precondition",
-    "digest": "cde1bc413644017f-225660e82927ede7",
+    "digest": "0995421b3d6e3e78-7ce68c05a31384a5",
     "claim": "safe",
     "reason": "size is the constant 30, declared below in this file, so the count handed to prefix is never negative.",
     "writer": 9631
   },
   {
     "place": "Sources/HTML Site/HTML.Site.Linked.swift body precondition",
-    "digest": "710f8b0720aa66e2-8f51ea2d7832952c",
+    "digest": "e6fc6a19b1769fd2-cdb82b1ed3b2f250",
     "claim": "safe",
     "reason": "index comes from enumerated() on the line above, which counts up from 0, so the count is never negative; dropFirst takes a count past the end.",
     "writer": 9631
@@ -71,42 +92,42 @@
   },
   {
     "place": "Sources/HTML/HTML.Chunks.Rendering.swift chunk arithmetic",
-    "digest": "8f2d95aa98499430-6d23784c6ee63834",
+    "digest": "89c462027fff1428-964e4f5c978674f1",
     "claim": "safe",
     "reason": "The case .enough is returned only when waiting >= limit, and limit starts at size and only grows, so size is at most the number of bytes held in memory here. The sum is at most twice that number, far below Int.max.",
     "writer": 9631
   },
   {
     "place": "Sources/HTML/HTML.Chunks.Rendering.swift take arithmetic",
-    "digest": "f2a69adcc5f09032-2f9e5a8363e9e3c6",
+    "digest": "fcc78e47d5f8174c-812877a71294bf8a",
     "claim": "safe",
     "reason": "chunk holds bytes that stand after given in state.value.bytes, by dropFirst(given) on the line above, so the sum is at most state.value.bytes.count.",
     "writer": 9631
   },
   {
     "place": "Sources/HTML/HTML.Chunks.Rendering.swift take precondition",
-    "digest": "d5705e10ec40beee-2f9e5a8363e9e3c6",
+    "digest": "45f90079cc6744cb-812877a71294bf8a",
     "claim": "safe",
     "reason": "given is at most state.value.bytes.count: it grew only by the length of a chunk taken from the bytes behind it, two lines above, and is set to 0 wherever bytes are removed. It is never negative, since it starts at 0.",
     "writer": 9631
   },
   {
     "place": "Sources/HTML/HTML.Chunks.Rendering.swift take precondition",
-    "digest": "e4340f6b80c7f32c-2f9e5a8363e9e3c6",
+    "digest": "14805190de92e621-812877a71294bf8a",
     "claim": "safe",
     "reason": "Every caller is chunk() above. It hands over size, which HTML.Chunks makes at least 1 with Swift.max(1, _), or the smaller of size and waiting, in a branch where waiting > 0.",
     "writer": 9631
   },
   {
     "place": "Sources/HTML/HTML.Context.Attributes.classes.swift next index",
-    "digest": "b01474b7580a4b37-fb85a38483405e07",
+    "digest": "b5ff9e57c797553a-ff3ad8fb5cc464ff",
     "claim": "safe",
     "reason": "end is an index that firstIndex(where:) found in started, or its endIndex, on the line above, so both parts of started that it bounds exist.",
     "writer": 9631
   },
   {
     "place": "Sources/HTML/HTML.Context.Attributes.classes.swift next index",
-    "digest": "e3e3c522175c8c12-fb85a38483405e07",
+    "digest": "ea5972ed594e9de0-ff3ad8fb5cc464ff",
     "claim": "safe",
     "reason": "end is an index that firstIndex(where:) found in started, or its endIndex, on the line above, so both parts of started that it bounds exist.",
     "writer": 9631
@@ -120,44 +141,37 @@
   },
   {
     "place": "Sources/HTML/HTML.Context.Attributes.swift subscript index",
-    "digest": "1efc842c64bfd550-07a41f57c49cf6bb",
+    "digest": "64787f0218c3c8b1-b7ac0f667105189b",
     "claim": "safe",
     "reason": "The index is the result of firstIndex(where:) on rest on the same line, and nothing changes rest before the removal. Removing by a condition instead made this 32% slower (86 ns to 114 ns, the least of 150).",
     "writer": 9631
   },
   {
     "place": "Sources/HTML/HTML.Context.swift register arithmetic",
-    "digest": "ff6e5ee76ca0dabb-0a4b13bd522a1c24",
+    "digest": "1412b2015fbc3dec-2e5810bd8f54a4df",
     "claim": "safe",
     "reason": "The counter grows only here, once for each style that styles does not hold yet, and the next line stores that style. It is therefore at most the number of styles in memory.",
     "writer": 9631
   },
   {
     "place": "Sources/HTML/HTML.Context.swift stylesheet arithmetic",
-    "digest": "48cd0a4915136913-adc866b8bea0fb6f",
+    "digest": "662bc572377af172-b2ec2b1e4a6a113b",
     "claim": "safe",
     "reason": "index starts at 0 in this function and grows by 1 for each entry of styles that forEach visits, so it is at most the number of styles in memory.",
     "writer": 9631
   },
   {
     "place": "Sources/HTML/HTML.Context.swift write index",
-    "digest": "f15e228778ead8c7-ed1f0dcdb84125c4",
+    "digest": "67fde14fd38ffd2c-ad2b666986356f02",
     "claim": "safe",
     "reason": "written is 0 or index + 1 for an index of units.indices, set on the last line of the loop, so it is at most units.count, and a range from there to the end is valid.",
     "writer": 9631
   },
   {
     "place": "Sources/HTML/HTML.Style.Rule.Context.swift scoped unseen",
-    "digest": "1eca25a44d4e45f4-2334cf5138235768",
+    "digest": "4e509894d3a3c41a-5aa4419e52c63f14",
     "claim": "safe",
     "reason": "TaskLocal.withValue(_:operation:) of the standard library takes every value and states no precondition. It hands over self, a struct of three optional values, and runs body once, before it returns.",
-    "writer": 9631
-  },
-  {
-    "place": "Sources/HTML/HTML.View.swift body fatal",
-    "digest": "f56c55b87ad6a9f6-7636b1b3570313df",
-    "claim": "precondition",
-    "reason": "The protocol Renderer.Document.View asks for a body that neither throws nor returns nothing, and Never has no value to give. This is the one body of every view whose Body is Never; rendering such a view goes through _render, which writes it and never reads its body.",
     "writer": 9631
   }
 ]
