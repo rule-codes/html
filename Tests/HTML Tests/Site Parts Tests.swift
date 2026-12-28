@@ -290,6 +290,12 @@
         }
 
         @Test
+        func `A section of a legal text shows its link below its text`() throws {
+            let section = try String(HTML.Site.Entry("Data", text: "An agreement applies.", link: .init("The agreement", to: "/agreement")))
+            #expect(section == #"<section><h2>Data</h2><p>An agreement applies.</p><p><a href="/agreement">The agreement</a></p></section>"#)
+        }
+
+        @Test
         func `Languages with a hook carry it on every way`() throws {
             let row = try String(HTML.Site.Languages([.init("English", to: "/en", in: try IETF.BCP.`47`.Tag("en"))], hook: "data-language"))
             #expect(row == #"<span class="site-languages"><a hreflang="en" data-language href="/en">English</a></span>"#)
