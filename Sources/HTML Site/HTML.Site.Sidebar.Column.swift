@@ -23,4 +23,7 @@
                 .attribute("aria-label", label)
         }
     }
+
+    extension HTML.Site.Sidebar.Column: Swift.Equatable where Content: Swift.Equatable {}
+    extension HTML.Site.Sidebar.Column: Swift.Hashable where Content: Swift.Hashable {}
 #endif

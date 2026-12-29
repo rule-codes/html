@@ -46,4 +46,7 @@
             self.init(address, name: name, note: note, kind: kind) { HTML.Site.Finder.Art(glyph) }
         }
     }
+
+    extension HTML.Site.Finder.Option: Swift.Equatable where Art: Swift.Equatable {}
+    extension HTML.Site.Finder.Option: Swift.Hashable where Art: Swift.Hashable {}
 #endif

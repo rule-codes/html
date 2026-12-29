@@ -68,4 +68,7 @@
             .class(HTML.Site.Class.headline)
         }
     }
+
+    extension HTML.Site.Row: Swift.Equatable where Content: Swift.Equatable {}
+    extension HTML.Site.Row: Swift.Hashable where Content: Swift.Hashable {}
 #endif

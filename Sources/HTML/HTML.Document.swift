@@ -39,3 +39,6 @@ extension HTML.Document: Sendable where Body: Sendable, Head: Sendable {}
 extension HTML.Document {
     public typealias `Protocol` = HTML.__DocumentProtocol
 }
+
+extension HTML.Document: Swift.Equatable where Body: Swift.Equatable, Head: Swift.Equatable {}
+extension HTML.Document: Swift.Hashable where Body: Swift.Hashable, Head: Swift.Hashable {}

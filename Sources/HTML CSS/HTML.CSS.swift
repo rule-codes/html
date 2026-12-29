@@ -5971,4 +5971,7 @@
             }
         }
     }
+
+    extension HTML.CSS: Swift.Equatable where Base: Swift.Equatable {}
+    extension HTML.CSS: Swift.Hashable where Base: Swift.Hashable {}
 #endif

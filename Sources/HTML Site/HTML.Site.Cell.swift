@@ -21,4 +21,7 @@
             HTML.td { content }.attribute("data-head", head)
         }
     }
+
+    extension HTML.Site.Cell: Swift.Equatable where Content: Swift.Equatable {}
+    extension HTML.Site.Cell: Swift.Hashable where Content: Swift.Hashable {}
 #endif

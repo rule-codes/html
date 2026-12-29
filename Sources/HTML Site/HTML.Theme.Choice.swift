@@ -26,4 +26,7 @@
                 .attribute("title", label)
         }
     }
+
+    extension HTML.Theme.Choice: Swift.Equatable where Glyph: Swift.Equatable {}
+    extension HTML.Theme.Choice: Swift.Hashable where Glyph: Swift.Hashable {}
 #endif

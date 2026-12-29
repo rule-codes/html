@@ -19,4 +19,7 @@
             HTML.ul { rows }.class(HTML.Site.Class.listing)
         }
     }
+
+    extension HTML.Site.Listing: Swift.Equatable where Rows: Swift.Equatable {}
+    extension HTML.Site.Listing: Swift.Hashable where Rows: Swift.Hashable {}
 #endif

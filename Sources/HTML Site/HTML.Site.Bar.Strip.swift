@@ -34,4 +34,7 @@
             .class(HTML.Site.Class.bar)
         }
     }
+
+    extension HTML.Site.Bar.Strip: Swift.Equatable where Title: Swift.Equatable, Trailing: Swift.Equatable {}
+    extension HTML.Site.Bar.Strip: Swift.Hashable where Title: Swift.Hashable, Trailing: Swift.Hashable {}
 #endif

@@ -66,4 +66,7 @@
             }
         }
     }
+
+    extension CommonMark.Document.View: Swift.Equatable {}
+    extension CommonMark.Document.View: Swift.Hashable {}
 #endif

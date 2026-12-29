@@ -32,4 +32,7 @@
             }
         }
     }
+
+    extension HTML.Site.Finder.Pill: Swift.Equatable where Art: Swift.Equatable {}
+    extension HTML.Site.Finder.Pill: Swift.Hashable where Art: Swift.Hashable {}
 #endif

@@ -32,4 +32,7 @@
             .class(HTML.Site.Class.settings)
         }
     }
+
+    extension HTML.Site.Settings.Page: Swift.Equatable where Content: Swift.Equatable {}
+    extension HTML.Site.Settings.Page: Swift.Hashable where Content: Swift.Hashable {}
 #endif

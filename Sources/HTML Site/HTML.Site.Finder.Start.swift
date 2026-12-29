@@ -20,4 +20,7 @@
                 .attribute(HTML.Site.Finder.mark, "")
         }
     }
+
+    extension HTML.Site.Finder.Start: Swift.Equatable where Content: Swift.Equatable {}
+    extension HTML.Site.Finder.Start: Swift.Hashable where Content: Swift.Hashable {}
 #endif

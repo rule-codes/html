@@ -25,4 +25,7 @@
             .class(HTML.Site.Class.day)
         }
     }
+
+    extension HTML.Site.Day: Swift.Equatable where Content: Swift.Equatable {}
+    extension HTML.Site.Day: Swift.Hashable where Content: Swift.Hashable {}
 #endif

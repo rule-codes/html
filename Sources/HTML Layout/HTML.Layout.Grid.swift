@@ -60,4 +60,8 @@
             }
         }
     }
+
+    extension HTML.Layout.Grid: Swift.Sendable where Content: Swift.Sendable {}
+    extension HTML.Layout.Grid: Swift.Equatable where Content: Swift.Equatable {}
+    extension HTML.Layout.Grid: Swift.Hashable where Content: Swift.Hashable {}
 #endif

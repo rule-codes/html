@@ -38,4 +38,7 @@
             .class(HTML.Site.Class.brand)
         }
     }
+
+    extension HTML.Site.Sidebar.Brand: Swift.Equatable where Mark: Swift.Equatable, Actions: Swift.Equatable {}
+    extension HTML.Site.Sidebar.Brand: Swift.Hashable where Mark: Swift.Hashable, Actions: Swift.Hashable {}
 #endif

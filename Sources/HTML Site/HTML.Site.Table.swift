@@ -35,4 +35,7 @@
             .class(HTML.Site.Class.table)
         }
     }
+
+    extension HTML.Site.Table: Swift.Equatable where Rows: Swift.Equatable {}
+    extension HTML.Site.Table: Swift.Hashable where Rows: Swift.Hashable {}
 #endif

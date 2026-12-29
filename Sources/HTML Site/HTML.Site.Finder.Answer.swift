@@ -33,4 +33,7 @@
             .attribute(HTML.Site.Finder.mark, words)
         }
     }
+
+    extension HTML.Site.Finder.Answer: Swift.Equatable where Rows: Swift.Equatable {}
+    extension HTML.Site.Finder.Answer: Swift.Hashable where Rows: Swift.Hashable {}
 #endif

@@ -24,4 +24,7 @@
             .class(HTML.Site.Class.setrow)
         }
     }
+
+    extension HTML.Site.Settings.Row: Swift.Equatable where Control: Swift.Equatable {}
+    extension HTML.Site.Settings.Row: Swift.Hashable where Control: Swift.Hashable {}
 #endif

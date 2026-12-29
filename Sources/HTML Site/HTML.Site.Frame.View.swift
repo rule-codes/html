@@ -58,4 +58,7 @@
             }
         }
     }
+
+    extension HTML.Site.Frame.View: Swift.Equatable where Content: Swift.Equatable {}
+    extension HTML.Site.Frame.View: Swift.Hashable where Content: Swift.Hashable {}
 #endif

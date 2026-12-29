@@ -57,4 +57,7 @@
             .class(HTML.Site.Class.foot)
         }
     }
+
+    extension HTML.Site.Sidebar.Foot: Swift.Equatable where Avatar: Swift.Equatable, Aside: Swift.Equatable, Menu: Swift.Equatable {}
+    extension HTML.Site.Sidebar.Foot: Swift.Hashable where Avatar: Swift.Hashable, Aside: Swift.Hashable, Menu: Swift.Hashable {}
 #endif

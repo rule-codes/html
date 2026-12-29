@@ -30,4 +30,7 @@
             .class(HTML.Site.Class.fhd)
         }
     }
+
+    extension HTML.Site.Finder.Heading: Swift.Equatable where Trailing: Swift.Equatable {}
+    extension HTML.Site.Finder.Heading: Swift.Hashable where Trailing: Swift.Hashable {}
 #endif

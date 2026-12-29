@@ -19,4 +19,7 @@
             HTML.div { content }.class(HTML.Site.Class.actions)
         }
     }
+
+    extension HTML.Site.Actions: Swift.Equatable where Content: Swift.Equatable {}
+    extension HTML.Site.Actions: Swift.Hashable where Content: Swift.Hashable {}
 #endif

@@ -18,4 +18,7 @@
             HTML.ul { content }.class(HTML.Site.Class.fpills)
         }
     }
+
+    extension HTML.Site.Finder.Pills: Swift.Equatable where Content: Swift.Equatable {}
+    extension HTML.Site.Finder.Pills: Swift.Hashable where Content: Swift.Hashable {}
 #endif

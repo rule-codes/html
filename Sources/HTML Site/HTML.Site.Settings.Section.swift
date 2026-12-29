@@ -41,4 +41,7 @@
             .class(HTML.Site.Class.setting)
         }
     }
+
+    extension HTML.Site.Settings.Section: Swift.Equatable where Rows: Swift.Equatable {}
+    extension HTML.Site.Settings.Section: Swift.Hashable where Rows: Swift.Hashable {}
 #endif

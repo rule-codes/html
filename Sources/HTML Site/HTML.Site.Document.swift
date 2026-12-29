@@ -94,4 +94,7 @@
             .attribute("dir", Unicode.CLDR.direction(in: language) == .rightToLeft ? "rtl" : "ltr")
         }
     }
+
+    extension HTML.Site.Document: Swift.Equatable where Head: Swift.Equatable, Content: Swift.Equatable {}
+    extension HTML.Site.Document: Swift.Hashable where Head: Swift.Hashable, Content: Swift.Hashable {}
 #endif

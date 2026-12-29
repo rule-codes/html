@@ -63,4 +63,7 @@
             .class(HTML.Site.Class.arrows)
         }
     }
+
+    extension HTML.Site.Scroller: Swift.Equatable where Item: Swift.Equatable {}
+    extension HTML.Site.Scroller: Swift.Hashable where Item: Swift.Hashable {}
 #endif

@@ -46,4 +46,8 @@
             }
         }
     }
+
+    extension HTML.Layout.Stack: Swift.Sendable where Content: Swift.Sendable {}
+    extension HTML.Layout.Stack: Swift.Equatable where Content: Swift.Equatable {}
+    extension HTML.Layout.Stack: Swift.Hashable where Content: Swift.Hashable {}
 #endif

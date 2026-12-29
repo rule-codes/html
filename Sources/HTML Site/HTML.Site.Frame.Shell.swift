@@ -46,4 +46,7 @@
             HTML.script { HTML.Site.Frame.Script.source }
         }
     }
+
+    extension HTML.Site.Frame.Shell: Swift.Equatable where Side: Swift.Equatable, Content: Swift.Equatable {}
+    extension HTML.Site.Frame.Shell: Swift.Hashable where Side: Swift.Hashable, Content: Swift.Hashable {}
 #endif

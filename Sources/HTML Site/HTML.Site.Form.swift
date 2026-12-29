@@ -35,4 +35,8 @@
             .attribute("method", method.rawValue)
         }
     }
+
+    extension HTML.Site.Form: Swift.Sendable where Content: Swift.Sendable {}
+    extension HTML.Site.Form: Swift.Equatable where Content: Swift.Equatable {}
+    extension HTML.Site.Form: Swift.Hashable where Content: Swift.Hashable {}
 #endif

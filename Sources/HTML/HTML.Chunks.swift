@@ -61,4 +61,7 @@
             }
         }
     }
+
+    extension HTML.Chunks: Swift.Equatable where Content: Swift.Equatable, Head: Swift.Equatable {}
+    extension HTML.Chunks: Swift.Hashable where Content: Swift.Hashable, Head: Swift.Hashable {}
 #endif

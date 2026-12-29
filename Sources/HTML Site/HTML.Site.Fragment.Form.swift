@@ -31,4 +31,7 @@
             HTML.script { HTML.Site.Fragment.Script.source }
         }
     }
+
+    extension HTML.Site.Fragment.Form: Swift.Equatable where Fields: Swift.Equatable {}
+    extension HTML.Site.Fragment.Form: Swift.Hashable where Fields: Swift.Hashable {}
 #endif

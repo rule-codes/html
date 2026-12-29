@@ -32,4 +32,7 @@
             .class(HTML.Site.Class.approval)
         }
     }
+
+    extension HTML.Site.Approval: Swift.Equatable where Control: Swift.Equatable {}
+    extension HTML.Site.Approval: Swift.Hashable where Control: Swift.Hashable {}
 #endif
