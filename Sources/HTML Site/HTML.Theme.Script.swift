@@ -23,7 +23,7 @@
 
         public static func switching(_ theme: HTML.Theme) -> WHATWG.HTML.Script.Text? {
             guard let key = theme.key.map(literal) else { return nil }
-            let keep = theme.domain.map(\.name).map(literal).map { domain in
+            let keep = theme.domain.map { $0.name }.map(literal).map { domain in
                 #"document.cookie=k+"="+(t||"system")+";domain="+\#(domain)+";path=/;max-age=31536000;samesite=lax;secure";"#
             }
             return WHATWG.HTML.Script.Text(

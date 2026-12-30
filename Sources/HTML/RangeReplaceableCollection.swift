@@ -1,3 +1,4 @@
+import Buffer_Linear
 import Buffer_Sharing
 public import Byte
 import Dictionary_Ordered
@@ -5,6 +6,7 @@ import Ownership
 import Renderer
 import Renderer_Document
 import WHATWG_HTML
+import Hash_Table_Indexed
 
 extension RangeReplaceableCollection<Byte> {
 

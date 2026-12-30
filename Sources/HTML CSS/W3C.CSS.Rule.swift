@@ -15,7 +15,7 @@
             self = .style(
                 .init(
                     .init(selectors),
-                    declared.filter(\.isContextFree).map(\.declaration),
+                    declared.filter { $0.isContextFree }.map { $0.declaration },
                     rules: Self.nested(declared.filter { !$0.isContextFree })
                 )
             )
@@ -59,7 +59,7 @@
             _ selectors: W3C.CSS.Keyframes.KeyframeSelector...,
             declarations: (HTML.CSS<HTML.Empty>) -> Declarations
         ) -> Self {
-            .keyframe(selectors, declarations(HTML.Empty().css).declared.filter(\.isContextFree).map(\.declaration))
+            .keyframe(selectors, declarations(HTML.Empty().css).declared.filter { $0.isContextFree }.map { $0.declaration })
         }
     }
 #endif
