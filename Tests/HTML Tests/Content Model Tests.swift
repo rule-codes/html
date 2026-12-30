@@ -22,4 +22,9 @@ import WHATWG_HTML
         #expect(!([.metadata] as WHATWG.HTML.Content.Model).allows(category: .flow))
         #expect(!([.metadata] as WHATWG.HTML.Content.Model).allowsText)
     }
+
+    @Test func `an element that holds nothing in the standard is still written with its end tag`() throws {
+        #expect(try String(HTML.Tag.Element(for: WHATWG.HTML.InlineFrame.Element.self) { "a" }) == "<iframe>a</iframe>")
+        #expect(try String(HTML.Tag.Element(tag: "template") { "a" }) == "<template>a</template>")
+    }
 }

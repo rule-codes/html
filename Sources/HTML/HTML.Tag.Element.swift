@@ -102,7 +102,7 @@ extension HTML.Tag.Element where Content: HTML.View {
     ) {
         self.name = Tag.tag
         self.isBlock = !Tag.categories.contains(.phrasing)
-        self.isVoid = Tag.content.model == .nothing
+        self.isVoid = WHATWG.HTML.Content.serializesAsVoid(Tag.tag)
         self.isPreElement = Tag.tag == "pre"
         self.content = content()
     }
@@ -115,12 +115,11 @@ extension HTML.Tag.Element where Content: HTML.View {
             self.isBlock = !elementType.categories.contains(
                 WHATWG.HTML.Content.Category.phrasing
             )
-            self.isVoid = elementType.content.model == WHATWG.HTML.Content.Model.nothing
         } else {
             self.isBlock = true
-            self.isVoid = tag == "param"
         }
         self.name = tag
+        self.isVoid = WHATWG.HTML.Content.serializesAsVoid(tag)
         self.isPreElement = tag == "pre"
         self.content = content()
     }
