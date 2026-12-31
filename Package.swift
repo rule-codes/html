@@ -155,7 +155,7 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/ietf-rfc-9116", branch: "main"),
         .package(url: "https://github.com/rule-codes/time", branch: "main"),
         .package(url: "https://github.com/rule-codes/toml", branch: "main"),
-        .package(url: "https://github.com/rule-codes/w3c", branch: "main"),
+        .package(url: "https://github.com/rule-codes/w3c-publications", branch: "main"),
         .package(url: "https://github.com/rule-codes/w3c-xml", branch: "main"),
     ],
     targets: [
@@ -395,7 +395,7 @@ let package = Package(
                 .product(name: "Time", package: "time", condition: .when(traits: ["Ledger"])),
                 .product(name: "TOML", package: "toml", condition: .when(traits: ["Ledger"])),
                 .product(name: "TOML Standard Library Integration", package: "toml", condition: .when(traits: ["Ledger"])),
-                .product(name: "W3C", package: "w3c", condition: .when(traits: ["Ledger"])),
+                .product(name: "W3C", package: "w3c-publications", condition: .when(traits: ["Ledger"])),
                 .product(name: "W3C XML", package: "w3c-xml", condition: .when(traits: ["Ledger"])),
                 .product(name: "WHATWG URL", package: "whatwg-url", condition: .when(traits: ["Ledger"])),
             ]
