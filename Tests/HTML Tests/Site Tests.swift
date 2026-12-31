@@ -4,6 +4,7 @@
     import HTML_Site
     import Highlighting
     import IETF_BCP_47
+    import IETF_RFC_3986
     import Testing
 
     enum `Site Tests` {}
@@ -40,6 +41,23 @@
     }
 
     extension `Site Tests`.Test.Unit {
+        @Test
+        func `A site with a preview names it in Open Graph tags, and one without names none`() throws {
+            var site = HTML.Site.Setting(mark: .init("census", to: "/"), labels: `Site Tests`.labels).site
+            let language = try IETF.BCP.`47`.Tag("en")
+            #expect(!(try String(HTML.Site.Document(site, title: "Status", language: language) { HTML.p { "Body" } })).contains("og:"))
+
+            site.preview = .init(.init(unchecked: "https://example.org/status"), description: "Of the site.")
+            let page = try String(HTML.Site.Document(site, title: "Status", language: language) { HTML.p { "Body" } })
+            #expect(page.contains(#"<meta property="og:title" content="Status">"#))
+            #expect(page.contains(#"<meta property="og:description" content="Of the site.">"#))
+            #expect(page.contains(#"<meta property="og:type" content="website">"#))
+            #expect(page.contains(#"<meta property="og:url" content="https://example.org/status">"#))
+
+            let described = try String(HTML.Site.Document(site, title: "Status", description: "Of the page.", language: language) { HTML.p { "Body" } })
+            #expect(described.contains(#"<meta property="og:description" content="Of the page.">"#))
+        }
+
         @Test
         func `A page has the document, the frame, the tabs, the title and the content`() throws {
             let setting = HTML.Site.Setting(mark: .init("census", to: "/"), labels: `Site Tests`.labels)

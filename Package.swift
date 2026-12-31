@@ -46,7 +46,7 @@ let package = Package(
         .trait(
             name: "Site",
             description: "HTML Site: a site's frame, with its sidebar and its navigation bar",
-            enabledTraits: ["CSS", "SVG"]
+            enabledTraits: ["CSS", "SVG", "OpenGraph"]
         ),
         .trait(
             name: "GoogleRobotsMetaTag",
@@ -320,6 +320,9 @@ let package = Package(
                 .product(name: "IETF BCP 47", package: "ietf-bcp-47", condition: .when(traits: ["Site"])),
                 .product(name: "W3C CSP", package: "w3c-csp", condition: .when(traits: ["Site"])),
                 .product(name: "Product Macro", package: "product", condition: .when(traits: ["Site"])),
+                .target(name: "HTML Open Graph", condition: .when(traits: ["Site"])),
+                .product(name: "Open Graph", package: "open-graph", condition: .when(traits: ["Site"])),
+                .product(name: "IETF RFC 3986", package: "ietf-rfc-3986", condition: .when(traits: ["Site"])),
             ]
         ),
         .target(
@@ -347,7 +350,7 @@ let package = Package(
             name: "HTML Open Graph",
             dependencies: [
                 .target(name: "HTML"),
-                .product(name: "Open Graph", package: "open-graph", condition: .when(traits: ["OpenGraph"])),
+                .product(name: "Open Graph", package: "open-graph"),
             ]
         ),
         .target(
@@ -514,6 +517,7 @@ let package = Package(
                 .product(name: "IETF BCP 47", package: "ietf-bcp-47", condition: .when(traits: ["Site"])),
                 .product(name: "IETF RFC 4648", package: "ietf-rfc-4648", condition: .when(traits: ["SVG", "Site"])),
                 .product(name: "W3C CSP", package: "w3c-csp", condition: .when(traits: ["Site"])),
+                .product(name: "IETF RFC 3986", package: "ietf-rfc-3986", condition: .when(traits: ["Site"])),
             ],
             path: "Tests/HTML Tests"
         ),

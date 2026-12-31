@@ -10,6 +10,7 @@
             public var icon: Icon?
             public var touchIcon: String?
             public var manifest: String?
+            public var preview: Preview?
             public var viewport: String = "width=device-width, initial-scale=1"
         }
     }

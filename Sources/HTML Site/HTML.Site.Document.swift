@@ -1,7 +1,9 @@
 #if Site
     import HTML
     public import HTML_CSS
+    import HTML_Open_Graph
     public import IETF_BCP_47
+    import Open_Graph
     import Unicode_CLDR
 
     extension HTML.Site {
@@ -62,6 +64,11 @@
                     WHATWG.HTML.Title.Element { title }
                     if let description {
                         HTML.meta(name: "description", content: .init(value: description))
+                    }
+                    if let preview = site.preview {
+                        WHATWG.HTML.Meta.Element.ogp(
+                            OpenGraph.Object(title: title, kind: .website, images: [], url: preview.address, description: description ?? preview.description)
+                        )
                     }
                     head
                     if let icon = site.icon {
