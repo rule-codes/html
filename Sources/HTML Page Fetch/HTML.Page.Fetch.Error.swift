@@ -6,7 +6,7 @@
     import WHATWG_HTML
 
     extension HTML.Page.Fetch {
-        public enum Error: Swift.Error, Sendable, Equatable {
+        public enum Error: Swift.Error, Equatable {
             case client(HTTP.Client.Error)
             case status(Int)
         }
