@@ -7,11 +7,12 @@
     import HTTP_Client
     import IETF_RFC_3986
     import IETF_RFC_9110
+    import Standard_Library_Extensions_Test_Support
     import Testing
     import WHATWG_HTML
 
     extension HTML.Page.Fetch {
-        @Suite(.timeLimit(.minutes(1)))
+        @Suite(.hang)
         struct Unit {
             typealias Response = IETF.RFC.`9110`.Message.Response<[Byte]>
 

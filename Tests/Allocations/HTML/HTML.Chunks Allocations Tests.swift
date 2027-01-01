@@ -29,7 +29,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Reading chunks allocates their rendering`() {
             let chunks = HTML.Chunks(Renderer.Document.Empty())
             // CEILING: the rendering, its state and the buffer of its bytes.

@@ -476,6 +476,7 @@ let package = Package(
                 .product(name: "IETF RFC 3986", package: "ietf-rfc-3986", condition: .when(traits: ["Fetch"])),
                 .product(name: "IETF RFC 9110", package: "ietf-rfc-9110", condition: .when(traits: ["Fetch"])),
                 .product(name: "Byte", package: "byte", condition: .when(traits: ["Fetch"])),
+                .product(name: "Standard Library Extensions Test Support", package: "standard-library-extensions", condition: .when(traits: ["Fetch"])),
             ]
         ),
         .testTarget(
@@ -518,6 +519,7 @@ let package = Package(
                 .product(name: "IETF RFC 4648", package: "ietf-rfc-4648", condition: .when(traits: ["SVG", "Site"])),
                 .product(name: "W3C CSP", package: "w3c-csp", condition: .when(traits: ["Site"])),
                 .product(name: "IETF RFC 3986", package: "ietf-rfc-3986", condition: .when(traits: ["Site"])),
+                .product(name: "Standard Library Extensions Test Support", package: "standard-library-extensions"),
             ],
             path: "Tests/HTML Tests"
         ),
@@ -565,6 +567,7 @@ let package = Package(
                 .product(name: "W3C CSS Selectors", package: "w3c-css", condition: .when(traits: ["CSS", "Layout", "Markdown", "Site"])),
                 .product(name: "W3C CSS Syntax", package: "w3c-css", condition: .when(traits: ["CSS", "Layout", "Markdown", "Site"])),
                 .product(name: "W3C CSS Pseudo Classes", package: "w3c-css", condition: .when(traits: ["CSS", "Layout", "Markdown", "Site"])),
+                .product(name: "Standard Library Extensions Test Support", package: "standard-library-extensions", condition: .when(traits: ["CSS", "Layout", "Markdown", "Site"])),
             ]
         ),
         .testTarget(

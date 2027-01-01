@@ -2,11 +2,12 @@ import Byte
 import HTML
 import HTML_Test_Support
 import Renderer_Document
+import Standard_Library_Extensions_Test_Support
 import Stream
 import Testing
 import WHATWG_HTML
 
-@Suite(.timeLimit(.minutes(1)))
+@Suite(.hang)
 struct `HTML.Chunks Tests` {}
 
 private struct Refused: Swift.Error, Equatable {}
