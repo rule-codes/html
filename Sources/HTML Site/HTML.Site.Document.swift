@@ -70,6 +70,9 @@
                             OpenGraph.Object(title: title, kind: .website, images: [], url: preview.address, description: description ?? preview.description)
                         )
                     }
+                    if let preview = site.preview, preview.canonical, indexing == .index {
+                        HTML.link(href: .init(value: preview.address.value), rel: .canonical)
+                    }
                     head
                     if let icon = site.icon {
                         if let type = icon.type {

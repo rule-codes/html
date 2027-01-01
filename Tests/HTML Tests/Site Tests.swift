@@ -59,6 +59,20 @@
         }
 
         @Test
+        func `An indexed page names the canonical address where its preview says so`() throws {
+            var site = HTML.Site.Setting(mark: .init("census", to: "/"), labels: `Site Tests`.labels).site
+            let language = try IETF.BCP.`47`.Tag("en")
+            let link = #"<link href="https://example.org/status" rel="canonical">"#
+
+            site.preview = .init(.init(unchecked: "https://example.org/status"))
+            #expect(!(try String(HTML.Site.Document(site, title: "Status", language: language) { HTML.p { "Body" } })).contains("canonical"))
+
+            site.preview?.canonical = true
+            #expect(try String(HTML.Site.Document(site, title: "Status", language: language) { HTML.p { "Body" } }).contains(link))
+            #expect(!(try String(HTML.Site.Document(site, title: "Status", language: language, indexing: .noindex) { HTML.p { "Body" } })).contains("canonical"))
+        }
+
+        @Test
         func `A page has the document, the frame, the tabs, the title and the content`() throws {
             let setting = HTML.Site.Setting(mark: .init("census", to: "/"), labels: `Site Tests`.labels)
             let page = try String(
