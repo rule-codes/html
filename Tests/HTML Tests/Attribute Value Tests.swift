@@ -116,8 +116,6 @@ import WHATWG_HTML
         #expect(WHATWG.HTML.Accept.Attribute.FileType.extension("x").value == ".x")
         #expect(WHATWG.HTML.Accept.Attribute.FileType.ext(".y").value == ".y")
         #expect(WHATWG.HTML.Accept.Attribute.FileType.mime("c/d").value == "c/d")
-        #expect(WHATWG.HTML.Audio.Element.ControlsList(nodownload: true, nofullscreen: true, noremoteplayback: true).description == "nodownload nofullscreen noremoteplayback")
-        #expect(WHATWG.HTML.Audio.Element.ControlsList().description.isEmpty)
         #expect(WHATWG.HTML.Autocomplete.Attribute.contact(.home, .email).rawValue == "home email")
         #expect(WHATWG.HTML.Autocomplete.Attribute.section("a", .name(.name), .webauthn).rawValue == "section-a name webauthn")
         #expect(WHATWG.HTML.Elementtiming.Attribute.Category("x").value == "x")

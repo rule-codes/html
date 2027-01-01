@@ -100,7 +100,6 @@ import WHATWG_HTML
         expect(WHATWG.HTML.Map.Element.self)
         expect(WHATWG.HTML.Area.Element.self)
         expect(WHATWG.HTML.Canvas.Element.self)
-        expect(WHATWG.HTML.FencedFrame.Element.self)
         expect(WHATWG.HTML.Table.Element.self)
         expect(WHATWG.HTML.Caption.Element.self)
         expect(WHATWG.HTML.TableColumnGroup.Element.self)

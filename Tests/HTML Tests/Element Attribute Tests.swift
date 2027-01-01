@@ -151,11 +151,6 @@ import WHATWG_HTML
         #expect(try String(html) == ##"<object usemap="#m" width="3" height="2" name="n" form="f" type="text/plain" data="a">c</object>"##)
     }
 
-    @Test func `FencedFrame writes the attributes it holds`() throws {
-        let html = WHATWG.HTML.FencedFrame.Element(allow: "a", height: 2, width: 3) { "c" }
-        #expect(try String(html) == #"<fencedframe width="3" height="2" allow="a">c</fencedframe>"#)
-    }
-
     @Test func `FieldSet writes the attributes it holds`() throws {
         let html = WHATWG.HTML.FieldSet.Element(disabled: .init(), form: "f", name: "n") { "c" }
         #expect(try String(html) == #"<fieldset name="n" form="f" disabled>c</fieldset>"#)

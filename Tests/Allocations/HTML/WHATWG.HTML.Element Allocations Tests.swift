@@ -42,7 +42,6 @@
         static let elementEmbed = WHATWG.HTML.Embed.Element()
         static let elementEmphasis = WHATWG.HTML.Emphasis.Element()
         static let elementExternalObject = WHATWG.HTML.ExternalObject.Element()
-        static let elementFencedFrame = WHATWG.HTML.FencedFrame.Element()
         static let elementFieldSet = WHATWG.HTML.FieldSet.Element()
         static let elementFigure = WHATWG.HTML.Figure.Element()
         static let elementFigureCaption = WHATWG.HTML.FigureCaption.Element()
@@ -375,13 +374,6 @@
         func `WHATWG.HTML.ExternalObject.Element.callAsFunction(_:) makes no allocation`() {
             Self.record("WHATWG.HTML.ExternalObject.Element.callAsFunction(_:)", expected: 0) {
                 Benchmark.consume(Self.elementExternalObject { HTML.Empty() })
-            }
-        }
-
-        @Test
-        func `WHATWG.HTML.FencedFrame.Element.callAsFunction(_:) makes no allocation`() {
-            Self.record("WHATWG.HTML.FencedFrame.Element.callAsFunction(_:)", expected: 0) {
-                Benchmark.consume(Self.elementFencedFrame { HTML.Empty() })
             }
         }
 
