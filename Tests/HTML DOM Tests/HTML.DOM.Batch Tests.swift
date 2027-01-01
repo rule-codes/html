@@ -14,6 +14,7 @@
 
         @Test
         func `a batch builds a tree in one flush`() {
+            HTML.DOM.Runtime.shared.unmount()
             let memory = HTML.DOM.Memory()
             var batch = HTML.DOM.Batch()
             let root = batch.select("#app")
@@ -30,6 +31,7 @@
 
         @Test
         func `insert before an anchor puts the child in front of it`() {
+            HTML.DOM.Runtime.shared.unmount()
             let memory = HTML.DOM.Memory()
             var batch = HTML.DOM.Batch()
             let root = batch.select("#app")
@@ -43,6 +45,7 @@
 
         @Test
         func `a removed node's id is reused`() {
+            HTML.DOM.Runtime.shared.unmount()
             var batch = HTML.DOM.Batch()
             let first = batch.element("p")
             batch.remove(first)
@@ -52,6 +55,7 @@
 
         @Test
         func `a released node's id is reused`() {
+            HTML.DOM.Runtime.shared.unmount()
             var batch = HTML.DOM.Batch()
             let first = batch.element("p")
             batch.release(first)
@@ -60,6 +64,7 @@
 
         @Test
         func `attributes, properties, text data and unset round-trip`() {
+            HTML.DOM.Runtime.shared.unmount()
             let memory = HTML.DOM.Memory()
             var batch = HTML.DOM.Batch()
             let root = batch.select("#app")
@@ -79,6 +84,7 @@
 
         @Test
         func `a listener receives its dispatch`() {
+            HTML.DOM.Runtime.shared.unmount()
             let memory = HTML.DOM.Memory()
             var batch = HTML.DOM.Batch()
             let root = batch.select("#app")
@@ -100,6 +106,7 @@
 
         @Test
         func `a string is written behind its length in eight bytes`() {
+            HTML.DOM.Runtime.shared.unmount()
             var batch = HTML.DOM.Batch()
             _ = batch.element("p")
             let bytes: [UInt8] = [1, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0x70]
@@ -109,6 +116,7 @@
 
         @Test
         func `a byte that names no operation gives none`() {
+            HTML.DOM.Runtime.shared.unmount()
             for operation in HTML.DOM.Operation.allCases { #expect(HTML.DOM.Operation(Byte(operation)) == operation) }
             #expect(HTML.DOM.Operation(Byte(bitPattern: 0)) == nil)
             #expect(HTML.DOM.Operation(Byte(bitPattern: 16)) == nil)
@@ -116,6 +124,7 @@
 
         @Test
         func `the script handles every operation`() {
+            HTML.DOM.Runtime.shared.unmount()
             for operation in HTML.DOM.Operation.allCases {
                 #expect(HTML.DOM.Script.source.contains("case \(UInt8(bitPattern: Byte(operation))):"))
             }
@@ -123,18 +132,21 @@
 
         @Test
         func `the script gives a command module an empty argument list`() {
+            HTML.DOM.Runtime.shared.unmount()
             #expect(HTML.DOM.Script.source.contains("args_sizes_get(count, size)"))
             #expect(HTML.DOM.Script.source.contains("args_get()"))
         }
 
         @Test
         func `the script gives a module an empty environment`() {
+            HTML.DOM.Runtime.shared.unmount()
             #expect(HTML.DOM.Script.source.contains("environ_sizes_get(count, size)"))
             #expect(HTML.DOM.Script.source.contains("environ_get()"))
         }
 
         @Test
         func `the script takes the page's own imports and stubs only the rest`() {
+            HTML.DOM.Runtime.shared.unmount()
             #expect(HTML.DOM.Script.source.contains("export async function start(url, more = () => ({}))"))
             #expect(HTML.DOM.Script.source.contains("more({ memory: () => memory, exports: () => exports })"))
             #expect(HTML.DOM.Script.source.contains("supplied[from]?.[name]"))

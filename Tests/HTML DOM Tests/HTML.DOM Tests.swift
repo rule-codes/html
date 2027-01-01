@@ -55,23 +55,20 @@
         }
     }
 
-    @Suite(.serialized)
+    @Suite
     enum `HTML.DOM Tests` {}
 
     extension `HTML.DOM Tests` {
         @MainActor
-        @Suite(.serialized)
-        struct `A mounted view renders once and patches only what changed` {
-            init() {
-                HTML.DOM.Runtime.shared.unmount()
-            }
-        }
+        @Suite
+        struct `A mounted view renders once and patches only what changed` {}
     }
 
     extension `HTML.DOM Tests`.`A mounted view renders once and patches only what changed` {
 
         @Test
         func `mount renders the view in one flush`() {
+            HTML.DOM.Runtime.shared.unmount()
             let memory = HTML.DOM.Memory()
             let model = Model()
             HTML.DOM.mount(in: "#app", host: memory.host) { Counter(model: model) }
@@ -81,6 +78,7 @@
 
         @Test
         func `a click changes state and only the changed text is patched`() {
+            HTML.DOM.Runtime.shared.unmount()
             let memory = HTML.DOM.Memory()
             let model = Model()
             HTML.DOM.mount(in: "#app", host: memory.host) { Counter(model: model) }
@@ -95,6 +93,7 @@
 
         @Test
         func `several changes before a tick render once`() {
+            HTML.DOM.Runtime.shared.unmount()
             let memory = HTML.DOM.Memory()
             let model = Model()
             let mount = HTML.DOM.mount(in: "#app", host: memory.host) { Counter(model: model) }
@@ -108,6 +107,7 @@
 
         @Test
         func `a change after unmounting asks no host and disturbs no later mount`() {
+            HTML.DOM.Runtime.shared.unmount()
             let old = HTML.DOM.Memory()
             let model = Model()
             HTML.DOM.mount(in: "#app", host: old.host) { Counter(model: model) }
@@ -123,6 +123,7 @@
 
         @Test
         func `a mount that is unmounted before its tick is not rendered again`() {
+            HTML.DOM.Runtime.shared.unmount()
             let memory = HTML.DOM.Memory()
             let model = Model()
             let mount = HTML.DOM.mount(in: "#app", host: memory.host) { Counter(model: model) }
@@ -135,6 +136,7 @@
 
         @Test
         func `a tick without a change does nothing`() {
+            HTML.DOM.Runtime.shared.unmount()
             let memory = HTML.DOM.Memory()
             let model = Model()
             let mount = HTML.DOM.mount(in: "#app", host: memory.host) { Counter(model: model) }
@@ -145,6 +147,7 @@
 
         @Test
         func `state the view did not read does not re-render`() {
+            HTML.DOM.Runtime.shared.unmount()
             let memory = HTML.DOM.Memory()
             let model = Model()
             HTML.DOM.mount(in: "#app", host: memory.host) { Counter(model: model) }
@@ -154,6 +157,7 @@
 
         @Test
         func `keyed rows keep their elements when reordered`() {
+            HTML.DOM.Runtime.shared.unmount()
             let memory = HTML.DOM.Memory()
             let model = Model()
             HTML.DOM.mount(in: "#app", host: memory.host) { Rows(model: model) }
@@ -171,6 +175,7 @@
 
         @Test
         func `keyed rows are added and removed in place`() {
+            HTML.DOM.Runtime.shared.unmount()
             let memory = HTML.DOM.Memory()
             let model = Model()
             HTML.DOM.mount(in: "#app", host: memory.host) { Rows(model: model) }
@@ -183,6 +188,7 @@
 
         @Test
         func `value and checked bindings write back and re-render`() {
+            HTML.DOM.Runtime.shared.unmount()
             let memory = HTML.DOM.Memory()
             let model = Model()
             HTML.DOM.mount(in: "#app", host: memory.host) { Form(model: model) }
@@ -199,6 +205,7 @@
 
         @Test
         func `listeners are reused across renders`() {
+            HTML.DOM.Runtime.shared.unmount()
             let memory = HTML.DOM.Memory()
             let model = Model()
             HTML.DOM.mount(in: "#app", host: memory.host) { Counter(model: model) }
@@ -214,6 +221,7 @@
 
         @Test
         func `an attribute, a listener and an element that a render drops leave the page`() {
+            HTML.DOM.Runtime.shared.unmount()
             let memory = HTML.DOM.Memory()
             let model = Model()
             HTML.DOM.mount(in: "#app", host: memory.host) {
@@ -239,6 +247,7 @@
 
         @Test
         func `mounting replaces what the page held`() {
+            HTML.DOM.Runtime.shared.unmount()
             let memory = HTML.DOM.Memory()
             memory.root.children = [HTML.DOM.Memory.Element(name: "p", data: "")]
             HTML.DOM.mount(in: "#app", host: memory.host) { HTML.b { "new" } }
@@ -247,6 +256,7 @@
 
         @Test
         func `an unchanged attribute is not written again, and a changed one is`() {
+            HTML.DOM.Runtime.shared.unmount()
             let memory = HTML.DOM.Memory()
             let model = Model()
             HTML.DOM.mount(in: "#app", host: memory.host) {
@@ -261,6 +271,7 @@
 
         @Test
         func `the state of a control is a property, never an attribute`() {
+            HTML.DOM.Runtime.shared.unmount()
             let memory = HTML.DOM.Memory()
             let model = Model()
             HTML.DOM.mount(in: "#app", host: memory.host) {
@@ -283,6 +294,7 @@
 
         @Test
         func `a row that moves shows its new text`() {
+            HTML.DOM.Runtime.shared.unmount()
             let memory = HTML.DOM.Memory()
             let model = Model()
             HTML.DOM.mount(in: "#app", host: memory.host) {
@@ -298,6 +310,7 @@
 
         @Test
         func `a listener inside an element that goes is removed, and its id is used again`() {
+            HTML.DOM.Runtime.shared.unmount()
             let memory = HTML.DOM.Memory()
             let model = Model()
             HTML.DOM.mount(in: "#app", host: memory.host) {
@@ -316,6 +329,7 @@
 
         @Test
         func `unmounting forgets the mounts, the ids and the timers`() {
+            HTML.DOM.Runtime.shared.unmount()
             let memory = HTML.DOM.Memory()
             let model = Model()
             HTML.DOM.mount(in: "#app", host: memory.host) {
@@ -340,6 +354,7 @@
 
         @Test
         func `an element that stays but stops listening loses its listener`() {
+            HTML.DOM.Runtime.shared.unmount()
             let memory = HTML.DOM.Memory()
             let model = Model()
             HTML.DOM.mount(in: "#app", host: memory.host) {
@@ -359,6 +374,7 @@
 
         @Test
         func `two mounts that change together ask for one tick, which renders both`() {
+            HTML.DOM.Runtime.shared.unmount()
             let first = HTML.DOM.Memory()
             let second = HTML.DOM.Memory()
             let model = Model()
@@ -373,6 +389,7 @@
 
         @Test
         func `a listener that stays runs the action of the last render`() {
+            HTML.DOM.Runtime.shared.unmount()
             let memory = HTML.DOM.Memory()
             let model = Model()
             var seen: [Int] = []
@@ -388,6 +405,7 @@
 
         @Test
         func `each round of changes asks for a tick of its own, also after unmounting`() {
+            HTML.DOM.Runtime.shared.unmount()
             let memory = HTML.DOM.Memory()
             let model = Model()
             HTML.DOM.mount(in: "#app", host: memory.host) { Counter(model: model) }
@@ -404,6 +422,7 @@
 
         @Test
         func `an element listens alone, and its neighbour does not`() {
+            HTML.DOM.Runtime.shared.unmount()
             let memory = HTML.DOM.Memory()
             HTML.DOM.mount(in: "#app", host: memory.host) {
                 HTML.button { "a" }.on(.click) {}
@@ -414,6 +433,7 @@
 
         @Test
         func `the same view renders to a string on the server`() throws {
+            HTML.DOM.Runtime.shared.unmount()
             let model = Model()
             #expect(try String(Counter(model: model)).contains("<button>+</button>"))
         }

@@ -11,11 +11,7 @@
     extension `HTML.DOM Tests` {
         @MainActor
         @Suite
-        struct `A sink records document events as virtual nodes` {
-            init() {
-                HTML.DOM.Runtime.shared.unmount()
-            }
-        }
+        struct `A sink records document events as virtual nodes` {}
     }
 
     extension `HTML.DOM Tests`.`A sink records document events as virtual nodes` {
@@ -30,6 +26,7 @@
 
         @Test
         func `text, breaks and images are leaves`() {
+            HTML.DOM.Runtime.shared.unmount()
             let sink = HTML.DOM.Sink(style: { _ in "" })
             let context = sink.context
             context.text("a")
@@ -42,6 +39,7 @@
 
         @Test
         func `each block and inline role takes its element name`() {
+            HTML.DOM.Runtime.shared.unmount()
             let sink = HTML.DOM.Sink(style: { _ in "" })
             let context = sink.context
             let blocks: [Renderer.Document.Semantic.Block?] = [
@@ -64,6 +62,7 @@
 
         @Test
         func `lists, items, links and elements nest what is pushed inside them`() {
+            HTML.DOM.Runtime.shared.unmount()
             let sink = HTML.DOM.Sink(style: { _ in "" })
             let context = sink.context
             context.push.list(kind: .ordered)
@@ -82,6 +81,7 @@
 
         @Test
         func `attributes and classes apply to the next element only and are restored`() {
+            HTML.DOM.Runtime.shared.unmount()
             let sink = HTML.DOM.Sink(style: { _ in "" })
             let context = sink.context
             context.push.attributes()
@@ -102,6 +102,7 @@
 
         @Test
         func `ten names set from the outermost call in keep the order written, each once`() {
+            HTML.DOM.Runtime.shared.unmount()
             let sink = HTML.DOM.Sink(style: { _ in "" })
             let context = sink.context
             for name in ["c9", "c8", "c7", "c6", "c5", "c4", "c3", "c2", "c1", "c0", "c9"] {
@@ -115,6 +116,7 @@
 
         @Test
         func `a restore or a pop with nothing saved leaves no attributes`() {
+            HTML.DOM.Runtime.shared.unmount()
             let sink = HTML.DOM.Sink(style: { _ in "" })
             let context = sink.context
             context.pop.attributes()
@@ -127,6 +129,7 @@
 
         @Test
         func `an attribute set around an element comes back after it`() {
+            HTML.DOM.Runtime.shared.unmount()
             let sink = HTML.DOM.Sink(style: { _ in "" })
             let context = sink.context
             context.push.attributes()
@@ -144,6 +147,7 @@
 
         @Test
         func `an identity keys its direct children in order`() {
+            HTML.DOM.Runtime.shared.unmount()
             let sink = HTML.DOM.Sink(style: { _ in "" })
             let context = sink.context
             context.push.identity(.init(1))
@@ -160,6 +164,7 @@
 
         @Test
         func `a registered style and a listener reach the sink`() {
+            HTML.DOM.Runtime.shared.unmount()
             var rules: [HTML.Style.Rule] = []
             let sink = HTML.DOM.Sink(style: {
                 rules.append($0)
@@ -179,17 +184,14 @@
     extension `HTML.DOM Tests` {
         @MainActor
         @Suite
-        struct `A mount registers styles and the runtime reaches its host` {
-            init() {
-                HTML.DOM.Runtime.shared.unmount()
-            }
-        }
+        struct `A mount registers styles and the runtime reaches its host` {}
     }
 
     extension `HTML.DOM Tests`.`A mount registers styles and the runtime reaches its host` {
 
         @Test
         func `a view's inline style becomes one rule in the page`() {
+            HTML.DOM.Runtime.shared.unmount()
             let memory = HTML.DOM.Memory()
             HTML.DOM.mount(in: "#app", host: memory.host) {
                 HTML.p { "a" }.css.inlineStyle("color", "red")
@@ -200,6 +202,7 @@
 
         @Test
         func `a rule is written once, with its selector, pseudo class and at-rule`() {
+            HTML.DOM.Runtime.shared.unmount()
             let memory = HTML.DOM.Memory()
             let mount = HTML.DOM.mount(in: "#app", host: memory.host) { HTML.p { "a" } }
             let rule = HTML.Style.Rule(
@@ -216,6 +219,7 @@
 
         @Test
         func `a listener that a render drops is removed from the runtime`() {
+            HTML.DOM.Runtime.shared.unmount()
             let memory = HTML.DOM.Memory()
             let model = Model()
             let mount = HTML.DOM.mount(in: "#app", host: memory.host) {
@@ -234,6 +238,7 @@
 
         @Test
         func `a mount the runtime no longer holds still renders`() {
+            HTML.DOM.Runtime.shared.unmount()
             let memory = HTML.DOM.Memory()
             let mount = HTML.DOM.mount(in: "#app", host: memory.host) { HTML.p { "a" } }
             HTML.DOM.Runtime.shared.unmount()
@@ -243,6 +248,7 @@
 
         @Test
         func `without a mount the runtime's host does nothing`() {
+            HTML.DOM.Runtime.shared.unmount()
             let runtime = HTML.DOM.Runtime.shared
             let host = runtime.host
             host.flush([])

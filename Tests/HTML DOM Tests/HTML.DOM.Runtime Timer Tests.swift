@@ -6,18 +6,15 @@
 
     extension `HTML.DOM Tests` {
         @MainActor
-        @Suite(.serialized)
-        struct `A timer asks the host once and runs its body when it fires` {
-            init() {
-                HTML.DOM.Runtime.shared.unmount()
-            }
-        }
+        @Suite
+        struct `A timer asks the host once and runs its body when it fires` {}
     }
 
     extension `HTML.DOM Tests`.`A timer asks the host once and runs its body when it fires` {
 
         @Test
         func `a timer runs after its delay and not before`() {
+            HTML.DOM.Runtime.shared.unmount()
             let memory = HTML.DOM.Memory()
             let model = Model()
             HTML.DOM.mount(in: "#app", host: memory.host) { Counter(model: model) }
@@ -35,6 +32,7 @@
 
         @Test
         func `timers fire in the order they are due`() {
+            HTML.DOM.Runtime.shared.unmount()
             let memory = HTML.DOM.Memory()
             let model = Model()
             HTML.DOM.mount(in: "#app", host: memory.host) { Counter(model: model) }
@@ -49,6 +47,7 @@
 
         @Test
         func `a token fires its body once`() {
+            HTML.DOM.Runtime.shared.unmount()
             let memory = HTML.DOM.Memory()
             HTML.DOM.mount(in: "#app", host: memory.host) { Counter(model: Model()) }
             var runs = 0

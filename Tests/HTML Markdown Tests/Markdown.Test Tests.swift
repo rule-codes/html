@@ -8,7 +8,7 @@
         @Suite struct Test {
             @Suite struct Unit {}
             @Suite struct Integration {}
-            @Suite(.serialized) struct Performance {}
+            @Suite struct Performance {}
         }
     }
 
