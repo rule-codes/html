@@ -61,7 +61,7 @@
         }
 
         mutating func render(_ node: CommonMark.HTML.Fragment.Item) -> Actions {
-            switch node {
+            switch configuration.trust.admitted(node) {
             case .element(let element, let children):
                 return render(element, children: children)
 
@@ -241,7 +241,8 @@
             let handled = Markdown.HTML.Render.Configuration.Directives.Directive(
                 name: directive.name,
                 arguments: directive.arguments,
-                children: childrenView
+                children: childrenView,
+                trust: configuration.trust
             )
 
             switch configuration.directives.handler(handled) {

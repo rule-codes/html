@@ -5,27 +5,29 @@
     extension CommonMark.Document {
         public struct View: HTML::HTML.View, Sendable {
             public let document: CommonMark.Document
+            public let trust: Markdown.HTML.Trust
         }
     }
 
     extension CommonMark.Document.View {
-        public init(_ document: CommonMark.Document) {
+        public init(_ document: CommonMark.Document, trust: Markdown.HTML.Trust = .untrusted) {
             self.document = document
+            self.trust = trust
         }
 
         public var body: [HTML.Erased] {
-            return Self.views(CommonMark.HTML.Fragment(CommonMark.HTML.nodes(document)))
+            return Self.views(CommonMark.HTML.Fragment(CommonMark.HTML.nodes(document)), trust: trust)
         }
     }
 
     extension CommonMark.Document.View {
-        static func views(_ fragment: CommonMark.HTML.Fragment) -> [HTML.Erased] {
-            fragment.map(view)
+        static func views(_ fragment: CommonMark.HTML.Fragment, trust: Markdown.HTML.Trust) -> [HTML.Erased] {
+            fragment.map { view($0, trust: trust) }
         }
 
-        static func view(_ item: CommonMark.HTML.Fragment.Item) -> HTML.Erased {
-            switch item {
-            case .element(let element, let children): view(element, views(children))
+        static func view(_ item: CommonMark.HTML.Fragment.Item, trust: Markdown.HTML.Trust) -> HTML.Erased {
+            switch trust.admitted(item) {
+            case .element(let element, let children): view(element, views(children, trust: trust))
             case .text(let text): HTML.Erased(text)
             case .raw(let html): HTML.Erased(HTML.Raw(html))
             case .block: HTML.Erased(HTML.Empty())

@@ -30,7 +30,7 @@
                     .rendered(
                         HTML.Erased {
                             HTML.Layout.vertical(alignment: .center) {
-                                WHATWG.HTML.Anchor.Element(href: .init(directive.arguments.first?.value ?? "")) {
+                                WHATWG.HTML.Anchor.Element(href: .init(directive.address(directive.arguments.first?.value) ?? "")) {
                                     directive.children
                                 }
                                 .css
@@ -47,10 +47,10 @@
                         HTML.Erased {
                             WHATWG.HTML.Video.Element {
                                 WHATWG.HTML.Source.Element(
-                                    src: directive["source"].map(WHATWG.HTML.Src.Attribute.init)
+                                    src: directive.address(directive["source"]).map(WHATWG.HTML.Src.Attribute.init)
                                 )
                             }
-                            .attribute("poster", directive["poster"])
+                            .attribute("poster", directive.address(directive["poster"]))
                             .attribute("controls")
                             .attribute("playsinline")
                             .css

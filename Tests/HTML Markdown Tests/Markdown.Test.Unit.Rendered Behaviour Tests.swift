@@ -328,7 +328,7 @@
                     """,
                     parser: Markdown.HTML.Render.parser
                 )
-                let written = try String(CommonMark.Document.View(document))
+                let written = try String(CommonMark.Document.View(document, trust: .trusted))
                 for tag in ["h1", "h2", "h3", "h4", "h5", "h6", "p", "em", "strong", "a", "blockquote", "ul", "ol", "li", "pre", "code"] {
                     #expect(written.contains("</\(tag)>"))
                 }
@@ -348,8 +348,8 @@
             }
 
             @Test
-            func `raw blocks pass through and code keeps its highlighted lines apart`() throws {
-                #expect(try Self.html("<div>raw</div>").contains("<div>raw</div>"))
+            func `raw HTML is written as text and code keeps its highlighted lines apart`() throws {
+                #expect(try !Self.html("<div>raw</div>").contains("<div>raw</div>"))
                 #expect(try !Self.html("```swift:2\nlet a = 1\n```").contains("swift:2"))
             }
 

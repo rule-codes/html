@@ -231,6 +231,7 @@ let package = Package(
                 .product(name: "Renderer Document", package: "renderer", condition: .when(traits: ["Markdown"])),
                 .product(name: "Standard Library Extensions", package: "standard-library-extensions", condition: .when(traits: ["Markdown"])),
                 .product(name: "Product Macro", package: "product", condition: .when(traits: ["Markdown"])),
+                .product(name: "WHATWG URL", package: "whatwg-url", condition: .when(traits: ["Markdown"])),
             ]
         ),
         .target(
