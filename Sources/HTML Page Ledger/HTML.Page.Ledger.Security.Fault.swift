@@ -8,6 +8,7 @@
         public enum Fault: Sendable, Hashable {
             case missing
             case invalid(IETF.RFC.`9116`.File.Error)
+            case expired(IETF.RFC.`3339`.DateTime)
             case soon(IETF.RFC.`3339`.DateTime)
             case late(IETF.RFC.`3339`.DateTime)
         }
@@ -30,6 +31,9 @@
 
             case .invalid(let error):
                 "security.txt: \(error)"
+
+            case .expired(let date):
+                "security.txt: expired \(date): set Expires to a date less than a year ahead"
 
             case .soon(let date):
                 "security.txt: expires \(date), less than 30 days away: set Expires to a date less than a year ahead"

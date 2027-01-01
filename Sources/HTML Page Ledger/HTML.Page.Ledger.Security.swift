@@ -19,6 +19,7 @@
                 return .invalid(error)
             }
             let left = Time.Instant(expires) - now
+            if left <= .zero { return .expired(expires) }
             if left < .seconds(30 * 86_400) { return .soon(expires) }
             if left > .seconds(366 * 86_400) { return .late(expires) }
             return nil

@@ -5,9 +5,14 @@
     import Testing
 
     @Suite struct `HTML.Page.Ledger.Security Tests` {
-        private func problems(_ expires: String) -> [String] {
+        private func report(_ expires: String) -> HTML.Page.Ledger.Report {
             let text = "Contact: mailto:security@example.com\n\(expires)Policy: https://example.com/security/\n"
-            return Fixture.problems(Fixture.site(files: ["/.well-known/security.txt": text])).map(\.description)
+            let site = Fixture.site(files: ["/.well-known/security.txt": text])
+            return HTML.Page.Ledger.Report(site, against: [Fixture.ledger], at: Fixture.now)
+        }
+
+        private func problems(_ expires: String) -> [String] {
+            report(expires).problems.map(\.description)
         }
 
         @Test(arguments: [
@@ -15,15 +20,24 @@
         ])
         func `a date from 30 days to a year ahead passes`(expires: String) {
             #expect(problems(expires).isEmpty)
+            #expect(report(expires).warnings.isEmpty)
         }
 
-        @Test(arguments: ["2026-12-03T00:00:00Z", "2026-01-01T00:00:00Z"])
-        func `a date less than 30 days away fails`(date: String) {
+        @Test(arguments: ["2026-12-03T00:00:00Z", "2026-11-04T00:00:01Z"])
+        func `a date less than 30 days away warns and does not fail`(date: String) {
+            let report = report("Expires: \(date)\n")
+            let warning = "security.txt: expires \(date), less than 30 days away: set Expires to a date less than a year ahead"
+            #expect(report.problems.isEmpty)
+            #expect(report.warnings.map(\.description) == [warning])
+            #expect(report.description.split(separator: "\n").last == "WARN \(warning)")
+        }
+
+        @Test(arguments: ["2026-11-04T00:00:00Z", "2026-01-01T00:00:00Z"])
+        func `an expired date fails`(date: String) {
             #expect(
-                problems("Expires: \(date)\n") == [
-                    "security.txt: expires \(date), less than 30 days away: set Expires to a date less than a year ahead"
-                ]
+                problems("Expires: \(date)\n") == ["security.txt: expired \(date): set Expires to a date less than a year ahead"]
             )
+            #expect(report("Expires: \(date)\n").warnings.isEmpty)
         }
 
         @Test func `a date more than a year ahead fails`() {
