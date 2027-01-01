@@ -62,7 +62,7 @@
         func `An indexed page names the canonical address where its preview says so`() throws {
             var site = HTML.Site.Setting(mark: .init("census", to: "/"), labels: `Site Tests`.labels).site
             let language = try IETF.BCP.`47`.Tag("en")
-            let link = #"<link href="https://example.org/status" rel="canonical">"#
+            let link = #"<link rel="canonical" href="https://example.org/status">"#
 
             site.preview = .init(.init(unchecked: "https://example.org/status"))
             #expect(!(try String(HTML.Site.Document(site, title: "Status", language: language) { HTML.p { "Body" } })).contains("canonical"))
