@@ -94,7 +94,14 @@
         }
 
         @Test
-        func `The row scrolls sideways without wrapping, with the menus at its right end and their lists outside the scrolling`() {
+        func `On a wide screen the row wraps, so no chip or menu waits behind a scroll`() {
+            let sheet = W3C.CSS.Stylesheet.Formatter()(HTML.Site.Sheet.gallery)
+            let wide = sheet.split(separator: "@media (min-width: 641px){", maxSplits: 1).dropFirst().first
+            #expect(wide?.hasPrefix(".site-strip,.site-strip>.site-chips{flex-wrap:wrap}") == true)
+        }
+
+        @Test
+        func `The row of a narrow screen scrolls sideways without wrapping, with the menus at its right end and their lists outside the scrolling`() {
             let sheet = W3C.CSS.Stylesheet.Formatter()(HTML.Site.Sheet.gallery)
             #expect(sheet.contains(".site-filters{position:relative;"))
             #expect(sheet.contains("overflow-x:auto"))

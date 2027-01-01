@@ -96,6 +96,11 @@
             W3C.CSS.Rule(W3C.CSS.Selector.class(HTML.Site.Class.choosers)) {
                 $0.display(.flex).gap(.px(4)).marginLeft(.auto).whiteSpace(.nowrap)
             }
+            W3C.CSS.Rule.media(W3C.CSS.Media.minWidth(.px(narrow + 1))) {
+                W3C.CSS.Rule(W3C.CSS.Selector.class(HTML.Site.Class.strip), W3C.CSS.Selector.class(HTML.Site.Class.strip).child(W3C.CSS.Selector.class(HTML.Site.Class.chips))) {
+                    $0.flexWrap(.wrap)
+                }
+            }
             W3C.CSS.Rule(W3C.CSS.Selector.class(HTML.Site.Class.chooser).child(W3C.CSS.Selector.type("summary"))) {
                 $0.padding(.verticalHorizontal(.px(6), .px(10)))
                     .borderRadius(.init(radius: .px(Corner.pill)))
