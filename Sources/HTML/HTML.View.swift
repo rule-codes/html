@@ -141,16 +141,6 @@ extension HTML.View {
 extension HTML.View {
 
     @discardableResult
-    package func attributionSrc(
-        _ value: WHATWG.HTML.AttributionSrc.Attribute?
-    ) -> HTML._Attributes<Self> {
-        self.attribute(serialized: value)
-    }
-}
-
-extension HTML.View {
-
-    @discardableResult
     package func autocomplete(
         _ value: WHATWG.HTML.Autocomplete.Attribute?
     ) -> HTML._Attributes<Self> {

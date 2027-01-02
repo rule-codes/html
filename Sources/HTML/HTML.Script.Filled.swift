@@ -50,7 +50,6 @@ extension HTML.Script.Filled {
         .blocking(element.blocking)
         .crossorigin(element.crossorigin)
         .nonce(element.nonce)
-        .attributionSrc(element.attributionsrc)
     }
 }
 

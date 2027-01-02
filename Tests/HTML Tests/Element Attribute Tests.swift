@@ -4,8 +4,8 @@ import WHATWG_HTML
 
 @Suite struct `Element Attribute Tests` {
     @Test func `Anchor writes the attributes it holds`() throws {
-        let html = WHATWG.HTML.Anchor.Element(attributionsrc: "s", download: "d", href: "/a", hreflang: "en", ping: "/p", referrerpolicy: .noReferrer, rel: .help, target: .blank) { "c" }
-        #expect(try String(html) == #"<a target="_blank" rel="help" referrerpolicy="no-referrer" ping="/p" hreflang="en" href="/a" download="d" attributionsrc="s">c</a>"#)
+        let html = WHATWG.HTML.Anchor.Element(download: "d", href: "/a", hreflang: "en", ping: "/p", referrerpolicy: .noReferrer, rel: .help, target: .blank) { "c" }
+        #expect(try String(html) == #"<a target="_blank" rel="help" referrerpolicy="no-referrer" ping="/p" hreflang="en" href="/a" download="d">c</a>"#)
     }
 
     @Test func `Area writes the attributes it holds`() throws {
@@ -449,12 +449,11 @@ import WHATWG_HTML
             fetchpriority: .high,
             blocking: .render,
             crossorigin: .anonymous,
-            nonce: "n",
-            attributionsrc: "s"
+            nonce: "n"
         )
         #expect(
             try String(html)
-                == #"<script attributionsrc="s" nonce="n" crossorigin="anonymous" blocking="render" fetchpriority="high" nomodule referrerpolicy="no-referrer" integrity="i" type="module" defer async src="a.js"></script>"#
+                == #"<script nonce="n" crossorigin="anonymous" blocking="render" fetchpriority="high" nomodule referrerpolicy="no-referrer" integrity="i" type="module" defer async src="a.js"></script>"#
         )
     }
 

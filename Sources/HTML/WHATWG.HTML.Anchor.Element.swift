@@ -5,7 +5,6 @@ extension WHATWG.HTML.Anchor.Element {
         @HTML.Builder _ content: () -> some HTML.View
     ) -> some HTML.View {
         HTML.Tag.Element(for: Self.self) { content() }
-            .attributionSrc(self.attributionsrc)
             .download(self.download)
             .href(self.href)
             .hreflang(self.hreflang)
