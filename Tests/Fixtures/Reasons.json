@@ -1,21 +1,21 @@
 [
   {
     "place": "Sources/HTML DOM/HTML.DOM.Batch.swift allocate arithmetic",
-    "digest": "12ca1010675ff9f4-34d4ee8d7b485d87",
+    "digest": "12ca1010675ff9f4-264756af5c2b9dfc",
     "claim": "safe",
     "reason": "next grows only when free is empty, so only while every earlier node is in use. Batch is internal, and its one owner, Mount, keeps an instance of Live for each node until destroy gives the node back through remove or release. To pass 2^31 - 1 there would have to be that many Live objects at once, more than 100 GB.",
     "writer": 9631
   },
   {
     "place": "Sources/HTML DOM/HTML.DOM.Runtime.swift register arithmetic",
-    "digest": "9b0a9a3ffc742c0c-fa9e67790672ce93",
+    "digest": "58f76288a5c4ef3f-d9b18298c9370c6c",
     "claim": "safe",
     "reason": "next grows only when free is empty, so only while every earlier id is in use, and each id in use holds an entry of handlers from the last line of register(_:) until remove(_:) gives the id back. To pass 2^31 - 1 there would have to be that many closures at once, more than 100 GB.",
     "writer": 9631
   },
   {
     "place": "Sources/HTML DOM/HTML.DOM.Sink.swift set index",
-    "digest": "6d44619f89a4e351-2a79ee18c5902be5",
+    "digest": "bf90499b79adbe6f-054fa595b64faa4e",
     "claim": "safe",
     "reason": "The index is the result of firstIndex(where:) on pending.attributes on the line above, and nothing changes that array before the read.",
     "writer": 9631
@@ -29,56 +29,21 @@
   },
   {
     "place": "Sources/HTML Page Ledger/HTML.Page.Ledger.Style.swift init index",
-    "digest": "eb4d695891ffa0a9-20c3bb7e978b1832",
+    "digest": "eb4d695891ffa0a9-4fa110429939a9eb",
     "claim": "safe",
     "reason": "open is a local array of this initializer that holds only blocks.count, each taken on the line before the append of a block, so each names a block that exists. Nothing in this initializer removes a block, so it still exists when it is read.",
     "writer": 9785
   },
   {
     "place": "Sources/HTML Page/HTML.Page.swift close precondition",
-    "digest": "7e73916acfacd54a-b2f93556ea85a66a",
+    "digest": "7e73916acfacd54a-70ba3773d29c6388",
     "claim": "safe",
     "reason": "start is plain.count at the start tag of the anchor, so it is never negative; dropFirst takes a count past the end.",
     "writer": 9785
   },
   {
-    "place": "Sources/HTML Site/HTML.Site.Gallery.Card.Picture.swift opening precondition",
-    "digest": "1124c2bf50a13ba8-97a77e32c1419b79",
-    "claim": "safe",
-    "reason": "lines is the constant 3, declared above in this file, so the count handed to prefix is never negative.",
-    "writer": 9631
-  },
-  {
-    "place": "Sources/HTML Site/HTML.Site.Gallery.Card.Picture.swift opening precondition",
-    "digest": "5113e40bad755745-97a77e32c1419b79",
-    "claim": "safe",
-    "reason": "lines is the constant 3, declared above in this file, so the count handed to prefix is never negative.",
-    "writer": 9631
-  },
-  {
-    "place": "Sources/HTML Site/HTML.Site.Gallery.Shelf.swift init precondition",
-    "digest": "2392d5e4fdf06008-09a39d0c082cb635",
-    "claim": "safe",
-    "reason": "HTML.Site.Gallery.size is the constant 30, so the count handed to prefix is never negative.",
-    "writer": 9631
-  },
-  {
-    "place": "Sources/HTML Site/HTML.Site.Gallery.swift init precondition",
-    "digest": "12cc287c1922a57f-7ce68c05a31384a5",
-    "claim": "safe",
-    "reason": "The count is Int(clamping:) of a UInt, and a UInt is never below 0, so neither is the count; dropFirst takes every count that is not negative, also one past the end.",
-    "writer": 9631
-  },
-  {
-    "place": "Sources/HTML Site/HTML.Site.Gallery.swift init precondition",
-    "digest": "0995421b3d6e3e78-7ce68c05a31384a5",
-    "claim": "safe",
-    "reason": "size is the constant 30, declared below in this file, so the count handed to prefix is never negative.",
-    "writer": 9631
-  },
-  {
     "place": "Sources/HTML Site/HTML.Site.Linked.swift body precondition",
-    "digest": "e6fc6a19b1769fd2-cdb82b1ed3b2f250",
+    "digest": "179b5f6dfb2ad20a-346b4dfaaf0a08bb",
     "claim": "safe",
     "reason": "index comes from enumerated() on the line above, which counts up from 0, so the count is never negative; dropFirst takes a count past the end.",
     "writer": 9631
@@ -92,42 +57,42 @@
   },
   {
     "place": "Sources/HTML/HTML.Chunks.Rendering.swift chunk arithmetic",
-    "digest": "89c462027fff1428-964e4f5c978674f1",
+    "digest": "ad46708128a0faf0-538e8ae80b514ff5",
     "claim": "safe",
     "reason": "The case .enough is returned only when waiting >= limit, and limit starts at size and only grows, so size is at most the number of bytes held in memory here. The sum is at most twice that number, far below Int.max.",
     "writer": 9631
   },
   {
     "place": "Sources/HTML/HTML.Chunks.Rendering.swift take arithmetic",
-    "digest": "fcc78e47d5f8174c-812877a71294bf8a",
+    "digest": "1e7cfb6771f02759-e77a58fdd30611f2",
     "claim": "safe",
     "reason": "chunk holds bytes that stand after given in state.value.bytes, by dropFirst(given) on the line above, so the sum is at most state.value.bytes.count.",
     "writer": 9631
   },
   {
     "place": "Sources/HTML/HTML.Chunks.Rendering.swift take precondition",
-    "digest": "45f90079cc6744cb-812877a71294bf8a",
+    "digest": "aa07a6bc54c73fd8-e77a58fdd30611f2",
     "claim": "safe",
     "reason": "given is at most state.value.bytes.count: it grew only by the length of a chunk taken from the bytes behind it, two lines above, and is set to 0 wherever bytes are removed. It is never negative, since it starts at 0.",
     "writer": 9631
   },
   {
     "place": "Sources/HTML/HTML.Chunks.Rendering.swift take precondition",
-    "digest": "14805190de92e621-812877a71294bf8a",
+    "digest": "89c4eec173f6c562-e77a58fdd30611f2",
     "claim": "safe",
     "reason": "Every caller is chunk() above. It hands over size, which HTML.Chunks makes at least 1 with Swift.max(1, _), or the smaller of size and waiting, in a branch where waiting > 0.",
     "writer": 9631
   },
   {
     "place": "Sources/HTML/HTML.Context.Attributes.classes.swift next index",
-    "digest": "b5ff9e57c797553a-ff3ad8fb5cc464ff",
+    "digest": "eaffb1c781a980ab-cf230cd6144d9d77",
     "claim": "safe",
     "reason": "end is an index that firstIndex(where:) found in started, or its endIndex, on the line above, so both parts of started that it bounds exist.",
     "writer": 9631
   },
   {
     "place": "Sources/HTML/HTML.Context.Attributes.classes.swift next index",
-    "digest": "ea5972ed594e9de0-ff3ad8fb5cc464ff",
+    "digest": "46e22999af99a5b5-cf230cd6144d9d77",
     "claim": "safe",
     "reason": "end is an index that firstIndex(where:) found in started, or its endIndex, on the line above, so both parts of started that it bounds exist.",
     "writer": 9631
@@ -140,38 +105,24 @@
     "writer": 9631
   },
   {
-    "place": "Sources/HTML/HTML.Context.Attributes.swift subscript index",
-    "digest": "64787f0218c3c8b1-b7ac0f667105189b",
-    "claim": "safe",
-    "reason": "The index is the result of firstIndex(where:) on rest on the same line, and nothing changes rest before the removal. Removing by a condition instead made this 32% slower (86 ns to 114 ns, the least of 150).",
-    "writer": 9631
-  },
-  {
     "place": "Sources/HTML/HTML.Context.swift register arithmetic",
-    "digest": "1412b2015fbc3dec-2e5810bd8f54a4df",
+    "digest": "eb7afa566bde26e0-afcea333e86d4ccc",
     "claim": "safe",
     "reason": "The counter grows only here, once for each style that styles does not hold yet, and the next line stores that style. It is therefore at most the number of styles in memory.",
     "writer": 9631
   },
   {
     "place": "Sources/HTML/HTML.Context.swift stylesheet arithmetic",
-    "digest": "662bc572377af172-b2ec2b1e4a6a113b",
+    "digest": "6b707b2b9d7ecd05-bbf00e6fac301450",
     "claim": "safe",
     "reason": "index starts at 0 in this function and grows by 1 for each entry of styles that forEach visits, so it is at most the number of styles in memory.",
     "writer": 9631
   },
   {
     "place": "Sources/HTML/HTML.Context.swift write index",
-    "digest": "67fde14fd38ffd2c-ad2b666986356f02",
+    "digest": "d3624aca1078ea5a-e4972a3df0fd3f95",
     "claim": "safe",
     "reason": "written is 0 or index + 1 for an index of units.indices, set on the last line of the loop, so it is at most units.count, and a range from there to the end is valid.",
-    "writer": 9631
-  },
-  {
-    "place": "Sources/HTML/HTML.Style.Rule.Context.swift scoped unseen",
-    "digest": "4e509894d3a3c41a-5aa4419e52c63f14",
-    "claim": "safe",
-    "reason": "TaskLocal.withValue(_:operation:) of the standard library takes every value and states no precondition. It hands over self, a struct of three optional values, and runs body once, before it returns.",
     "writer": 9631
   }
 ]
