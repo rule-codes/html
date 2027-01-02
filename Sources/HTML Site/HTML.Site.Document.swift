@@ -67,8 +67,11 @@
                     }
                     if let preview = site.preview {
                         WHATWG.HTML.Meta.Element.ogp(
-                            OpenGraph.Object(title: title, kind: .website, images: [], url: preview.address, description: description ?? preview.description)
+                            OpenGraph.Object(title: title, kind: .website, images: preview.image.map { [OpenGraph.Image($0)] } ?? [], url: preview.address, description: description ?? preview.description)
                         )
+                    }
+                    if site.preview?.image != nil {
+                        HTML.meta(name: "twitter:card", content: "summary_large_image")
                     }
                     if let preview = site.preview, preview.canonical, indexing == .index {
                         HTML.link(href: .init(value: preview.address.value), rel: .canonical)
