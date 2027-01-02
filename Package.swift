@@ -198,7 +198,9 @@ let package = Package(
         .target(
             name: "HTML Test Support",
             dependencies: [
-                .target(name: "HTML")
+                .target(name: "HTML"),
+                .target(name: "HTML CSS", condition: .when(traits: ["CSS", "Layout", "Markdown", "Site"])),
+                .product(name: "W3C CSS", package: "w3c-css", condition: .when(traits: ["CSS", "Layout", "Markdown", "Site"])),
             ],
             path: "Tests/HTML Test Support"
         ),
